@@ -120,13 +120,14 @@ a.bolum{text-decoration:none}
 .leg b{margin-left:auto;white-space:nowrap}.leg em{font-style:normal;color:var(--muted);font-size:12px;width:3.2em;text-align:right}
 .kartAlt{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .kartAlt .btn{flex:0 0 auto}
+.kartAlt .paylasBtn{flex:1 1 100%;background:#25d366;border-color:#25d366;color:#fff}
 .shake{animation:sh .35s}@keyframes sh{30%{transform:translateX(-3px)}60%{transform:translateX(3px)}}
 @media(prefers-reduced-motion:reduce){.serit span{transition:none}.shake{animation:none}}
 /* giriş ekranı */
-.giris{position:fixed;inset:0;z-index:30;background:var(--band);color:#fff;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 20px);overflow:auto}
+.giris{position:fixed;inset:0;z-index:30;background:var(--band);color:#fff;display:flex;align-items:flex-start;justify-content:center;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 20px);overflow:auto}
 .giris::before{content:"";position:absolute;inset:40% -20% -30% -20%;background:radial-gradient(closest-side,rgba(224,17,95,.35),transparent);pointer-events:none}
 .giris[hidden]{display:none}
-.g-kart{position:relative;width:min(400px,100%);text-align:center}
+.g-kart{position:relative;width:min(400px,100%);text-align:center;margin:auto}
 .g-logo{width:84px;height:84px;margin:0 auto 14px;display:block}
 .g-kart h2{font:800 clamp(28px,7vw,36px)/1.1 "Red Hat Display",system-ui,sans-serif;margin:0 0 6px}
 .g-kart p{margin:0 0 22px;opacity:.8}
@@ -159,7 +160,7 @@ header:not(.alt) .cikis{margin-left:0}
 .hrk li{padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
 .hrk li.yeni{background:light-dark(#fff4f8,#1b1740);margin:0 -10px;padding:10px}
 .hrk .kim{font-weight:800}.hrk .sa{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
-.isimler{display:grid;gap:8px;margin-bottom:12px}
+.isimler{display:grid;gap:8px;margin-bottom:4px}.isim-baslik{margin:6px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
 .isim{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Red Hat Text",system-ui,sans-serif;text-align:left;cursor:pointer}
 .isim .av{width:34px;height:34px;font-size:13px}
 .isim small,.gl small.p{display:block;font-weight:600;font-size:13px;color:var(--acc)}
@@ -192,7 +193,7 @@ header:not(.alt) .cikis{margin-left:0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .a-tablo th{background:#1a2b5c}}
 .a-tablo td{padding:7px 3px;border:1px solid light-dark(#b9c3dc,#33467c);vertical-align:middle;overflow-wrap:anywhere}
 .a-tablo tr>*:first-child{border-left:0}.a-tablo tr>*:last-child{border-right:0}.a-tablo thead th{border-top:0}.a-tablo tbody tr:last-child td{border-bottom:0}
-.a-tablo tr.a-satir{cursor:pointer}
+.a-tablo td.plaka{cursor:pointer}
 .a-tablo tr.a-satir:nth-child(even) td{background:light-dark(#f7f8fc,#0c1736)}
 .a-tablo tr.icerde td{background:light-dark(#fff6e6,#2a2210)!important}
 .a-tablo td.no,.a-tablo th.no{text-align:center;padding-left:1px;padding-right:1px}
@@ -260,7 +261,13 @@ mark{background:light-dark(#ffe58a,#6b5410);color:inherit;border-radius:3px;padd
 /* alt sayfa (form) */
 .perde{position:fixed;inset:0;background:rgba(6,13,34,.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
 .perde.acik{display:flex}
-.sayfa{background:var(--cell);color:var(--ink);width:min(560px,100%);border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sayfa{background:var(--cell);color:var(--ink);width:min(560px,100%);border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.perde{overscroll-behavior:contain}
+body.perdeAcik{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+.sayfa-bas{position:sticky;top:-20px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--cell);margin:-20px -20px 0;padding:16px 20px 10px;border-bottom:1px solid var(--line)}
+.sayfa-bas h3{margin:0}
+.kapatX{flex:none;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Red Hat Text",system-ui,sans-serif;cursor:pointer}
+.kapatX:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(min-width:620px){.perde{align-items:center}.sayfa{border-radius:22px}}
 .sayfa h3{font:800 24px/1.1 "Red Hat Display",system-ui,sans-serif;margin:4px 0 16px}
 label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
@@ -440,7 +447,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   </div>
   <button class="ekle" id="a-ekle" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Yeni Araç Girişi</button>
   <button class="a-excel" id="a-excel" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 12l5 6M14 12l-5 6"/></svg><span id="a-excelMetin">Excel'e Aktar</span></button>
-  <p class="not" id="a-not">Araç gelince yeşil "Giriş", çıkınca pembe "Çıkış" butonuna bas; o anki saat yazılır. Satıra dokununca kaydı düzenleyebilirsin. Araç listesi ertesi güne saatleri boş olarak kendiliğinden aktarılır.</p>
+  <p class="not" id="a-not">Araç gelince yeşil "Giriş", çıkınca pembe "Çıkış" butonuna bas; o anki saat yazılır. Kaydı düzenlemek için plakaya dokun. Araç listesi ertesi güne saatleri boş olarak kendiliğinden aktarılır.</p>
  </section>
  <section class="view" id="v-kart" hidden>
   <div id="kapi-a" class="kapi"></div>
@@ -455,11 +462,12 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   <h2 id="g-baslik">Vem İlaç Güvenlik</h2>
   <p id="g-alt">Bağlanıyor…</p>
   <div class="g-kutu" id="g-isimAlan" hidden>
-   <div class="isimler" id="g-isimler"></div>
    <label for="g-yeniIsim">Listede yoksan kendini ekle</label>
    <input id="g-yeniIsim" placeholder="Ad Soyad" autocomplete="off" style="margin-bottom:8px">
    <div class="isim-ekle"><input id="g-yeniPoz" placeholder="Pozisyonu" autocomplete="off" aria-label="Pozisyonu"><button type="button" id="g-isimEkle">Ekle</button></div>
    <div class="hata" id="g-isimHata"></div>
+   <label class="isim-baslik">Listeden adını seç</label>
+   <div class="isimler" id="g-isimler"></div>
   </div>
   <form class="g-kutu" id="g-form" novalidate>
    <div id="g-eskiAlan" hidden>
@@ -596,10 +604,13 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  };
 
  const perde=$('perde'),sayfa=$('sayfa');
- const kapat=()=>{perde.classList.remove('acik');sayfa.innerHTML=''};
+ let perdeY=0;
+ const govdeKilit=()=>{if(document.body.classList.contains('perdeAcik'))return;perdeY=window.scrollY||0;document.body.style.top=-perdeY+'px';document.body.classList.add('perdeAcik')};
+ const govdeAc=()=>{if(!document.body.classList.contains('perdeAcik'))return;document.body.classList.remove('perdeAcik');document.body.style.top='';window.scrollTo(0,perdeY)};
+ const kapat=()=>{perde.classList.remove('acik');sayfa.innerHTML='';govdeAc()};
  perde.addEventListener('click',e=>{if(e.target===perde)kapat()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&perde.classList.contains('acik'))kapat()});
- const ac=h=>{sayfa.innerHTML=h;perde.classList.add('acik')};
+ const ac=h=>{sayfa.innerHTML=h;govdeKilit();perde.classList.add('acik');sayfa.scrollTop=0};
  const silButonu=(btn,fn,soru)=>{let onay=false;btn.addEventListener('click',()=>{if(!onay){onay=true;btn.textContent=soru||(btn.id==='y-yukle'?'Emin misin? Mevcut kayıtların üzerine yazılacak':'Emin Misin? Sil');return}fn()})};
 
  const kisiForm=(k)=>{
@@ -672,6 +683,42 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  const num=v=>{const d=String(v).replace(/\D/g,'');return d?parseInt(d.slice(0,9),10):0};
  const zaman=t=>new Date(t).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
  const uyariIkon='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18.2v.1"/></svg>';
+ const kartResim=(KP,o,son)=>{
+  const S=2,W=560,satH=44,grH=48+4*satH+26,H=132+KP.gruplar.length*grH+44;
+  const c=document.createElement('canvas');c.width=W*S;c.height=H*S;const x=c.getContext('2d');x.scale(S,S);
+  const F='"Red Hat Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',FD='"Red Hat Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+  const yuv=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  x.fillStyle='#f2f4fa';x.fillRect(0,0,W,H);
+  const gr=x.createLinearGradient(0,0,W,112);gr.addColorStop(0,'#0b1f4b');gr.addColorStop(1,'#24408f');x.fillStyle=gr;x.fillRect(0,0,W,112);
+  x.fillStyle='#e0115f';x.fillRect(0,112,W,4);
+  x.fillStyle='#fff';x.font='800 24px '+FD;x.fillText('Vem İlaç Güvenlik',24,42);
+  x.font='700 17px '+F;x.fillText('Kart Takip Tablosu – '+KP.ad,24,70);
+  x.font='500 12.5px '+F;x.globalAlpha=.85;x.fillText('Son Kayıt: '+(son?zaman(son):'—')+(nobetci?'   ·   Nöbetçi: '+nobetci:''),24,96);x.globalAlpha=1;
+  let y=136;
+  KP.gruplar.forEach(g=>{
+   const d=o[g.k]||{},v=d.verilen||0,k=d.kayip||0,m=g.toplam-v-k,renk=g.renk.startsWith('var')?'#3b6fe0':g.renk;
+   x.fillStyle=renk;x.fillRect(24,y+6,6,20);
+   x.fillStyle='#0b1f4b';x.font='800 17px '+FD;x.fillText(g.baslik,38,y+22);
+   y+=40;
+   x.fillStyle='#fff';yuv(24,y,W-48,4*satH,14);x.fill();x.strokeStyle='#d3d9e8';x.lineWidth=1;x.stroke();
+   const satir=[[g.kisa+' Kart',v,renk,'#0b1f4b'],['Kayıp Kart',k,'#e0115f','#0b1f4b'],['Elimizdeki Mevcut Kart',m,'#11895f',m<0?'#e0115f':'#11895f'],['Toplam Kart ('+g.aralik+' Arası)',g.toplam,'#8a94ad','#0b1f4b']];
+   satir.forEach(([ad,n,nok,rk],i)=>{
+    const sy=y+i*satH;
+    if(i){x.strokeStyle='#e3e7f1';x.beginPath();x.moveTo(24,sy);x.lineTo(W-24,sy);x.stroke()}
+    x.fillStyle=nok;x.beginPath();x.arc(44,sy+satH/2,5,0,Math.PI*2);x.fill();
+    x.fillStyle='#33405f';x.font=(i===2?'700 ':'600 ')+'15px '+F;x.textBaseline='middle';x.fillText(ad,58,sy+satH/2);
+    x.fillStyle=rk;x.font='800 20px '+FD;x.textAlign='right';x.fillText(fmt(n),W-42,sy+satH/2+1);x.textAlign='left';x.textBaseline='alphabetic';
+   });
+   y+=4*satH;
+   x.font='700 13px '+F;
+   const dm=m<0?'⚠ '+fmt(-m)+' kart fazla girildi!':m===0?'Elimizde kart kalmadı':fmt(m)+' / '+fmt(g.toplam)+' kart elimizde';
+   x.fillStyle=m<0?'#e0115f':m===0?'#b45309':'#11895f';x.fillText(dm,26,y+20);
+   y+=grH-40-4*satH;
+  });
+  x.fillStyle='#8a94ad';x.font='500 11px '+F;x.textAlign='right';x.fillText('Oluşturulma: '+new Date().toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}),W-24,H-18);x.textAlign='left';
+  const u=c.toDataURL('image/png'),b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+  return new Blob([a],{type:'image/png'});
+ };
  let aktifKapi=null;
  const kapilar={};
  const kapiKur=KP=>{
@@ -700,7 +747,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
     <ul class="leg" id="${I}leg"></ul>
    </div>
   </section>`}).join('')+`
-  <div class="kartAlt"><button class="btn" id="${P}temizle" type="button">${tek?'Tabloyu':'Tabloları'} Temizle</button><button class="btn" id="${P}geriAl" type="button" hidden>Geri Al</button></div>`;
+  <div class="kartAlt"><button class="btn" id="${P}temizle" type="button">${tek?'Tabloyu':'Tabloları'} Temizle</button><button class="btn" id="${P}geriAl" type="button" hidden>Geri Al</button><button class="btn paylasBtn" id="${P}resim" type="button">📷 Resim Olarak Paylaş</button></div>`;
   if(tek)$('kapi-'+KP.kod).classList.add('tek');
   const alanlar=[];KP.gruplar.forEach(g=>['verilen','kayip'].forEach(x=>alanlar.push($(P+g.k+'-'+x))));
   const st={yedek:null,son:null,kirli:false,sunucuT:0};
@@ -780,6 +827,15 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   });
   $(P+'temizle').addEventListener('click',()=>{st.yedek=alanlar.map(f=>f.value);alanlar.forEach(f=>f.value='');degisti();$(P+'geriAl').hidden=false});
   $(P+'geriAl').addEventListener('click',()=>{if(st.yedek)alanlar.forEach((f,x)=>f.value=st.yedek[x]);st.yedek=null;degisti();$(P+'geriAl').hidden=true});
+  $(P+'resim').addEventListener('click',async()=>{
+   const not=$('kartNot');
+   if(st.kirli){not.textContent='Kaydedilmemiş değişiklik var. Önce sağ üstteki Kaydet\'e bas, sonra paylaş.';not.scrollIntoView({block:'center',behavior:'smooth'});return}
+   try{
+    const r=await dosyaPaylas(kartResim(KP,durum(),st.son),'Kart_Takip_'+KP.ad.replace(/\s+/g,'_')+'_'+gunYaz(gunAnahtar(new Date())).replace(/\//g,'-')+'.png','image/png');
+    hareket('Kart Takip '+KP.ad+': tablo resim olarak paylaşıldı');
+    if(r==='indirildi')not.textContent='Resim indirildi; WhatsApp\'tan dosya olarak gönderebilirsin.';
+   }catch(e){if(!(e&&e.name==='AbortError'))not.textContent='Resim hazırlanamadı, tekrar dene.'}
+  });
   {const s0=oku();if(s0){uygula(s0);st.son=s0.t||null;st.kirli=!!s0.kirli}}
   hesapla();
   return {ad:KP.ad,DOC,buton,kaydet:kaydetK,snap};
@@ -995,7 +1051,8 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   if(c){const r=aKayit.find(x=>x.id===c.dataset.cik);if(r){r.cikis=simdiSaat();aKaydet();aCiz();hareket('Araç Giriş-Çıkış: '+r.plaka+' çıkış yaptı ('+r.cikis+')')}return}
   const g=e.target.closest('[data-gir]');
   if(g){const r=aKayit.find(x=>x.id===g.dataset.gir);if(r){r.giris=simdiSaat();aKaydet();aCiz();hareket('Araç Giriş-Çıkış: '+r.plaka+' giriş yaptı ('+r.giris+')')}return}
-  const tr=e.target.closest('tr.a-satir');if(!tr)return;
+  const pl=e.target.closest('td.plaka');if(!pl)return;
+  const tr=pl.closest('tr.a-satir');if(!tr)return;
   const r=aKayit.find(x=>x.id===tr.dataset.id);if(r)aForm(r);
  });
  aYukle();
@@ -1171,7 +1228,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  };
  $('zilBtn').addEventListener('click',()=>{
   const sg=sonGorulen();
-  ac('<h3>Hareketler</h3><p class="not" style="margin:-8px 0 6px">Son 150 işlem; yeni olanlar renkli.</p><ul class="hrk" id="hrkListe" data-sg="'+sg+'"></ul><div class="dugmeler"><button class="btn" type="button" id="h-kapat">Kapat</button></div>');
+  ac('<div class="sayfa-bas"><h3>Hareketler</h3><button class="kapatX" type="button" id="h-kapat">✕ Kapat</button></div><p class="not" style="margin:10px 0 6px">Son 150 işlem; yeni olanlar renkli.</p><ul class="hrk" id="hrkListe" data-sg="'+sg+'"></ul>');
   hrkCiz();$('h-kapat').addEventListener('click',kapat);
   const enSon=hareketler.reduce((m,h)=>Math.max(m,Number(h.t)||0),sg);
   try{localStorage.setItem(SONG,String(enSon))}catch(e){};zilCiz();
