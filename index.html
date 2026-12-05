@@ -30,7 +30,9 @@
 --ev:light-dark(#0b1f4b,#34509c);--head:light-dark(#e7ebf5,#13234c);--c1:#3b6fe0;--c2:light-dark(#11895f,#34c08e);--c3:#e0115f;--c4:light-dark(#d3d9e8,#2a3a68);--ok:light-dark(#0f7a55,#4fd1a5);--warn:light-dark(#b45309,#f5a524);--sh:0 10px 28px light-dark(rgba(11,31,75,.12),rgba(0,0,0,.45))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+html{overflow-x:hidden;overscroll-behavior-x:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;max-width:100%;overscroll-behavior-x:none;-webkit-tap-highlight-color:transparent}
+button,a,input,select,label{touch-action:manipulation}
 header{background:var(--band);color:#fff;padding:calc(env(safe-area-inset-top) + 22px) max(5vw,18px) 70px;position:relative;overflow:hidden}
 header::after{content:"";position:absolute;inset:auto -10% -70% 35%;height:130%;background:radial-gradient(closest-side,rgba(224,17,95,.28),transparent);pointer-events:none}
 .ust{display:flex;align-items:center;gap:12px;min-height:44px;position:relative;z-index:1}
@@ -140,6 +142,9 @@ a.bolum{text-decoration:none}
 .an-k button.onay{background:var(--band)}.an-k button.an-sil{background:none;border:1px solid var(--line);color:var(--acc)}
 .an-k.gec{border-width:2px;border-color:#f5a524}.an-k .gecY{color:#b45309!important;font-weight:800}
 .pl-sat{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0;color:var(--ink);cursor:pointer;min-height:44px!important}.pl-sat b{display:block;font:800 16px "Red Hat Display",system-ui,sans-serif}.pl-sat small{display:block;font-weight:600;font-size:13px;color:var(--muted)}.pl-sat small.m{color:var(--acc)}
+.ex-sec{display:grid;gap:10px}.ex-b{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:64px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.ex-b b{display:block;font:800 16px "Red Hat Display",system-ui,sans-serif}.ex-b small{display:block;color:var(--muted);font-weight:600;font-size:13px;line-height:1.3}.ex-b .ex-i{font-size:24px;flex:none}
+.ex-b.ana{background:#1f7a4d;border-color:#1f7a4d;color:#fff}.ex-b.ana small{color:#d6f0e2}.ex-b.tamam{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 35%,transparent)}
 .an-liste .bos{padding:12px;border:1px dashed var(--line);border-radius:14px}
 select{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;font:500 16px "Red Hat Text",system-ui,sans-serif;padding:0 12px}
 .cevrim{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:#f5a524;color:#3b2300;font-weight:700;font-size:13px;line-height:1.35}.cevrim[hidden]{display:none}
@@ -202,6 +207,7 @@ header:not(.alt) .cikis{margin-left:0}
 .gl{list-style:none;margin:0 0 12px;padding:0}
 .gl li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-weight:700}
 .gl li:first-child{border-top:0}
+.gl .gl-bitir{display:inline-flex;align-items:center;margin-top:6px;min-height:36px!important;padding:0 12px;border-radius:10px;border:1px solid #f5a524;background:transparent;color:#f5a524;font:700 13px "Red Hat Text",system-ui,sans-serif;cursor:pointer}.gl .gl-bitir.onay{background:#f5a524;color:#3b2300}
 .gl .gl-ad{flex:1;min-width:0}.gl .gl-duz{color:var(--ink)!important}
 .gl li.duzenle input{flex:1;min-height:44px}
 .gl button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--acc);font:700 14px "Red Hat Text",system-ui,sans-serif;cursor:pointer}
@@ -293,7 +299,8 @@ mark{background:light-dark(#ffe58a,#6b5410);color:inherit;border-radius:3px;padd
 .perde{position:fixed;inset:0;background:rgba(6,13,34,.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
 .perde.acik{display:flex}
 .sayfa{background:var(--cell);color:var(--ink);width:min(560px,100%);border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.perde{overscroll-behavior:contain}
+.perde{overscroll-behavior:contain;overflow-x:hidden;touch-action:pan-y}
+.sayfa{overflow-x:hidden;touch-action:pan-y}
 body.perdeAcik{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .sayfa-bas{position:sticky;top:-20px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--cell);margin:-20px -20px 0;padding:16px 20px 10px;border-bottom:1px solid var(--line)}
 .sayfa-bas h3{margin:0}
@@ -1062,7 +1069,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   return new Blob([...parca,...merkez,son],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
  };
  const sutunHarf=i=>String.fromCharCode(65+i);
- const xlsxYap=(sayfaAdi,satirlar,genislik,birlesik)=>{
+ const xlsxYap=(sayfaAdi,satirlar,genislik,birlesik,donuk=0)=>{
   // satirlar: [{h:yükseklik?, c:[{v,s}]}]  s: 0 normal,1 başlık,2 tablo başlığı,3 tablo hücresi,4 kalın,5 sayı hücresi
   const sd=satirlar.map((r,ri)=>'<row r="'+(ri+1)+'"'+(r.h?' ht="'+r.h+'" customHeight="1"':'')+'>'+r.c.map((h,ci)=>{
    if(h==null)return '';const ref=sutunHarf(ci)+(ri+1),st=h.s?' s="'+h.s+'"':'';
@@ -1070,7 +1077,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    if(h.v===''||h.v==null)return '<c r="'+ref+'"'+st+'/>';
    return '<c r="'+ref+'"'+st+' t="inlineStr"><is><t xml:space="preserve">'+xEsc(h.v)+'</t></is></c>';
   }).join('')+'</row>').join('');
-  const sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><cols>'+genislik.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+sd+'</sheetData>'+(birlesik.length?'<mergeCells count="'+birlesik.length+'">'+birlesik.map(m=>'<mergeCell ref="'+m+'"/>').join('')+'</mergeCells>':'')+'<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="0"/></worksheet>';
+  const sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>'+(donuk?'<sheetViews><sheetView workbookViewId="0"><pane ySplit="'+donuk+'" topLeftCell="A'+(donuk+1)+'" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft"/></sheetView></sheetViews>':'')+'<cols>'+genislik.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+sd+'</sheetData>'+(birlesik.length?'<mergeCells count="'+birlesik.length+'">'+birlesik.map(m=>'<mergeCell ref="'+m+'"/>').join('')+'</mergeCells>':'')+'<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="0"/></worksheet>';
   const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
    '<fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><color rgb="FF0B1F4B"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'+
    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0B1F4B"/><bgColor indexed="64"/></patternFill></fill></fills>'+
@@ -1097,34 +1104,69 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   if(navigator.canShare&&navigator.share){try{if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:ad});return 'paylasildi'}}catch(e){if(e&&e.name==='AbortError')throw e}}
   const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=ad;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return 'indirildi';
  };
- $('a-excel').addEventListener('click',async()=>{
-  const b=$('a-excel'),m=$('a-excelMetin'),not=$('a-not');
+ const aExcelVeri=()=>{
+  const l=aKayit.slice(),ic=l.filter(r=>r.giris&&!r.cikis).length,cik=l.filter(r=>r.cikis).length,gir=l.filter(r=>r.giris).length;
+  const bas=['Sayı','Araç Plakası','Adı Soyadı','Pozisyonu','Araç Marka ve Modeli','Giriş Saati','Çıkış Saati'];
+  const sat=l.map((r,i)=>[i+1,r.plaka||'',r.ad||'',r.poz||'',r.marka||'',r.giris||'',r.cikis||'']);
+  return {l,ic,cik,gir,bas,sat,baslik:'Araç Giriş - Çıkış Tablosu',alt:'Tarih: '+gunYaz(aGun)+'  ·  Güvenlik Noktası: Gözcü-1',ad:'Arac_Giris_Cikis_'+gunYaz(aGun).replace(/\//g,'-')+'_Gozcu-1.xlsx'};
+ };
+ const aExcelDosya=x=>{
+  const C=(v,st)=>({v,s:st});
+  const satirlar=[
+   {h:24,c:[C(x.baslik,1)]},
+   {c:[C('Tarih: '+gunYaz(aGun),4),null,null,null,null,C('Güvenlik Noktası : Gözcü-1',4)]},
+   {c:[]},
+   {h:32,c:x.bas.map(t=>C(t,2))},
+   ...x.sat.map(r=>({c:[C(r[0],5),C(r[1],3),C(r[2],3),C(r[3],3),C(r[4],3),C(r[5],5),C(r[6],5)]})),
+   {c:[]},
+   {c:[C('Toplam Kayıtlı Araç',4),null,C(x.l.length,4)]},
+   {c:[C('Giriş Yapan (İçeride)',4),null,C(x.ic,4)]},
+   {c:[C('Çıkış Yapan',4),null,C(x.cik,4)]}
+  ];
+  const n=x.l.length;
+  return xlsxYap(gunYaz(aGun).replace(/\//g,'.'),satirlar,[7,14,24,26,26,11,11],['A1:G1','A2:D2','F2:G2',...[6,7,8].map(k=>'A'+(n+k)+':B'+(n+k))],4);
+ };
+ const panoyaKopyala=async(html,metin)=>{
+  try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([metin],{type:'text/plain'})})]);return true}}catch(e){}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(metin);return true}}catch(e){}
+  try{const d=document.createElement('div');d.contentEditable='true';d.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';d.innerHTML=html;document.body.appendChild(d);const r=document.createRange();r.selectNodeContents(d);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);const ok=document.execCommand('copy');sl.removeAllRanges();d.remove();return ok}catch(e){return false}
+ };
+ $('a-excel').addEventListener('click',()=>{
+  const not=$('a-not');
   if(!aKayit.length){not.textContent='Bu tarihte aktarılacak kayıt yok.';return}
-  b.disabled=true;m.textContent='Hazırlanıyor…';
-  try{
-   const l=aKayit.slice();
-   const ic=aKayit.filter(r=>r.giris&&!r.cikis).length,cik=aKayit.filter(r=>r.cikis).length;
-   const C=(v,st)=>({v,s:st});
-   const satirlar=[
-    {h:24,c:[C('Araç Giriş - Çıkış Tablosu',1)]},
-    {c:[C('Tarih: '+gunYaz(aGun),4),null,null,null,null,C('Güvenlik Noktası : Gözcü-1',4)]},
-    {c:[]},
-    {h:32,c:['Sayı','Araç Plakası','Adı Soyadı','Pozisyonu','Araç Marka ve Modeli','Giriş Saati','Çıkış Saati'].map(t=>C(t,2))},
-    ...l.map((r,i)=>({c:[C(i+1,5),C(r.plaka||'',3),C(r.ad||'',3),C(r.poz||'',3),C(r.marka||'',3),C(r.giris||'',5),C(r.cikis||'',5)]})),
-    {c:[]},
-    {c:[C('Toplam Kayıtlı Araç',4),null,C(aKayit.length,4)]},
-    {c:[C('Giriş Yapan (İçeride)',4),null,C(ic,4)]},
-    {c:[C('Çıkış Yapan',4),null,C(cik,4)]}
-   ];
-   const dosya=xlsxYap(gunYaz(aGun).replace(/\//g,'.'),satirlar,[7,14,22,22,24,11,11],['A1:G1','A2:D2','F2:G2',...[6,7,8].map(k=>'A'+(l.length+k)+':B'+(l.length+k))]);
-   m.textContent='Kaydediliyor…';
-   await dosyaPaylas(dosya,'Arac_Giris_Cikis_'+gunYaz(aGun).replace(/\//g,'-')+'_Gozcu-1.xlsx');
-   not.textContent=gunYaz(aGun)+' tarihli tablo Excel dosyası olarak hazırlandı.';
-  }catch(e){
-   const k=e&&(e.name==='AbortError'?'declined':e.code);
-   not.textContent=k==='declined'?'Kaydetme iptal edildi.':k==='rate_limited'?'Biraz bekleyip tekrar dene.':k==='host_unavailable'?'Bu uygulama dosya kaydedemiyor; sayfayı tarayıcıda açıp tekrar dene.':(k==='unavailable'||k==='not_granted')?'Bu görünümde dosya kaydedilemiyor.':'Excel dosyası hazırlanamadı, tekrar dene.';
-  }
-  b.disabled=false;m.textContent="Excel'e Aktar";
+  const x=aExcelVeri();
+  ac('<div class="sayfa-bas"><h3>Excel\'e Aktar</h3><button class="kapatX" type="button" id="ex-kapat">✕ Kapat</button></div>'+
+   '<p class="not" style="margin:10px 0 12px">Araç Giriş-Çıkış · Gözcü-1 · '+esc(gunYaz(aGun))+' · '+x.l.length+' araç</p>'+
+   '<div class="ex-sec">'+
+   '<button type="button" class="ex-b ana" id="ex-gonder"><span class="ex-i">📧</span><span><b>Mail / WhatsApp ile Gönder</b><small>Excel dosyası ek olarak gider; paylaşım menüsünden Mail\'i seç</small></span></button>'+
+   '<button type="button" class="ex-b" id="ex-kopya"><span class="ex-i">📋</span><span><b>Tabloyu Kopyala</b><small>Excel\'e, maile ya da WhatsApp\'a yapıştırınca tablo olarak gelir</small></span></button>'+
+   '<button type="button" class="ex-b" id="ex-indir"><span class="ex-i">💾</span><span><b>İndir</b><small>Telefona (Dosyalar) ya da bilgisayara kaydet</small></span></button>'+
+   '</div><p class="not" id="ex-not" role="status" style="margin-top:10px"></p>');
+  $('ex-kapat').addEventListener('click',kapat);
+  const exNot=t=>{$('ex-not').textContent=t;not.textContent=t};
+  $('ex-gonder').addEventListener('click',async()=>{
+   try{const f=new File([aExcelDosya(x)],x.ad,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    if(navigator.canShare&&navigator.share&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:x.baslik+' – '+gunYaz(aGun)});exNot('Excel dosyası paylaşıldı.');hareket('Araç Giriş-Çıkış: '+gunYaz(aGun)+' tablosu Excel olarak gönderildi')}
+    else{await dosyaPaylas(aExcelDosya(x),x.ad);exNot('Bu cihaz doğrudan paylaşımı desteklemiyor; dosya indirildi. Maile ek olarak ekleyebilirsin.')}
+   }catch(e){exNot(e&&e.name==='AbortError'?'Gönderme iptal edildi.':'Dosya paylaşılamadı, tekrar dene.')}
+  });
+  $('ex-kopya').addEventListener('click',async()=>{
+   const td=v=>'<td style="border:1px solid #8a96b4;padding:4px 8px;mso-number-format:\'\\@\'">'+esc(String(v))+'</td>';
+   const html='<meta charset="utf-8"><table style="border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:11pt">'+
+    '<tr><td colspan="7" style="font-weight:bold;font-size:14pt;color:#0b1f4b;padding:4px 0">'+esc(x.baslik)+'</td></tr>'+
+    '<tr><td colspan="7" style="font-weight:bold;padding:2px 0 8px">'+esc(x.alt)+'</td></tr>'+
+    '<tr>'+x.bas.map(t=>'<th style="border:1px solid #8a96b4;background:#0b1f4b;color:#ffffff;padding:4px 8px">'+esc(t)+'</th>').join('')+'</tr>'+
+    x.sat.map(r=>'<tr>'+r.map(td).join('')+'</tr>').join('')+
+    '<tr><td colspan="7" style="font-weight:bold;padding-top:8px">Toplam Kayıtlı Araç: '+x.l.length+' · Giriş Yapan (İçeride): '+x.ic+' · Çıkış Yapan: '+x.cik+'</td></tr></table>';
+   const metin=[x.baslik,x.alt,'',x.bas.join('\t'),...x.sat.map(r=>r.join('\t')),'','Toplam Kayıtlı Araç\t'+x.l.length,'Giriş Yapan (İçeride)\t'+x.ic,'Çıkış Yapan\t'+x.cik].join('\n');
+   const ok=await panoyaKopyala(html,metin);
+   exNot(ok?'Tablo kopyalandı. Excel\'e, maile ya da WhatsApp\'a uzun basıp Yapıştır de.':'Kopyalanamadı. "İndir" ya da "Gönder" seçeneğini kullan.');
+   if(ok){const b=$('ex-kopya');b.classList.add('tamam');setTimeout(()=>b.isConnected&&b.classList.remove('tamam'),1500)}
+  });
+  $('ex-indir').addEventListener('click',()=>{
+   try{const u=URL.createObjectURL(new File([aExcelDosya(x)],x.ad,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=document.createElement('a');a.href=u;a.download=x.ad;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+    exNot('Excel dosyası indirildi ('+x.ad+').')}catch(e){exNot('Dosya indirilemedi, tekrar dene.')}
+  });
  });
  $('a-liste').addEventListener('click',e=>{
   const c=e.target.closest('[data-cik]');
@@ -1235,7 +1277,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   const sa=iki(d.getHours())+':'+iki(d.getMinutes());
   return v.on?{on:true,metin:'Vardiyada · giriş '+sa}:{on:false,metin:'Çıkış '+sa};
  };
- const vardiyaYaz=async(ad,on)=>{if(!ad)return;const t=Date.now();vardiya[ad]={on,t};const d=await dbSoz;if(d){try{d.doc('vardiya/durum').set({[ad]:{on,t}},{merge:true}).catch(()=>{})}catch(e){}}ozetCiz()};
+ const vardiyaYaz=async(ad,on,zorla)=>{if(!ad)return;const t=Date.now(),o=zorla?{on,t,zorla:true}:{on,t};vardiya[ad]=o;const d=await dbSoz;if(d){try{d.doc('vardiya/durum').set({[ad]:o},{merge:true}).catch(()=>{})}catch(e){}}ozetCiz()};
  const gIsimCiz=()=>{
   const l=siraliG();
   $('g-isimler').innerHTML=l.length?l.map(g=>'<button class="isim" type="button" data-ad="'+esc(g.ad)+'"><span class="av">'+esc(basHarf(g.ad))+'</span><span>'+esc(g.ad)+(g.poz?'<small>'+esc(g.poz)+'</small>':'')+'</span></button>').join('')
@@ -1247,7 +1289,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   if(nobetci&&nobetci!==ad){hareket('Çıkış yaptı (nöbeti '+ad+' devraldı)');vardiyaYaz(nobetci,false)}
   const ayni=nobetci===ad;
   nobetciAyarla(ad);ac2();gAyar('giris','Devam etmek için giriş yap.');
-  if(!ayni){hareket('Uygulamaya giriş yaptı');vardiyaYaz(ad,true)}
+  if(!ayni){hareket('Uygulamaya giriş yaptı');vardiyaYaz(ad,true);try{sessionStorage.setItem('gn-girisT',String(Date.now()))}catch(e){}}
  };
  const isimOnay=ad=>{
   const g=gBul(ad)||{ad};
@@ -1280,11 +1322,14 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   const l=siraliG().map((g,i)=>({g,i,on:!!vardiyaDurum(g.ad)?.on})).sort((a,b)=>(b.on-a.on)||(a.i-b.i)).map(x=>x.g); // vardiyadakiler üstte
   const vardiyada=l.filter(g=>vardiyaDurum(g.ad)?.on).map(g=>g.ad+(g.poz?' ('+g.poz+')':''));
   ac('<h3>Görevliler</h3>'+(vardiyada.length?'<div class="vardiya">Şu an vardiyada: '+esc(vardiyada.join(', '))+'</div>':'')+
-   '<ul class="gl" id="gl">'+(l.length?l.map(g=>{const v=vardiyaDurum(g.ad);return '<li data-id="'+esc(g.id)+'"><span class="av" style="width:34px;height:34px;font-size:13px">'+esc(basHarf(g.ad))+'</span><span class="gl-ad">'+esc(g.ad)+(g.ad===nobetci?' <small style="display:inline;color:var(--ok)">(bu cihazda)</small>':'')+(g.poz?'<small class="p">'+esc(g.poz)+'</small>':'')+(v?'<small class="v'+(v.on?' on':'')+'">'+(v.on?'● ':'')+esc(v.metin)+'</small>':'')+'</span>'+(yonetici?'<button type="button" class="gl-duz" data-duz="'+esc(g.id)+'">Düzenle</button><button type="button" class="gl-sil" data-sil="'+esc(g.id)+'">Sil</button>':'')+'</li>'}).join(''):'<li style="color:var(--muted);font-weight:500">Henüz görevli yok.</li>')+'</ul>'+
+   '<ul class="gl" id="gl">'+(l.length?l.map(g=>{const v=vardiyaDurum(g.ad);return '<li data-id="'+esc(g.id)+'"><span class="av" style="width:34px;height:34px;font-size:13px">'+esc(basHarf(g.ad))+'</span><span class="gl-ad">'+esc(g.ad)+(g.ad===nobetci?' <small style="display:inline;color:var(--ok)">(bu cihazda)</small>':'')+(g.poz?'<small class="p">'+esc(g.poz)+'</small>':'')+(v?'<small class="v'+(v.on?' on':'')+'">'+(v.on?'● ':'')+esc(v.metin)+'</small>':'')+(yonetici&&v&&v.on&&g.ad!==nobetci?'<button type="button" class="gl-bitir" data-bitir="'+esc(g.ad)+'">Vardiyayı Bitir</button>':'')+'</span>'+(yonetici?'<button type="button" class="gl-duz" data-duz="'+esc(g.id)+'">Düzenle</button><button type="button" class="gl-sil" data-sil="'+esc(g.id)+'">Sil</button>':'')+'</li>'}).join(''):'<li style="color:var(--muted);font-weight:500">Henüz görevli yok.</li>')+'</ul>'+
    (yonetici?'<label for="gl-yeni">Yeni Görevli</label><div class="gl-form"><input id="gl-yeni" placeholder="Ad Soyad" autocomplete="off"><input id="gl-yeniPoz" placeholder="Pozisyonu" autocomplete="off" aria-label="Pozisyonu"><div class="isim-ekle"><input id="gl-yeniTel" placeholder="Telefon (isteğe bağlı)" inputmode="tel" autocomplete="off" aria-label="Telefon numarası"><button type="button" id="gl-ekle">Ekle</button></div><p class="not" style="margin:0">Telefon yazarsan kişi Personel Telefonları\'na da eklenir.</p></div>':'<p class="not" style="margin:0 0 4px">Görevli ekleme ve düzenleme yalnızca yöneticide.</p>')+
    '<div class="hata" id="gl-hata"></div><div class="dugmeler"><button class="btn" type="button" id="gl-kapat">Kapat</button></div>');
   $('gl-kapat').addEventListener('click',kapat);
   if(!yonetici)return;
+  $('gl').querySelectorAll('[data-bitir]').forEach(b=>b.addEventListener('click',()=>ikiAdim(b,()=>{
+   const ad=b.dataset.bitir;vardiyaYaz(ad,false,true);hareket('Vardiya sonlandırıldı: '+ad+' (yönetici tarafından)');tost(ad+' vardiyadan çıkarıldı.');gorevliListe();
+  },'Emin Misin?')));
   $('gl-ekle').addEventListener('click',()=>{
    const telHam=$('gl-yeniTel').value.trim(),tel=telHam?telNorm(telHam):'';
    if(!buyut($('gl-yeni').value)){$('gl-hata').textContent='Ad Soyad yaz.';return}
@@ -1640,7 +1685,11 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    try{localStorage.setItem(KEY,JSON.stringify(veri))}catch(e){}
    if(gMod==='isim')gIsimCiz();if(nobetci)nobetciAyarla(nobetci);ozetCiz();
   });
-  dinle('vardiya/durum',sn=>{vardiya=sn.exists?kopya(sn.data())||{}:{};ozetCiz()});
+  dinle('vardiya/durum',sn=>{vardiya=sn.exists?kopya(sn.data())||{}:{};ozetCiz();
+   // Yönetici bu cihazdaki nöbetçinin vardiyasını bitirdiyse nöbetçi seçme ekranına dön
+   if(!yonetici&&nobetci){const v=vardiya[nobetci];let gt=0;try{gt=Number(sessionStorage.getItem('gn-girisT'))||0}catch(e){}
+    if(v&&v.on===false&&v.zorla&&Number(v.t)>gt){try{sessionStorage.removeItem(NOB)}catch(e){}nobetci='';kapat();isimSec();tost('Vardiyan yönetici tarafından sonlandırıldı. Devam etmek için adını seç.')}}
+  });
   dinle('yonetim/anahtarlar',sn=>{anahtarAdlari=sn.exists&&Array.isArray((sn.data()||{}).liste)?kopya(sn.data().liste):[];anTaban=kopya(anahtarAdlari);anCizEger()});
   anAbone();
   dinle('rehber/veri',sn=>{
