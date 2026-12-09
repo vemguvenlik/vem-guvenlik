@@ -156,7 +156,9 @@ a.bolum{text-decoration:none}
 .bl-fotoB{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.bl-fotoB .btn{display:flex;align-items:center;justify-content:center;margin:0}
 .bl-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.bl-seg button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Red Hat Text",system-ui,sans-serif;cursor:pointer}
 .bl-seg button.sec{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 35%,transparent)}
-.bl-isim{display:flex;gap:8px;align-items:stretch}.bl-isim input{flex:1}.bl-seg.kucuk{flex:none;width:150px}.bl-seg.kucuk button{min-height:50px}
+.bl-isim{display:flex;gap:8px;align-items:stretch}.bl-isim input{flex:1;min-width:0}.bl-isim .ara{width:50px;height:50px;align-self:center;box-shadow:none}.bl-isim .ara svg{width:22px;height:22px}
+.bl-kim{margin-top:6px;font-size:13px;color:var(--muted)}.bl-kim:empty{display:none}.bl-kim b{color:var(--ink)}
+.bl-kimler{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.bl-kimler li{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.bl-kimler li span{flex:1;min-width:0;font-size:14px}.bl-kimler small{display:block;color:var(--muted)}.bl-kimler .ara{width:44px;height:44px;box-shadow:none}.bl-kimler .ara svg{width:20px;height:20px}.bl-seg.kucuk{flex:none;width:150px}.bl-seg.kucuk button{min-height:50px}
 .bl-onizle{padding:12px 14px;border-radius:14px;background:light-dark(#e7f7ee,#0d2b25);border:1px solid light-dark(#b7e4cb,#1d5a49);line-height:1.5;font-size:15px}
 .bl-onizle b{font-style:italic}.bl-onizle .bos{color:var(--muted)}
 .bl-kart .btn.bl-gonder{width:100%;margin-top:14px;background:#25d366;border-color:#25d366;color:#fff;min-height:56px;font-size:17px}
@@ -568,7 +570,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    <label for="bl-firma" class="an-bas bl-lbl">Firma</label>
    <input id="bl-firma" list="bl-firmalar" autocomplete="off" placeholder="Ör. Güçlü Geridönüşüm"><datalist id="bl-firmalar"></datalist>
    <label for="bl-isim" class="an-bas bl-lbl">Kimin Bilgisi Dahilinde <small>(isteğe bağlı)</small></label>
-   <div class="bl-isim"><input id="bl-isim" list="bl-isimler" autocomplete="off" placeholder="Ör. Nilay"><datalist id="bl-isimler"></datalist><div class="bl-seg kucuk" id="bl-unvan" role="group" aria-label="Unvan"><button type="button" data-v="Bey">Bey</button><button type="button" data-v="Hanım">Hanım</button></div></div>
+   <div class="bl-isim"><input id="bl-isim" list="bl-isimler" autocomplete="off" placeholder="Ör. Nilay"><datalist id="bl-isimler"></datalist><span id="bl-ara1" hidden></span><div class="bl-seg kucuk" id="bl-unvan" role="group" aria-label="Unvan"><button type="button" data-v="Bey">Bey</button><button type="button" data-v="Hanım">Hanım</button></div></div><div class="bl-kim" id="bl-kim"></div><ul class="bl-kimler" id="bl-kimler" hidden></ul>
    <label for="bl-amac" class="an-bas bl-lbl">Amaç <small>(isteğe bağlı)</small></label>
    <input id="bl-amac" list="bl-amaclar" autocomplete="off" placeholder="Ör. Kantar Tartımı İçin"><datalist id="bl-amaclar"></datalist>
    <h2 class="an-bas">Mesaj Önizleme</h2>
@@ -1648,7 +1650,22 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   const bas=firma+' Firmasının Aracı;',son=(isim?isim+' '+unvan+'\''+(unvan==='Bey'?'in':'ın')+' Bilgisi Dahilinde ':'')+(amac?amac+' ':'')+kapi+'dan '+durum+'.';
   return {bas,son,metin:'*_'+bas+'_* '+son};
  };
+ const blKimBul=()=>{
+  const q=trKucuk(String($('bl-isim').value).trim().replace(/\s+/g,' ').replace(/\s+(bey|hanım)$/i,''));
+  if(q.length<2)return [];
+  const l=veri.personel.filter(k=>k.tel&&telNorm(k.tel));
+  const tam=l.filter(k=>trKucuk(String(k.ad).trim().replace(/\s+/g,' '))===q);
+  if(tam.length)return tam;
+  return l.filter(k=>trKucuk(String(k.ad).trim().replace(/\s+/g,' ')).startsWith(q+' '));
+ };
+ const blKimCiz=()=>{
+  const l=blKimBul(),a=$('bl-ara1'),u=$('bl-kimler'),y=$('bl-kim'),btn=k=>'<a class="ara" href="'+esc(telLink(k.tel))+'" target="_top" aria-label="'+esc(k.ad)+' ara">'+telIkon+'</a>';
+  if(l.length===1){const k=l[0];a.outerHTML='<span id="bl-ara1">'+btn(k)+'</span>';y.innerHTML='📞 <b>'+esc(k.ad)+'</b>'+(k.poz?' · '+esc(k.poz):'')+' · '+esc(telFmt(k.tel));u.hidden=true;u.innerHTML='';}
+  else{a.outerHTML='<span id="bl-ara1" hidden></span>';y.innerHTML='';
+   if(l.length>1){u.innerHTML=l.slice(0,4).map(k=>'<li><span><b>'+esc(k.ad)+'</b><small>'+(k.poz?esc(k.poz)+' · ':'')+esc(telFmt(k.tel))+'</small></span>'+btn(k)+'</li>').join('');u.hidden=false}else{u.hidden=true;u.innerHTML=''}}
+ };
  const blCiz=()=>{
+  blKimCiz();
   const m=blMesaj();
   $('bl-onizle').innerHTML=m?'<b>'+esc(m.bas)+'</b> '+esc(m.son):'<span class="bos">Firma adını yazınca mesaj burada görünecek.</span>';
   $('bl-foto').innerHTML=blFotolar.map((f,i)=>'<figure><img src="'+f.u+'" alt="Fotoğraf '+(i+1)+'"><button type="button" data-blsil="'+i+'" aria-label="Fotoğrafı kaldır">✕</button></figure>').join('');
