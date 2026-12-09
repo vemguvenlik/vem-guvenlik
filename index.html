@@ -567,7 +567,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    <div class="bl-seg" id="bl-durum" role="group" aria-label="Durum"><button type="button" data-v="Giriş Yaptı">Giriş Yaptı</button><button type="button" data-v="Çıkış Yaptı">Çıkış Yaptı</button></div>
    <label for="bl-firma" class="an-bas bl-lbl">Firma</label>
    <input id="bl-firma" list="bl-firmalar" autocomplete="off" placeholder="Ör. Güçlü Geridönüşüm"><datalist id="bl-firmalar"></datalist>
-   <label for="bl-isim" class="an-bas bl-lbl">Kimin Bilgisi Dahilinde</label>
+   <label for="bl-isim" class="an-bas bl-lbl">Kimin Bilgisi Dahilinde <small>(isteğe bağlı)</small></label>
    <div class="bl-isim"><input id="bl-isim" list="bl-isimler" autocomplete="off" placeholder="Ör. Nilay"><datalist id="bl-isimler"></datalist><div class="bl-seg kucuk" id="bl-unvan" role="group" aria-label="Unvan"><button type="button" data-v="Bey">Bey</button><button type="button" data-v="Hanım">Hanım</button></div></div>
    <label for="bl-amac" class="an-bas bl-lbl">Amaç <small>(isteğe bağlı)</small></label>
    <input id="bl-amac" list="bl-amaclar" autocomplete="off" placeholder="Ör. Kantar Tartımı İçin"><datalist id="bl-amaclar"></datalist>
@@ -1644,13 +1644,13 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  const blMesaj=()=>{
   let firma=buyut($('bl-firma').value).replace(/\s+firmas[ıi]$/i,'').replace(/\s+firma$/i,'');
   const isim=buyut($('bl-isim').value),unvan=blDeger('bl-unvan')||'Bey',amac=buyut($('bl-amac').value),kapi=blDeger('bl-kapi')||'B Kapı',durum=blDeger('bl-durum')||'Giriş Yaptı';
-  if(!firma||!isim)return null;
-  const bas=firma+' Firmasının Aracı;',son=isim+' '+unvan+'\''+(unvan==='Bey'?'in':'ın')+' Bilgisi Dahilinde '+(amac?amac+' ':'')+kapi+'dan '+durum+'.';
+  if(!firma)return null;
+  const bas=firma+' Firmasının Aracı;',son=(isim?isim+' '+unvan+'\''+(unvan==='Bey'?'in':'ın')+' Bilgisi Dahilinde ':'')+(amac?amac+' ':'')+kapi+'dan '+durum+'.';
   return {bas,son,metin:'*_'+bas+'_* '+son};
  };
  const blCiz=()=>{
   const m=blMesaj();
-  $('bl-onizle').innerHTML=m?'<b>'+esc(m.bas)+'</b> '+esc(m.son):'<span class="bos">Firma ve isim yazınca mesaj burada görünecek.</span>';
+  $('bl-onizle').innerHTML=m?'<b>'+esc(m.bas)+'</b> '+esc(m.son):'<span class="bos">Firma adını yazınca mesaj burada görünecek.</span>';
   $('bl-foto').innerHTML=blFotolar.map((f,i)=>'<figure><img src="'+f.u+'" alt="Fotoğraf '+(i+1)+'"><button type="button" data-blsil="'+i+'" aria-label="Fotoğrafı kaldır">✕</button></figure>').join('');
  };
  const blHazirla=()=>{
@@ -1676,10 +1676,10 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  ['bl-firma','bl-isim','bl-amac'].forEach(id=>$(id).addEventListener('input',()=>{$('bl-hata').textContent='';blCiz()}));
  $('bl-isim').addEventListener('change',()=>{const m=$('bl-isim').value.match(/^(.*?)\s+(Bey|Hanım)$/i);if(m){$('bl-isim').value=m[1];blSeg('bl-unvan',/hanım/i.test(m[2])?'Hanım':'Bey');blCiz()}});
  const blHatirla=()=>{const ekle=(k,v)=>{if(!v)return;const l=(blHaf(k)||[]).filter(x=>x!==v);l.unshift(v);blHaf(k,l.slice(0,30))};ekle('firmalar',buyut($('bl-firma').value));ekle('isimler',buyut($('bl-isim').value));ekle('amaclar',buyut($('bl-amac').value))};
- $('bl-kopya').addEventListener('click',async()=>{const m=blMesaj();if(!m){$('bl-hata').textContent='Önce firma ve isim yaz.';return}const ok=await panoyaKopyala(esc(m.metin),m.metin);$('bl-not').textContent=ok?'Mesaj kopyalandı. WhatsApp\'ta açıklamaya uzun basıp Yapıştır de.':'Kopyalanamadı.'});
+ $('bl-kopya').addEventListener('click',async()=>{const m=blMesaj();if(!m){$('bl-hata').textContent='Önce firma adını yaz.';return}const ok=await panoyaKopyala(esc(m.metin),m.metin);$('bl-not').textContent=ok?'Mesaj kopyalandı. WhatsApp\'ta açıklamaya uzun basıp Yapıştır de.':'Kopyalanamadı.'});
  $('bl-gonder').addEventListener('click',()=>{
   const m=blMesaj(),h=t=>{$('bl-hata').textContent=t;$('bl-hata').scrollIntoView({block:'center',behavior:'smooth'})};
-  if(!m)return h(!$('bl-firma').value.trim()?'Firma adını yaz.':'Kimin bilgisi dahilinde olduğunu yaz.');
+  if(!m)return h('Firma adını yaz.');
   if(!blFotolar.length)return h('En az bir fotoğraf ekle.');
   const files=blFotolar.map(x=>x.file);
   panoyaKopyala(esc(m.metin),m.metin);
