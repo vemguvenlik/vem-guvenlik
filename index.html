@@ -117,6 +117,7 @@ a.bolum{text-decoration:none}
 .pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-weight:700;font-size:14px}
 .pill::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
 .pill.ok{color:var(--ok);background:light-dark(#e3f5ee,#0d2b25)}.pill.warn{color:var(--warn);background:light-dark(#fdf1e1,#2d2210)}.pill.bad{color:var(--acc);background:light-dark(#fde6ef,#2e0f22)}
+.kapiSec{display:grid;gap:10px}.kapiSec button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--cell);color:var(--ink);font:800 18px "Red Hat Display",system-ui,sans-serif;text-align:left;cursor:pointer;box-shadow:inset 5px 0 0 var(--acc)}.kapiSec button small{font:500 13px "Red Hat Text",system-ui,sans-serif;color:var(--muted)}.kapiSec button:active{transform:scale(.98)}
 .kno{background:var(--cell);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin-top:12px}
 .kno-bas{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-bottom:6px}.kno-bas b{font-size:15px}.kno-bas small{color:var(--muted);font-size:12.5px}
 .kno-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin:0 0 10px}.kno-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line);background:var(--bg)}
@@ -400,33 +401,49 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
 <main>
  <section class="view" id="v-ana">
   <div class="bolumler">
-   <button class="bolum" type="button" data-git="kart-a">
+   <button class="bolum" type="button" data-git="kart">
     <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
      <ellipse cx="48" cy="74" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/>
      <g transform="rotate(-12 34 40)"><rect x="18" y="12" width="36" height="52" rx="6" fill="#fff" stroke="#c7cfe3"/><rect x="18" y="12" width="36" height="13" rx="6" fill="#3b6fe0"/></g>
      <g transform="rotate(10 60 40)"><rect x="42" y="12" width="36" height="52" rx="6" fill="#fff" stroke="#c7cfe3"/><rect x="42" y="12" width="36" height="13" rx="6" fill="#e0115f"/><circle cx="60" cy="38" r="7" fill="#dfe5f3"/><rect x="50" y="50" width="20" height="4" rx="2" fill="#c7cfe3"/></g>
     </svg>
-    <div><b>Kart Takip Tablosu</b><span>A Kapı</span></div>
+    <div><b>Kart Takip Tablosu</b><span>A Kapı · B Kapı</span></div>
    </button>
-   <button class="bolum" type="button" data-git="kart-b">
+   <button class="bolum" type="button" data-git="anahtar">
     <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
-     <ellipse cx="48" cy="74" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/>
-     <g transform="rotate(-12 34 40)"><rect x="18" y="12" width="36" height="52" rx="6" fill="#fff" stroke="#c7cfe3"/><rect x="18" y="12" width="36" height="13" rx="6" fill="#34c08e"/></g>
-     <g transform="rotate(10 60 40)"><rect x="42" y="12" width="36" height="52" rx="6" fill="#fff" stroke="#c7cfe3"/><rect x="42" y="12" width="36" height="13" rx="6" fill="#e0115f"/><circle cx="60" cy="38" r="7" fill="#dfe5f3"/><rect x="50" y="50" width="20" height="4" rx="2" fill="#c7cfe3"/></g>
+     <ellipse cx="48" cy="75" rx="36" ry="4" fill="#0b1f4b" opacity=".12"/>
+     <rect x="14" y="8" width="68" height="14" rx="4" style="fill:var(--ev)"/>
+     <circle cx="30" cy="15" r="2.5" fill="#dfe5f3"/><circle cx="48" cy="15" r="2.5" fill="#dfe5f3"/><circle cx="66" cy="15" r="2.5" fill="#dfe5f3"/>
+     <path d="M30 22v8M48 22v8M66 22v8" stroke="#8a94ad" stroke-width="2"/>
+     <circle cx="30" cy="36" r="7" fill="none" stroke="#f0a92e" stroke-width="4"/><path d="M30 43v24M30 54h6M30 61h5" stroke="#f0a92e" stroke-width="4" stroke-linecap="round"/>
+     <circle cx="48" cy="36" r="7" fill="none" stroke="#e0115f" stroke-width="4"/><path d="M48 43v20M48 52h6M48 58h5" stroke="#e0115f" stroke-width="4" stroke-linecap="round"/>
+     <path d="M66 30v4" stroke="#8a94ad" stroke-width="2"/><rect x="58" y="34" width="16" height="22" rx="3" fill="#3b6fe0"/><circle cx="66" cy="39" r="2" fill="#fff"/><rect x="61" y="45" width="10" height="2.5" rx="1" fill="#fff"/><rect x="61" y="50" width="7" height="2.5" rx="1" fill="#fff"/>
     </svg>
-    <div><b>Kart Takip Tablosu</b><span>B Kapı</span></div>
+    <div><b>Anahtar Teslim Defteri</b><span>Verilen / İade Alınan</span></div>
    </button>
-   <button class="bolum" type="button" data-git="depo">
+   <button class="bolum" type="button" data-git="arac">
     <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
-     <ellipse cx="48" cy="72" rx="42" ry="4" fill="#0b1f4b" opacity=".12"/>
-     <rect x="6" y="22" width="56" height="38" rx="4" style="fill:var(--ev)"/>
-     <rect x="14" y="30" width="16" height="14" rx="2" fill="#e0a64a"/><rect x="34" y="34" width="14" height="10" rx="2" fill="#c98b31"/><rect x="22" y="44" width="18" height="12" rx="2" fill="#d79a3c"/>
-     <path d="M62 34h16l12 14v12H62z" fill="#e0115f"/>
-     <path d="M66 38h10l7 9H66z" fill="#dfe5f3"/>
-     <circle cx="24" cy="62" r="8" fill="#1d2433"/><circle cx="24" cy="62" r="3.5" fill="#c7cfe3"/>
-     <circle cx="74" cy="62" r="8" fill="#1d2433"/><circle cx="74" cy="62" r="3.5" fill="#c7cfe3"/>
+     <ellipse cx="50" cy="75" rx="42" ry="4" fill="#0b1f4b" opacity=".12"/>
+     <rect x="8" y="30" width="8" height="44" rx="2" style="fill:var(--ev)"/>
+     <g transform="rotate(-16 12 34)"><rect x="12" y="30" width="62" height="7" rx="3.5" fill="#fff" stroke="#c7cfe3"/><path d="M22 30h7v7h-7zM38 30h7v7h-7zM54 30h7v7h-7z" fill="#e0115f"/></g>
+     <circle cx="12" cy="34" r="5" fill="#e0115f"/>
+     <path d="M34 58l6-12c1-2 3-3 5-3h24c2 0 4 1 5 3l6 12v12H34z" fill="#3b6fe0"/>
+     <path d="M43 47h11v9H39zM58 47h11l4 9H58z" fill="#dfe5f3"/>
+     <rect x="34" y="58" width="46" height="10" rx="2" fill="#2f5bc4"/>
+     <rect x="51" y="61" width="12" height="4" rx="1" fill="#fff"/>
+     <circle cx="43" cy="70" r="5" fill="#1d2433"/><circle cx="71" cy="70" r="5" fill="#1d2433"/>
     </svg>
-    <div><b>Depo</b><span>Sevkiyat Giriş / Çıkış</span></div>
+    <div><b>Personel Araçları</b><span>Gözcü-1</span></div>
+   </button>
+   <button class="bolum" type="button" data-git="bildirim">
+    <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
+     <ellipse cx="48" cy="75" rx="36" ry="4" fill="#0b1f4b" opacity=".12"/>
+     <rect x="8" y="34" width="46" height="26" rx="4" style="fill:var(--ev)"/><path d="M54 40h14l9 10v10H54z" fill="#3b6fe0"/><rect x="59" y="43" width="9" height="7" rx="1.5" fill="#dfe5f3"/>
+     <circle cx="22" cy="62" r="6" fill="#0b1f4b"/><circle cx="22" cy="62" r="2.4" fill="#dfe5f3"/><circle cx="66" cy="62" r="6" fill="#0b1f4b"/><circle cx="66" cy="62" r="2.4" fill="#dfe5f3"/>
+     <rect x="46" y="4" width="40" height="28" rx="8" fill="#25d366"/><path d="M54 32l-2 8 9-8z" fill="#25d366"/>
+     <rect x="55" y="11" width="22" height="15" rx="3" fill="#fff"/><circle cx="66" cy="18.5" r="4.2" fill="#25d366"/><circle cx="66" cy="18.5" r="2" fill="#fff"/><rect x="58" y="9" width="6" height="3" rx="1" fill="#fff"/>
+    </svg>
+    <div><b>Araç Bildirimi</b><span>Fotoğraf + WhatsApp</span></div>
    </button>
    <button class="bolum" type="button" data-git="firmalar">
     <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
@@ -465,42 +482,6 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
      <path d="M65 56.5a9 9 0 0 0 4 4l1.3-1.3c.2-.2.4-.2.6-.1.7.2 1.4.4 2.2.4.3 0 .6.3.6.6v2c0 .4-.3.6-.6.6A10.2 10.2 0 0 1 63 52.6c0-.3.3-.6.6-.6h2.1c.3 0 .6.3.6.6 0 .8.1 1.5.4 2.2 0 .2 0 .4-.1.6z" fill="#fff" transform="translate(0.5 1.5)"/>
     </svg>
     <div><b>Personel Telefonları</b><span>Rehber</span></div>
-   </button>
-   <button class="bolum" type="button" data-git="arac">
-    <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
-     <ellipse cx="50" cy="75" rx="42" ry="4" fill="#0b1f4b" opacity=".12"/>
-     <rect x="8" y="30" width="8" height="44" rx="2" style="fill:var(--ev)"/>
-     <g transform="rotate(-16 12 34)"><rect x="12" y="30" width="62" height="7" rx="3.5" fill="#fff" stroke="#c7cfe3"/><path d="M22 30h7v7h-7zM38 30h7v7h-7zM54 30h7v7h-7z" fill="#e0115f"/></g>
-     <circle cx="12" cy="34" r="5" fill="#e0115f"/>
-     <path d="M34 58l6-12c1-2 3-3 5-3h24c2 0 4 1 5 3l6 12v12H34z" fill="#3b6fe0"/>
-     <path d="M43 47h11v9H39zM58 47h11l4 9H58z" fill="#dfe5f3"/>
-     <rect x="34" y="58" width="46" height="10" rx="2" fill="#2f5bc4"/>
-     <rect x="51" y="61" width="12" height="4" rx="1" fill="#fff"/>
-     <circle cx="43" cy="70" r="5" fill="#1d2433"/><circle cx="71" cy="70" r="5" fill="#1d2433"/>
-    </svg>
-    <div><b>Araç Giriş - Çıkış Tablosu</b><span>Gözcü-1</span></div>
-   </button>
-   <button class="bolum" type="button" data-git="anahtar">
-    <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
-     <ellipse cx="48" cy="75" rx="36" ry="4" fill="#0b1f4b" opacity=".12"/>
-     <rect x="14" y="8" width="68" height="14" rx="4" style="fill:var(--ev)"/>
-     <circle cx="30" cy="15" r="2.5" fill="#dfe5f3"/><circle cx="48" cy="15" r="2.5" fill="#dfe5f3"/><circle cx="66" cy="15" r="2.5" fill="#dfe5f3"/>
-     <path d="M30 22v8M48 22v8M66 22v8" stroke="#8a94ad" stroke-width="2"/>
-     <circle cx="30" cy="36" r="7" fill="none" stroke="#f0a92e" stroke-width="4"/><path d="M30 43v24M30 54h6M30 61h5" stroke="#f0a92e" stroke-width="4" stroke-linecap="round"/>
-     <circle cx="48" cy="36" r="7" fill="none" stroke="#e0115f" stroke-width="4"/><path d="M48 43v20M48 52h6M48 58h5" stroke="#e0115f" stroke-width="4" stroke-linecap="round"/>
-     <path d="M66 30v4" stroke="#8a94ad" stroke-width="2"/><rect x="58" y="34" width="16" height="22" rx="3" fill="#3b6fe0"/><circle cx="66" cy="39" r="2" fill="#fff"/><rect x="61" y="45" width="10" height="2.5" rx="1" fill="#fff"/><rect x="61" y="50" width="7" height="2.5" rx="1" fill="#fff"/>
-    </svg>
-    <div><b>Anahtar Teslim Defteri</b><span>Verilen / İade Alınan</span></div>
-   </button>
-   <button class="bolum" type="button" data-git="bildirim">
-    <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
-     <ellipse cx="48" cy="75" rx="36" ry="4" fill="#0b1f4b" opacity=".12"/>
-     <rect x="8" y="34" width="46" height="26" rx="4" style="fill:var(--ev)"/><path d="M54 40h14l9 10v10H54z" fill="#3b6fe0"/><rect x="59" y="43" width="9" height="7" rx="1.5" fill="#dfe5f3"/>
-     <circle cx="22" cy="62" r="6" fill="#0b1f4b"/><circle cx="22" cy="62" r="2.4" fill="#dfe5f3"/><circle cx="66" cy="62" r="6" fill="#0b1f4b"/><circle cx="66" cy="62" r="2.4" fill="#dfe5f3"/>
-     <rect x="46" y="4" width="40" height="28" rx="8" fill="#25d366"/><path d="M54 32l-2 8 9-8z" fill="#25d366"/>
-     <rect x="55" y="11" width="22" height="15" rx="3" fill="#fff"/><circle cx="66" cy="18.5" r="4.2" fill="#25d366"/><circle cx="66" cy="18.5" r="2" fill="#fff"/><rect x="58" y="9" width="6" height="3" rx="1" fill="#fff"/>
-    </svg>
-    <div><b>Araç Bildirimi</b><span>Fotoğraf + WhatsApp</span></div>
    </button>
   </div>
   <section class="ozetK" id="ozetKart" aria-label="Anlık özet">
@@ -773,7 +754,6 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   if(!q){$('fr-kisiKutu').hidden=true;return}
   const kisiler=[];
   veri.firmalar.forEach(f=>f.kisiler.forEach(k=>kisiler.push({k,yer:f.ad,git:'firma-'+f.id})));
-  veri.depo.forEach(k=>kisiler.push({k,yer:'Depo',git:'depo'}));
   veri.personel.forEach(k=>kisiler.push({k,yer:'Personel Telefonları',git:'personel'}));
   const es=kisiler.filter(({k})=>uy(k.ad)||uy(k.poz)||(qd.length>=3&&rakam(k.tel).includes(qd)));
   $('fr-kisiKutu').hidden=!es.length;
@@ -847,7 +827,9 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  $('p-liste').addEventListener('click',e=>{const b=e.target.closest('.p-ad');if(!b)return;const k=veri.personel.find(x=>x.id===b.dataset.id);if(k)kisiDetay(k)});
  $('firmaEkle').addEventListener('click',()=>firmaForm(null));
  $('firmaDuzenle').addEventListener('click',()=>{const f=aktifFirma();if(f)firmaForm(f)});
- document.querySelectorAll('[data-git]').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.git}));
+ const kartSec=()=>{ac('<h3>Kart Takip Tablosu</h3><p class="not" style="margin:-6px 0 14px">Hangi kapının tablosunu açmak istiyorsun?</p><div class="kapiSec">'+KAPILAR.map(K=>'<button type="button" data-kapi="'+K.kod+'"><b>'+esc(K.ad)+'</b><small>'+K.gruplar.map(g=>(K.gruplar.length>1?(g.k==='ziyaretci'?'Ziyaretçi ':'Taşeron '):'')+g.aralik.replace('/','–')).join(' · ')+'</small></button>').join('')+'</div><button class="btn" type="button" id="ks-vazgec" style="width:100%;margin-top:12px">Vazgeç</button>');
+  document.querySelectorAll('.kapiSec [data-kapi]').forEach(b=>b.addEventListener('click',()=>{kapat();location.hash='kart-'+b.dataset.kapi}));$('ks-vazgec').addEventListener('click',kapat)};
+ document.querySelectorAll('[data-git]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.git==='kart')kartSec();else location.hash=b.dataset.git}));
 
  // ---------- Kart Takip (kapılar) ----------
  const TASERON=(aralik,toplam)=>({k:'taseron',renk:'var(--c1)',baslik:'Taşeron Firmalara Verilen Kartlar',verilen:'Taşeron Firmalara Verilen Kart Sayısı',toplamEt:'Elimizde Olması Gereken Toplam Kart Sayısı',aralik,toplam,kisa:'Taşerona Verilen',kime:'Taşerona verilen'});
@@ -1118,7 +1100,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  KAPILAR.forEach(KP=>kapilar[KP.kod]=kapiKur(KP));
  $('kaydetKart').addEventListener('click',()=>{if(aktifKapi)kapilar[aktifKapi].kaydet()});
 
- // ---------- Araç Giriş - Çıkış ----------
+ // ---------- Personel Araçları (eski adı Araç Giriş - Çıkış) ----------
  const iki=n=>String(n).padStart(2,'0');
  const gunAnahtar=d=>d.getFullYear()+'-'+iki(d.getMonth()+1)+'-'+iki(d.getDate());
  const gunYaz=k=>{const [y,m,g]=k.split('-');return g+'/'+m+'/'+y};
@@ -1232,7 +1214,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
     $('f-oneri').textContent='Bu plaka daha önce kaydedilmiş'+(dolu?'; bilgiler dolduruldu.':'.');
    }else $('f-oneri').textContent='';
   });
-  if(!yeni&&$('f-sil'))silButonu($('f-sil'),()=>{aKayit=aKayit.filter(x=>x.id!==r.id);aKaydet();aCiz();kapat();hareket('Araç Giriş-Çıkış: '+r.plaka+' kaydı silindi')});
+  if(!yeni&&$('f-sil'))silButonu($('f-sil'),()=>{aKayit=aKayit.filter(x=>x.id!==r.id);aKaydet();aCiz();kapat();hareket('Personel Araçları: '+r.plaka+' kaydı silindi')});
   $('form').addEventListener('submit',e=>{
    e.preventDefault();
    const plaka=plakaDuzen($('f-plaka').value),ad=buyut($('f-ad').value),poz=buyut($('f-poz').value),marka=buyut($('f-marka').value),giris=saatDuzen($('f-giris').value),cikis=saatDuzen($('f-cikis').value);
@@ -1245,7 +1227,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    aKaydet();
    veri.plakalar[plaka]={ad,poz,marka};kaydet();
    aCiz();kapat();
-   hareket('Araç Giriş-Çıkış: '+plaka+(yeni?' eklendi':' kaydı güncellendi'));
+   hareket('Personel Araçları: '+plaka+(yeni?' eklendi':' kaydı güncellendi'));
   });
  };
  $('a-ekle').addEventListener('click',()=>aForm(null));
@@ -1308,7 +1290,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   const l=aKayit.slice(),ic=l.filter(r=>r.giris&&!r.cikis).length,cik=l.filter(r=>r.cikis).length,gir=l.filter(r=>r.giris).length;
   const bas=['Sayı','Araç Plakası','Adı Soyadı','Pozisyonu','Araç Marka ve Modeli','Giriş Saati','Çıkış Saati'];
   const sat=l.map((r,i)=>[i+1,r.plaka||'',r.ad||'',r.poz||'',r.marka||'',(r.giris||'')+(r.giris&&r.devir?' ('+gunYaz(r.devir).slice(0,5)+')':''),r.cikis||'']);
-  return {l,ic,cik,gir,bas,sat,baslik:'Araç Giriş - Çıkış Tablosu',alt:'Tarih: '+gunYaz(aGun)+'  ·  Güvenlik Noktası: Gözcü-1',ad:'Arac_Giris_Cikis_'+gunYaz(aGun).replace(/\//g,'-')+'_Gozcu-1.xlsx'};
+  return {l,ic,cik,gir,bas,sat,baslik:'Personel Araçları',alt:'Tarih: '+gunYaz(aGun)+'  ·  Güvenlik Noktası: Gözcü-1',ad:'Personel_Araclari_'+gunYaz(aGun).replace(/\//g,'-')+'_Gozcu-1.xlsx'};
  };
  const aExcelDosya=x=>{
   const C=(v,st)=>({v,s:st});
@@ -1336,7 +1318,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   if(!aKayit.length){not.textContent='Bu tarihte aktarılacak kayıt yok.';return}
   const x=aExcelVeri();
   ac('<div class="sayfa-bas"><h3>Excel\'e Aktar</h3><button class="kapatX" type="button" id="ex-kapat">✕ Kapat</button></div>'+
-   '<p class="not" style="margin:10px 0 12px">Araç Giriş-Çıkış · Gözcü-1 · '+esc(gunYaz(aGun))+' · '+x.l.length+' araç</p>'+
+   '<p class="not" style="margin:10px 0 12px">Personel Araçları · Gözcü-1 · '+esc(gunYaz(aGun))+' · '+x.l.length+' araç</p>'+
    '<div class="ex-sec">'+
    '<button type="button" class="ex-b ana" id="ex-gonder"><span class="ex-i">📧</span><span><b>Mail / WhatsApp ile Gönder</b><small>Excel dosyası ek olarak gider; paylaşım menüsünden Mail\'i seç</small></span></button>'+
    '<button type="button" class="ex-b" id="ex-kopya"><span class="ex-i">📋</span><span><b>Tabloyu Kopyala</b><small>Excel\'e, maile ya da WhatsApp\'a yapıştırınca tablo olarak gelir</small></span></button>'+
@@ -1346,7 +1328,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   const exNot=t=>{$('ex-not').textContent=t;not.textContent=t};
   $('ex-gonder').addEventListener('click',async()=>{
    try{const f=new File([aExcelDosya(x)],x.ad,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-    if(navigator.canShare&&navigator.share&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:x.baslik+' – '+gunYaz(aGun)});exNot('Excel dosyası paylaşıldı.');hareket('Araç Giriş-Çıkış: '+gunYaz(aGun)+' tablosu Excel olarak gönderildi')}
+    if(navigator.canShare&&navigator.share&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:x.baslik+' – '+gunYaz(aGun)});exNot('Excel dosyası paylaşıldı.');hareket('Personel Araçları: '+gunYaz(aGun)+' tablosu Excel olarak gönderildi')}
     else{await dosyaPaylas(aExcelDosya(x),x.ad);exNot('Bu cihaz doğrudan paylaşımı desteklemiyor; dosya indirildi. Maile ek olarak ekleyebilirsin.')}
    }catch(e){exNot(e&&e.name==='AbortError'?'Gönderme iptal edildi.':'Dosya paylaşılamadı, tekrar dene.')}
   });
@@ -1370,9 +1352,9 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  });
  $('a-liste').addEventListener('click',e=>{
   const c=e.target.closest('[data-cik]');
-  if(c){const r=aKayit.find(x=>x.id===c.dataset.cik);if(r){r.cikis=simdiSaat();aKaydet();aCiz();hareket('Araç Giriş-Çıkış: '+r.plaka+' çıkış yaptı ('+r.cikis+')')}return}
+  if(c){const r=aKayit.find(x=>x.id===c.dataset.cik);if(r){r.cikis=simdiSaat();aKaydet();aCiz();hareket('Personel Araçları: '+r.plaka+' çıkış yaptı ('+r.cikis+')')}return}
   const g=e.target.closest('[data-gir]');
-  if(g){const r=aKayit.find(x=>x.id===g.dataset.gir);if(r){r.giris=simdiSaat();aKaydet();aCiz();hareket('Araç Giriş-Çıkış: '+r.plaka+' giriş yaptı ('+r.giris+')')}return}
+  if(g){const r=aKayit.find(x=>x.id===g.dataset.gir);if(r){r.giris=simdiSaat();aKaydet();aCiz();hareket('Personel Araçları: '+r.plaka+' giriş yaptı ('+r.giris+')')}return}
   const pl=e.target.closest('td.plaka');if(!pl)return;
   const tr=pl.closest('tr.a-satir');if(!tr)return;
   const r=aKayit.find(x=>x.id===tr.dataset.id);if(r)aForm(r);
@@ -1882,7 +1864,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   if(!$('ozetKart')||$('v-ana').hidden)return;
   const o=ozetVeri();
   $('oz-saat').textContent=saatYaz(Date.now())+' itibarıyla';
-  $('oz-grid').innerHTML='<div class="oz-m ic"><small>İçerideki Araç</small><b>'+o.arac.ic+'</b><span>Bugün giriş '+o.arac.giris+' · çıkış '+o.arac.cik+'</span></div>'+
+  $('oz-grid').innerHTML='<div class="oz-m ic"><small>İçerideki Personel Aracı</small><b>'+o.arac.ic+'</b><span>Bugün giriş '+o.arac.giris+' · çıkış '+o.arac.cik+'</span></div>'+
    '<div class="oz-m an'+(o.anahtar.length?'':' sifir')+'"><small>Dışarıdaki Anahtar</small><b>'+o.anahtar.length+'</b><span>'+(o.gec?'<em class="oz-gec">⚠️ '+o.gec+' anahtar 12 saati geçti</em>':o.anahtar.length?esc(o.anahtar.slice(0,2).map(k=>k.anahtar).join(', '))+(o.anahtar.length>2?' …':''):'Hepsi yerinde')+'</span></div>';
   $('oz-kart').innerHTML='<h3>Dağıtılan Kartlar</h3><ul>'+o.kartlar.map(k=>'<li><span>'+esc(k.ad)+'</span><b'+(k.m<0?' class="bad"':'')+'>'+fmt(k.v)+' verilen · '+fmt(k.k)+' kayıp'+(k.ia?' · '+fmt(k.ia)+' iade edilmedi':'')+' · '+fmt(k.m)+' elde</b></li>'+(k.iadeL.length?'<li class="oz-iade"><span>İade edilmeyen: '+esc(k.iadeL.join(', '))+'</span></li>':'')).join('')+'</ul>';
   $('oz-vardiya').innerHTML='<h3>Vardiyada</h3>'+(o.vard.length?esc(o.vard.join(', ')):'<span style="color:var(--muted)">Bugün vardiyaya giriş yapan yok.</span>');
@@ -1898,7 +1880,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   x.fillStyle='#fff';x.font='800 24px '+FD;x.fillText('Vem İlaç Güvenlik',24,42);x.font='700 17px '+F;x.fillText('Anlık Özet',24,70);
   x.font='500 12.5px '+F;x.globalAlpha=.85;x.fillText(new Date().toLocaleString('tr-TR',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+(nobetci?'   ·   Nöbetçi: '+nobetci:''),24,96);x.globalAlpha=1;
   let y=136;const kutu=(X,b,etiket,deger,alt,renk)=>{x.fillStyle='#fff';yuv(X,y,b,80,14);x.fill();x.strokeStyle='#d3d9e8';x.stroke();x.fillStyle='#56637f';x.font='700 12.5px '+F;x.fillText(etiket,X+14,y+22);x.fillStyle=renk;x.font='800 30px '+FD;x.fillText(deger,X+14,y+56);x.fillStyle='#56637f';x.font='600 11.5px '+F;x.fillText(alt,X+14,y+72)};
-  const bw=(W-48-12)/2;kutu(24,bw,'İçerideki Araç',String(o.arac.ic),'Bugün giriş '+o.arac.giris+' · çıkış '+o.arac.cik,'#3b6fe0');
+  const bw=(W-48-12)/2;kutu(24,bw,'İçerideki Personel Aracı',String(o.arac.ic),'Bugün giriş '+o.arac.giris+' · çıkış '+o.arac.cik,'#3b6fe0');
   kutu(24+bw+12,bw,'Dışarıdaki Anahtar',String(o.anahtar.length),o.gec?'⚠️ '+o.gec+' anahtar 12 saati geçti':o.anahtar.length?'İade bekleniyor':'Hepsi yerinde',o.anahtar.length?'#e0115f':'#11895f');
   y+=100;
   const baslik=t=>{x.fillStyle='#0b1f4b';x.font='800 15px '+FD;x.fillText(t,24,y);y+=12};
@@ -2027,7 +2009,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    $('kisiBaslik').textContent='Sorumlu Telefonları';$('firmaDuzenle').hidden=false;kisiCiz();
   }else if(h==='arac'){
    aktif=null;geriHedef='';
-   ekran('v-arac','Vem İlaç Güvenlik','Araç Giriş - Çıkış Tablosu','Gözcü-1');aGunKontrol();aCiz();
+   ekran('v-arac','Vem İlaç Güvenlik','Personel Araçları','Gözcü-1');aGunKontrol();aCiz();
   }else if(h==='bildirim'){
    aktif=null;geriHedef='';
    ekran('v-bildirim','Vem İlaç Güvenlik','Araç Bildirimi','Fotoğraf Çek, WhatsApp Grubuna Gönder');blHazirla();
