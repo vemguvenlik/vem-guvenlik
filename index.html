@@ -328,6 +328,57 @@ header:not(.alt) .cikis{margin-left:0}
 .a-cik{min-height:26px;padding:0 5px;border-radius:6px;border:0;background:var(--acc);color:#fff;font:700 9.5px "Red Hat Text",system-ui,sans-serif;cursor:pointer}
 .a-cik:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 .a-bos{padding:22px 12px;text-align:center;color:var(--muted);font-size:14px}
+.a-tablo th .k{display:none}
+@media(max-width:360px){.a-tablo th .u{display:none}.a-tablo th .k{display:inline}.a-tablo th{padding:6px 2px;font-size:9px}}
+.op-ozet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.op-ozet div{background:var(--cell);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--sh)}
+.op-ozet small{display:block;font-size:12px;font-weight:700;color:var(--muted);line-height:1.2}
+.op-ozet b{font:800 26px "Red Hat Display",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.op-ozet .d b{color:var(--warn)}.op-ozet .ev b{color:var(--c1)}
+.op-kart{background:var(--cell);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:10px 6px 12px}
+.op-harita{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 2px}
+.op-plan{--w:22px;--h:78px;display:grid;grid-template-columns:auto auto;column-gap:var(--cg,14px);row-gap:12px;align-items:start;width:max-content;margin:0 auto}
+.op-blk{display:grid;gap:2px;border:1.5px solid color-mix(in srgb,#f0a92e 80%,transparent);border-radius:8px;padding:3px}
+#op-ust{grid-template-columns:repeat(3,var(--w)) 6px repeat(6,var(--w))}
+#op-alt{grid-template-columns:repeat(3,var(--w)) 6px repeat(3,var(--w)) 6px repeat(3,var(--w))}
+#op-b16{grid-template-columns:repeat(3,var(--w))}
+#op-b910,#op-b78{grid-template-columns:var(--w) calc(var(--w)*2)}
+.op-s{width:var(--w);height:var(--h);padding:3px 0 0;margin:0;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;overflow:hidden;cursor:pointer;font:inherit;-webkit-appearance:none;appearance:none}
+.op-s b{font:800 var(--f,10px) "Red Hat Text",system-ui,sans-serif;letter-spacing:-.04em;line-height:1.1;white-space:nowrap}
+.op-s span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 var(--f,10px) "Red Hat Text",system-ui,sans-serif;letter-spacing:-.02em;margin-top:4px;white-space:nowrap;line-height:1}
+.op-s.d{background:light-dark(#fff1d6,#3a2a0c);border-color:var(--warn);color:light-dark(#7a3d04,#f8c76a)}
+.op-s.e{background:light-dark(#e6eefc,#132a5c);border-color:var(--c1);color:light-dark(#1d3f8f,#a9c2f5)}
+.op-s.e.d{background:var(--c1);border-color:var(--c1);color:#fff}
+.op-s.bos{visibility:hidden;cursor:default}
+.op-g{display:block}
+.op-yesil{display:block;height:var(--h);border-radius:4px;background:light-dark(#bfe3c8,#1d4d33)}
+.op-s.bul{outline:3px solid var(--acc);outline-offset:1px}
+.op-s.vur{animation:opVur .7s ease-in-out 4;position:relative;z-index:1}
+@keyframes opVur{50%{transform:scale(1.14);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 50%,transparent)}}
+.op-s.hedef{border:2px dashed var(--c2);background:light-dark(#e9f7ef,#0f3324)}
+.op-s.tasinan{outline:3px solid var(--c1);outline-offset:1px}
+.op-s:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.op-giris{justify-self:end;display:flex;align-items:center;gap:4px;font:800 12px "Red Hat Text",system-ui,sans-serif;color:#d98a12;letter-spacing:.02em;margin-right:-10px}
+.op-giris svg{width:18px;height:18px}
+.op-lej{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12px;color:var(--muted);font-weight:600;margin-top:10px}
+.op-lej i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line);background:var(--bg)}
+.op-lej .d{background:light-dark(#fff1d6,#3a2a0c);border-color:var(--warn)}.op-lej .e{background:var(--c1);border-color:var(--c1)}.op-lej .y{background:light-dark(#bfe3c8,#1d4d33);border:0}
+.op-tasi[hidden]{display:none}.op-tasi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:light-dark(#e9f7ef,#0f3324);border:1px solid var(--c2);margin:0 0 10px;font-weight:700;font-size:14px;line-height:1.3}
+.op-tasi span{flex:1}.op-tasi button{flex:none;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--cell);color:var(--ink);font:700 14px "Red Hat Text",system-ui,sans-serif;cursor:pointer}
+.op-bul{margin:12px 0 0}
+.op-liste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.op-liste button{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--cell);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.op-liste .bos{padding:12px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14px}
+.op-chip{flex:none;min-width:44px;text-align:center;padding:5px 6px;border-radius:9px;background:light-dark(#fff1d6,#3a2a0c);color:light-dark(#7a3d04,#f8c76a);font:800 14px "Red Hat Display",system-ui,sans-serif}
+.op-chip.e{background:var(--c1);color:#fff}
+.op-li{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}.op-li b{font-size:15px}.op-li small{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.op-sa{flex:none;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.2}.op-sa small{display:block;font-size:11px;color:var(--muted)}
+.op-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:4px 0;font-size:15px}.op-dl dt{color:var(--muted);font-weight:700}.op-dl dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.op-dug{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.op-dug .btn{margin:0;width:100%;min-height:50px}
+.op-evNot{margin:-4px 0 10px;padding:8px 10px;border-radius:10px;background:light-dark(#e6eefc,#132a5c);color:light-dark(#1d3f8f,#a9c2f5);font-weight:700;font-size:13px}
+.a-araKutu input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+label.op-onay{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:12px;font-weight:700;cursor:pointer}
+.op-onay input{width:24px!important;height:24px!important;min-height:0!important;flex:none;margin:0;padding:0!important;accent-color:var(--c1)}
 .a-ozet{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 10px;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}
 .a-ozet b{color:var(--ink)}.a-ozet .ic b{color:var(--warn)}.a-ozet .cik b{color:var(--ok)}
 .a-gir{background:var(--call)}
@@ -469,7 +520,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
      <rect x="51" y="61" width="12" height="4" rx="1" fill="#fff"/>
      <circle cx="43" cy="70" r="5" fill="#1d2433"/><circle cx="71" cy="70" r="5" fill="#1d2433"/>
     </svg>
-    <div><b>Personel Araçları</b><span>Gözcü-1</span></div>
+    <div><b>Personel Araçları</b><span>Gözcü-1 · Kapalı Otopark</span></div>
    </button>
    <button class="bolum" type="button" data-git="bildirim">
     <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
@@ -600,7 +651,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    </div>
    <table class="a-tablo">
     <colgroup><col style="width:7%"><col style="width:17%"><col style="width:15%"><col style="width:16%"><col style="width:17%"><col style="width:12%"><col style="width:16%"></colgroup>
-    <thead><tr><th class="no">Sayı</th><th>Araç Plakası</th><th>Adı Soyadı</th><th>Pozisyonu</th><th>Araç Marka ve Modeli</th><th class="saat">Giriş Saati</th><th class="saat">Çıkış Saati</th></tr></thead>
+    <thead><tr><th class="no"><span class="u">Sayı</span><span class="k">No</span></th><th><span class="u">Araç Plakası</span><span class="k">Plaka</span></th><th><span class="u">Adı Soyadı</span><span class="k">Ad Soyad</span></th><th><span class="u">Pozisyonu</span><span class="k">Görev</span></th><th><span class="u">Araç Marka ve Modeli</span><span class="k">Marka</span></th><th class="saat"><span class="u">Giriş Saati</span><span class="k">Giriş</span></th><th class="saat"><span class="u">Çıkış Saati</span><span class="k">Çıkış</span></th></tr></thead>
     <tbody id="a-liste"></tbody>
    </table>
    <div class="a-ozet" id="a-ozet"></div>
@@ -609,6 +660,25 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   <button class="a-excel" id="a-excel" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 12l5 6M14 12l-5 6"/></svg><span id="a-excelMetin">Excel'e Aktar</span></button>
   <button class="sifre-link" id="a-plakaListe" type="button" hidden>Plaka Listesi (Yönetici)</button>
   <p class="not" id="a-not">Araç gelince yeşil "Giriş", çıkınca pembe "Çıkış" butonuna bas; o anki saat yazılır. Kaydı düzenlemek için plakaya dokun. Araç listesi ertesi güne saatleri boş olarak kendiliğinden aktarılır.</p>
+ </section>
+ <section class="view" id="v-otopark" hidden>
+  <div class="op-ozet" id="op-ozet"></div>
+  <div class="op-tasi" id="op-tasiBar" hidden><span id="op-tasiMetin"></span><button type="button" id="op-tasiVazgec">Vazgeç</button></div>
+  <div class="op-kart">
+   <div class="op-harita" id="op-harita">
+    <div class="op-plan" id="op-plan">
+     <div></div><div class="op-blk" id="op-b910"></div>
+     <div class="op-blk" id="op-ust"></div><div class="op-blk" id="op-b78"></div>
+     <div class="op-blk" id="op-alt"></div><div class="op-blk" id="op-b16"></div>
+     <div class="op-giris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg>GİRİŞ-ÇIKIŞ</div><div></div>
+    </div>
+   </div>
+   <div class="op-lej"><span><i></i>Boş</span><span><i class="d"></i>Dolu</span><span><i class="e"></i>Elektrikli (EA)</span><span><i class="y"></i>Yeşil alan</span></div>
+  </div>
+  <div class="a-araKutu op-bul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="op-ara" type="search" placeholder="Plaka, isim ya da yer ara (ör. A5)" autocomplete="off" enterkeyhint="search" aria-label="Otoparkta araç ara"><button type="button" id="op-araTemiz" aria-label="Aramayı temizle" hidden>×</button></div>
+  <h2 class="an-bas" id="op-listeBas">Otoparktaki Araçlar</h2>
+  <ul class="op-liste" id="op-liste"></ul>
+  <p class="not">Boş yere dokun, aracı park et. Dolu yere dokun; çıkış, yer değiştirme ya da düzenleme yap. Listeden bir araca dokununca yeri haritada yanıp söner. EA yerlerine sadece elektrikli araçlar park edebilir.</p>
  </section>
  <section class="view" id="v-kart" hidden>
   <div id="kapi-a" class="kapi"></div>
@@ -881,7 +951,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  $('firmaDuzenle').addEventListener('click',()=>{const f=aktifFirma();if(f)firmaForm(f)});
  const kartSec=()=>{ac('<h3>Kart Takip Tablosu</h3><p class="not" style="margin:-6px 0 14px">Hangi kapının tablosunu açmak istiyorsun?</p><div class="kapiSec">'+KAPILAR.map(K=>'<button type="button" data-kapi="'+K.kod+'"><b>'+esc(K.ad)+'</b><small>'+K.gruplar.map(g=>(K.gruplar.length>1?(g.k==='ziyaretci'?'Ziyaretçi ':'Taşeron '):'')+g.aralik.replace('/','–')).join(' · ')+'</small></button>').join('')+'</div><button class="btn" type="button" id="ks-vazgec" style="width:100%;margin-top:12px">Vazgeç</button>');
   document.querySelectorAll('.kapiSec [data-kapi]').forEach(b=>b.addEventListener('click',()=>{kapat();location.hash='kart-'+b.dataset.kapi}));$('ks-vazgec').addEventListener('click',kapat)};
- document.querySelectorAll('[data-git]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.git==='kart')kartSec();else location.hash=b.dataset.git}));
+ document.querySelectorAll('[data-git]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.git==='kart')kartSec();else if(b.dataset.git==='arac')aracSec();else location.hash=b.dataset.git}));
 
  // ---------- Kart Takip (kapılar) ----------
  const TASERON=(aralik,toplam)=>({k:'taseron',renk:'var(--c1)',baslik:'Taşeron Firmalara Verilen Kartlar',verilen:'Taşeron Firmalara Verilen Kart Sayısı',toplamEt:'Elimizde Olması Gereken Toplam Kart Sayısı',aralik,toplam,kisa:'Taşerona Verilen',kime:'Taşerona verilen'});
@@ -1288,6 +1358,159 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   });
  };
  $('a-ekle').addEventListener('click',()=>aForm(null));
+ // ---------- Kapalı Otopark (44 yer: A1–A28, EA1–EA6 elektrikli, B1–B10) ----------
+ const OP_DUZEN={
+  b910:['B10','G','B9','G'],
+  ust:['A28','A27','A26','g','A25','A24','A23','EA4','EA5','EA6','A17','A18','A19','g','A20','A21','A22','EA1','EA2','EA3'],
+  b78:['B8','G','B7','G'],
+  alt:['A16','A15','A14','g','-','A13','A12','g','A11','A10','-','A1','A2','A3','g','A4','A5','A6','g','A7','A8','A9'],
+  b16:['B6','B5','B4','B1','B2','B3']
+ };
+ const OP_YERLER=[...Array.from({length:28},(_,i)=>'A'+(i+1)),...Array.from({length:6},(_,i)=>'EA'+(i+1)),...Array.from({length:10},(_,i)=>'B'+(i+1))];
+ const opEv=y=>y.startsWith('EA');
+ let opYer={},opTasi=null,opAra='',opVurgu='',opVurguZ=null;
+ try{const o=JSON.parse(localStorage.getItem('gn-otopark')||'null');if(o&&typeof o==='object'&&!Array.isArray(o))opYer=o}catch(e){}
+ const opSakla=()=>{try{localStorage.setItem('gn-otopark',JSON.stringify(opYer))}catch(e){}};
+ const opDolu=()=>OP_YERLER.filter(y=>opYer[y]&&opYer[y].plaka);
+ const opNerede=pk=>OP_YERLER.find(y=>opYer[y]&&opYer[y].plaka===pk);
+ const opGunYaz=g=>{if(!g||g===gunAnahtar(new Date()))return '';const d=new Date();d.setDate(d.getDate()-1);return g===gunAnahtar(d)?'dünden':gunYaz(g).slice(0,5)+'\'den'};
+ // Sadece değişen yerleri yaz (aynı anda iki kişi farklı yerlere park ederse birbirini ezmez)
+ const opYaz=deg=>{
+  Object.entries(deg).forEach(([y,o])=>{if(o)opYer[y]=o;else delete opYer[y]});
+  opSakla();opCiz();
+  if(!db||!window.firebase)return;
+  const FV=firebase.firestore.FieldValue,m={};
+  Object.entries(deg).forEach(([y,o])=>{m[y]=o||FV.delete()});
+  db.doc('otopark/durum').set({yerler:m,t:Date.now()},{merge:true}).catch(()=>tost('Otopark kaydı ortak kayda yazılamadı. İnternet bağlantını kontrol et.'));
+ };
+ const opSnap=sn=>{
+  if(!sn.exists&&sn.metadata.fromCache)return;
+  const d=sn.exists?(sn.data()||{}):{};
+  opYer=d.yerler&&typeof d.yerler==='object'?kopya(d.yerler):{};
+  opSakla();
+  if(opTasi&&!opYer[opTasi])opTasi=null;
+  if(!$('v-otopark').hidden)opCiz();
+ };
+ const opBoyut=()=>{
+  const cw=$('op-harita').clientWidth||320;
+  const dar=cw<300,w=Math.max(18,Math.min(34,Math.floor((cw-(dar?66:72))/12)));
+  const p=$('op-plan');p.style.setProperty('--w',w+'px');p.style.setProperty('--h',Math.max(78,Math.round(w*2.6))+'px');
+  p.style.setProperty('--f',w<21?'8.5px':'10px');p.style.setProperty('--cg',dar?'8px':'14px');
+ };
+ let opBulunan=new Set();
+ const opHucre=n=>{
+  if(n==='g')return '<i class="op-g"></i>';
+  if(n==='-')return '<i class="op-s bos" aria-hidden="true"></i>';
+  if(n==='G')return '<i class="op-yesil" aria-hidden="true"></i>';
+  const o=opYer[n],ev=opEv(n);
+  const c='op-s'+(o?' d':'')+(ev?' e':'')+(opBulunan.has(n)?' bul':'')+(opVurgu===n?' vur':'')+(opTasi&&!o?' hedef':'')+(opTasi===n?' tasinan':'');
+  return '<button type="button" class="'+c+'" data-yer="'+n+'" aria-label="'+n+(o?' dolu, '+esc(o.plaka):' boş')+(ev?', elektrikli araç yeri':'')+'"><b>'+n+'</b>'+(o?'<span>'+esc(String(o.plaka).replace(/\s+/g,''))+'</span>':'')+'</button>';
+ };
+ const opCiz=()=>{
+  if(!$('op-plan'))return;
+  const d=opDolu(),q=aBos(opAra);
+  const uy=y=>{const o=opYer[y];return aBos(y+'|'+o.plaka+'|'+(o.ad||'')+'|'+(o.poz||'')+'|'+(o.marka||'')).includes(q)};
+  const l=q?d.filter(uy):d;
+  opBulunan=new Set(q?l:[]);
+  Object.entries(OP_DUZEN).forEach(([k,a])=>{$('op-'+k).innerHTML=a.map(opHucre).join('')});
+  const evBos=OP_YERLER.filter(y=>opEv(y)&&!opYer[y]).length;
+  $('op-ozet').innerHTML='<div class="d"><small>Dolu</small><b>'+d.length+'</b></div><div><small>Boş</small><b>'+(OP_YERLER.length-d.length)+'</b></div><div class="ev"><small>Elektrikli Boş</small><b>'+evBos+'</b></div>';
+  $('op-tasiBar').hidden=!opTasi;
+  if(opTasi&&opYer[opTasi])$('op-tasiMetin').textContent=opTasi+' yerindeki '+opYer[opTasi].plaka+' için yeni boş yeri seç.';
+  $('op-araTemiz').hidden=!opAra;
+  $('op-listeBas').textContent='Otoparktaki Araçlar ('+d.length+')';
+  $('op-liste').innerHTML=l.length?l.map(y=>{const o=opYer[y],gy=opGunYaz(o.gun);return '<li><button type="button" data-yer="'+y+'"><span class="op-chip'+(opEv(y)?' e':'')+'">'+y+'</span><span class="op-li"><b>'+esc(o.plaka)+'</b><small>'+esc([o.ad,o.poz].filter(Boolean).join(' · ')||'—')+'</small></span><span class="op-sa">'+esc(o.giris||'')+(gy?'<small>'+esc(gy)+'</small>':'')+'</span></button></li>'}).join(''):'<li class="bos">'+(d.length?'Bu aramaya uyan araç yok.':'Otoparkta kayıtlı araç yok.')+'</li>';
+ };
+ const opGoster=y=>{
+  opVurgu=y;opCiz();clearTimeout(opVurguZ);
+  const el=document.querySelector('#op-plan [data-yer="'+y+'"]');
+  if(el)try{el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})}catch(e){el.scrollIntoView()}
+  opVurguZ=setTimeout(()=>{opVurgu='';if(!$('v-otopark').hidden)opCiz()},3200);
+ };
+ const opEvSor=(plaka,y,evet)=>{
+  ac('<h3>Elektrikli Araç Yeri</h3><p class="not" style="margin:-6px 0 12px">'+esc(y)+' sadece elektrikli araçlar içindir. <b>'+esc(plaka)+'</b> elektrikli mi?</p><div class="dugmeler"><button class="btn" type="button" id="oe-hayir">Hayır, Vazgeç</button><button class="btn ana" type="button" id="oe-evet">Evet, Elektrikli</button></div>');
+  $('oe-hayir').addEventListener('click',()=>{kapat();tost('Elektrikli olmayan araç '+y+' yerine park edemez. Başka bir yer seç.')});
+  $('oe-evet').addEventListener('click',()=>{kapat();evet()});
+ };
+ const opForm=(y,r)=>{
+  const yeni=!r,ev=opEv(y);
+  const plakalar=Object.keys(veri.plakalar||{}).sort((a,b)=>a.localeCompare(b,'tr'));
+  ac('<h3>'+esc(y)+' – '+(yeni?'Araç Park Et':'Kaydı Düzenle')+'</h3>'+(ev?'<p class="op-evNot">⚡ Elektrikli araç yeri: sadece elektrikli araçlar park edebilir.</p>':'')+'<form id="op-form" novalidate>'+
+   '<label for="of-plaka">Araç Plakası</label><input id="of-plaka" list="of-plakaListe" autocapitalize="characters" autocomplete="off" placeholder="Ör. 34 ABC 123" value="'+esc(r?.plaka)+'"><datalist id="of-plakaListe">'+plakalar.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist>'+
+   '<div class="oneri" id="of-oneri"></div>'+
+   '<label for="of-ad">Adı Soyadı</label><input id="of-ad" autocomplete="off" value="'+esc(r?.ad)+'">'+
+   '<label for="of-poz">Pozisyonu</label><input id="of-poz" autocomplete="off" placeholder="Ör. Depo Sorumlusu" value="'+esc(r?.poz)+'">'+
+   '<label for="of-marka">Araç Marka ve Modeli</label><input id="of-marka" autocomplete="off" placeholder="Ör. Renault Clio" value="'+esc(r?.marka)+'">'+
+   '<label for="of-giris">Giriş Saati</label><div class="f-saat"><input id="of-giris" inputmode="numeric" autocomplete="off" placeholder="SS:DD" maxlength="5" value="'+esc(r?r.giris:simdiSaat())+'"><button type="button" id="of-simdi">Şimdi</button></div>'+
+   (ev?'<label class="op-onay"><input type="checkbox" id="of-ev"'+(r&&r.ev?' checked':'')+'> Bu araç elektrikli</label>':'')+
+   '<div class="hata" id="of-hata" role="alert"></div>'+
+   '<div class="dugmeler"><button class="btn" type="button" id="of-iptal">Vazgeç</button><button class="btn ana" type="submit">'+(yeni?'Park Etti':'Kaydet')+'</button></div></form>');
+  if(yeni)setTimeout(()=>$('of-plaka')&&$('of-plaka').focus(),50);
+  $('of-iptal').addEventListener('click',kapat);
+  $('of-simdi').addEventListener('click',()=>{$('of-giris').value=simdiSaat()});
+  const g=$('of-giris');
+  g.addEventListener('input',()=>{const d=g.value.replace(/\D/g,'').slice(0,4);g.value=d.length>2?d.slice(0,2)+':'+d.slice(2):d});
+  g.addEventListener('blur',()=>{g.value=saatDuzen(g.value)});
+  g.addEventListener('focus',()=>{try{g.select()}catch(e){}});
+  $('of-plaka').addEventListener('input',()=>{
+   const pk=plakaDuzen($('of-plaka').value),bil=veri.plakalar?.[pk],nerede=opNerede(pk);
+   if(nerede&&nerede!==y){$('of-oneri').textContent='';$('of-hata').textContent='Bu plaka şu an '+nerede+' yerinde görünüyor.';return}
+   $('of-hata').textContent='';
+   if(bil){let dolu=false;[['of-ad','ad'],['of-poz','poz'],['of-marka','marka']].forEach(([i,a])=>{if(!$(i).value.trim()&&bil[a]){$(i).value=bil[a];dolu=true}});$('of-oneri').textContent='Plaka listede var'+(dolu?'; bilgiler dolduruldu.':'.')}
+   else $('of-oneri').textContent='';
+  });
+  $('op-form').addEventListener('submit',e=>{
+   e.preventDefault();
+   const plaka=plakaDuzen($('of-plaka').value),ad=buyut($('of-ad').value),poz=buyut($('of-poz').value),marka=buyut($('of-marka').value),giris=saatDuzen($('of-giris').value);
+   const hata=(m,i)=>{$('of-hata').textContent=m;if(i&&$(i))$(i).focus()};
+   if(plaka.length<5)return hata('Araç plakasını yaz (ör. 34 ABC 123).','of-plaka');
+   if(!saatGecerli(giris))return hata('Giriş saatini yaz (ör. 08:30).','of-giris');
+   const baska=opNerede(plaka);
+   if(baska&&baska!==y)return hata('Bu plaka zaten '+baska+' yerinde görünüyor. Önce oradan çıkış yap ya da yer değiştir.','of-plaka');
+   if(yeni&&opYer[y])return hata(y+' az önce başka bir görevli tarafından dolduruldu. Vazgeç ile kapatıp başka bir yer seç.');
+   if(ev&&!$('of-ev').checked)return hata('Bu yere sadece elektrikli araç park edebilir. Araç elektrikliyse kutuyu işaretle.');
+   const o={plaka,ad,poz,marka,giris,gun:r&&r.gun?r.gun:gunAnahtar(new Date()),kim:r&&r.kim?r.kim:(nobetci||''),t:r&&r.t?r.t:Date.now(),ev:ev?true:!!(r&&r.ev)};
+   opYaz({[y]:o});
+   if(veri.plakalar&&!veri.plakalar[plaka]&&(ad||poz||marka)){veri.plakalar[plaka]={ad,poz,marka};kaydet()}
+   kapat();
+   hareket('Kapalı Otopark: '+plaka+(yeni?' '+y+' yerine park etti ('+giris+')':' – '+y+' kaydı düzenlendi'));
+  });
+ };
+ const opDetay=y=>{
+  const o=opYer[y];if(!o)return;
+  const gy=opGunYaz(o.gun);
+  ac('<h3>'+esc(y)+' · '+esc(o.plaka)+'</h3>'+(opEv(y)?'<p class="op-evNot">⚡ Elektrikli araç yeri</p>':'')+
+   '<dl class="op-dl"><dt>Adı Soyadı</dt><dd>'+esc(o.ad||'—')+'</dd><dt>Pozisyonu</dt><dd>'+esc(o.poz||'—')+'</dd><dt>Marka / Model</dt><dd>'+esc(o.marka||'—')+'</dd><dt>Giriş</dt><dd>'+esc(o.giris||'—')+(o.gun?' · '+esc(gunYaz(o.gun)):'')+(gy?' ('+esc(gy)+')':'')+'</dd><dt>Kaydeden</dt><dd>'+esc(o.kim||'—')+'</dd></dl>'+
+   '<div class="op-dug"><button class="btn ana" type="button" id="od-cik">Çıkış Yaptı</button><button class="btn" type="button" id="od-tasi">Yer Değiştir</button><button class="btn" type="button" id="od-duz">Düzenle</button><button class="btn" type="button" id="od-kapat">Kapat</button></div>');
+  $('od-kapat').addEventListener('click',kapat);
+  $('od-duz').addEventListener('click',()=>opForm(y,o));
+  $('od-tasi').addEventListener('click',()=>{kapat();opTasi=y;opCiz();try{$('op-tasiBar').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}});
+  $('od-cik').addEventListener('click',()=>{const c=simdiSaat();opYaz({[y]:null});kapat();hareket('Kapalı Otopark: '+o.plaka+' '+y+' yerinden çıkış yaptı ('+c+')');tost(o.plaka+' çıkış yaptı, '+y+' boşaldı.')});
+ };
+ const opTikla=y=>{
+  const o=opYer[y];
+  if(opTasi){
+   if(y===opTasi){opTasi=null;opCiz();return}
+   if(o){tost(y+' dolu. Yeşil kesik çizgili boş bir yer seç.');return}
+   const eski=opTasi,r=opYer[eski];if(!r){opTasi=null;opCiz();return}
+   const yap=ev=>{opTasi=null;opYaz({[y]:{...r,ev:ev||!!r.ev},[eski]:null});hareket('Kapalı Otopark: '+r.plaka+' '+eski+' → '+y+' yer değiştirdi');opGoster(y)};
+   if(opEv(y)&&!r.ev){opEvSor(r.plaka,y,()=>yap(true));return}
+   yap(false);return;
+  }
+  if(o)opDetay(y);else opForm(y,null);
+ };
+ $('op-plan').addEventListener('click',e=>{const b=e.target.closest('button[data-yer]');if(b)opTikla(b.dataset.yer)});
+ $('op-liste').addEventListener('click',e=>{const b=e.target.closest('button[data-yer]');if(b)opGoster(b.dataset.yer)});
+ $('op-tasiVazgec').addEventListener('click',()=>{opTasi=null;opCiz()});
+ $('op-ara').addEventListener('input',()=>{opAra=$('op-ara').value;opCiz()});
+ $('op-araTemiz').addEventListener('click',()=>{opAra='';$('op-ara').value='';opCiz();$('op-ara').focus()});
+ let opBoyutZ=null;window.addEventListener('resize',()=>{clearTimeout(opBoyutZ);opBoyutZ=setTimeout(()=>{if(!$('v-otopark').hidden)opBoyut()},120)});
+ const aracSec=()=>{
+  const d=opDolu().length;
+  ac('<h3>Personel Araçları</h3><p class="not" style="margin:-6px 0 14px">Hangi bölümü açmak istiyorsun?</p><div class="kapiSec"><button type="button" data-hedef="arac"><b>Personel Araçları</b><small>Gözcü-1 · Günlük giriş-çıkış tablosu</small></button><button type="button" data-hedef="otopark"><b>Kapalı Otopark</b><small>'+OP_YERLER.length+' yer · '+d+' dolu · '+(OP_YERLER.length-d)+' boş</small></button></div><button class="btn" type="button" id="as-vazgec" style="width:100%;margin-top:12px">Vazgeç</button>');
+  document.querySelectorAll('.kapiSec [data-hedef]').forEach(b=>b.addEventListener('click',()=>{kapat();location.hash=b.dataset.hedef}));
+  $('as-vazgec').addEventListener('click',kapat);
+ };
  // Excel'e aktar (bağımlılıksız küçük .xlsx yazıcı)
  let indir=null;
  const xEsc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
@@ -2391,6 +2614,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   });
   dinle('yonetim/anahtarlar',sn=>{anahtarAdlari=sn.exists&&Array.isArray((sn.data()||{}).liste)?kopya(sn.data().liste):[];anTaban=kopya(anahtarAdlari);anCizEger()});
   anAbone();
+  dinle('otopark/durum',opSnap);
   dinle('rehber/veri',sn=>{
    if(!sn.exists){if(veri.t&&!bekleyen)kaydet();return}
    if(bekleyen)return; // kendi yazımız bitince güncel hal zaten alınacak
@@ -2411,7 +2635,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  };
 
  const ekran=(v,kicker,baslik,alt)=>{
-  ['v-ana','v-firmalar','v-giris','v-kisiler','v-kart','v-personel','v-arac','v-anahtar','v-bildirim'].forEach(i=>$(i).hidden=i!==v);
+  ['v-ana','v-firmalar','v-giris','v-kisiler','v-kart','v-personel','v-arac','v-otopark','v-anahtar','v-bildirim'].forEach(i=>$(i).hidden=i!==v);
   $('bant').classList.toggle('kartta',v==='v-kart');if(v!=='v-kart')aktifKapi=null;
   $('bant').classList.toggle('alt',v!=='v-ana');
   $('kicker').textContent=kicker;$('baslik').textContent=baslik;$('alt').textContent=alt;
@@ -2438,6 +2662,9 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   }else if(h==='arac'){
    aktif=null;geriHedef='';
    ekran('v-arac','Vem İlaç Güvenlik','Personel Araçları','Gözcü-1');aGunKontrol();aCiz();
+  }else if(h==='otopark'){
+   aktif=null;geriHedef='';opTasi=null;
+   ekran('v-otopark','Vem İlaç Güvenlik','Kapalı Otopark','Park Yeri Takibi');opBoyut();opCiz();
   }else if(h==='bildirim'){
    aktif=null;geriHedef='';
    ekran('v-bildirim','Vem İlaç Güvenlik','Araç Bildirimi','Fotoğraf Çek, WhatsApp Grubuna Gönder');blHazirla();
