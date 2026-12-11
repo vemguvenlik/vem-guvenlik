@@ -1291,6 +1291,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    if(!sn.exists){if(aKayit.length&&aT)aKaydet();else if(!sn.metadata.fromCache)aDevret(gun);return}
    const d=sn.data()||{};const t=Number(d.t)||0;
    if(Array.isArray(d.kayitlar)&&(!esit(aKayit,d.kayitlar)||aTaban===null)){aKayit=kopya(d.kayitlar);aT=t;aTaban=kopya(d.kayitlar);try{localStorage.setItem(aKey(gun),JSON.stringify({kayitlar:aKayit,t}))}catch(e){};aCiz()}
+   if(!sn.metadata.fromCache)aDevirDuzelt(gun);
   },e=>{if(gun===aGun&&(!e||e.code==='unavailable'))setTimeout(()=>{if(gun===aGun)aAbone()},3000)});
  };
  // Önceki günün araç listesini yeni güne aktar (saatler boş)
@@ -1298,20 +1299,44 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   if(gun!==aGun||aKayit.length||aT)return;
   if(gun<gunAnahtar(new Date()))return; // geçmiş günlere dokunma
   let kaynak=null,kGun=null;
-  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('gn-arac-'))continue;const g=k.slice(8);if(g<gun&&(!kGun||g>kGun)){const o=aOku(g);if(o&&o.kayitlar.length){kGun=g;kaynak=o}}}}catch(e){}
-  if(db){const [y,m,d]=gun.split('-').map(Number);
-   for(let i=1;i<=14;i++){const g=gunAnahtar(new Date(y,m-1,d-i));if(kGun&&g<=kGun)break;
-    try{const sn=await db.doc('arac/'+g).get();const o=sn.exists?sn.data():null;if(o&&Array.isArray(o.kayitlar)&&o.kayitlar.length){kGun=g;kaynak=o;break}}catch(e){break}}}
+  if(db){
+   // Önceki günü her zaman sunucudan al: telefon gece arka planda kaldıysa yerel kopya eski olabilir
+   // (başkalarının yaptığı çıkışlar görünmez, çıkmış araçlar içeride gibi taşınır).
+   const [y,m,d]=gun.split('-').map(Number);
+   for(let i=1;i<=14;i++){const g=gunAnahtar(new Date(y,m-1,d-i));
+    try{const sn=await db.doc('arac/'+g).get({source:'server'});const o=sn.exists?sn.data():null;if(o&&Array.isArray(o.kayitlar)&&o.kayitlar.length){kGun=g;kaynak=o;break}}
+    catch(e){setTimeout(()=>{if(gun===aGun&&!aKayit.length&&!aT)aDevret(gun)},5000);return}}
+  }else{
+   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('gn-arac-'))continue;const g=k.slice(8);if(g<gun&&(!kGun||g>kGun)){const o=aOku(g);if(o&&o.kayitlar.length){kGun=g;kaynak=o}}}}catch(e){}
+  }
   if(!kaynak||gun!==aGun||aKayit.length||aT)return;
   aKayit=kaynak.kayitlar.map((r,i)=>{const ic=!!(r.giris&&!r.cikis);return {id:'d'+gun.replace(/-/g,'')+'-'+String(r.id||i).replace(/[^a-z0-9]/gi,'').slice(-12),plaka:r.plaka||'',ad:r.ad||'',poz:r.poz||'',marka:r.marka||'',giris:ic?r.giris:'',cikis:'',devir:ic?(r.devir||kGun):''}});
   aKaydet();aCiz();
   const icK=aKayit.filter(r=>r.devir).length;
   $('a-not').textContent=gunYaz(kGun)+' tarihindeki '+aKayit.length+' araç bugüne aktarıldı; saatler temizlendi.'+(icK?' '+icK+' araç çıkış yapmadığı için içeride olarak taşındı (giriş saatinin altında tarihi yazıyor).':'');
  };
+ // Dünden "içeride" taşınan araç aslında dün çıkış yapmışsa (eski kopyadan taşındıysa) düzelt
+ let aDuzeltGun='';
+ const aDevirDuzelt=async gun=>{
+  if(!db||aDuzeltGun===gun||gun!==gunAnahtar(new Date()))return;
+  aDuzeltGun=gun;
+  if(!aKayit.some(r=>r.devir&&r.giris&&!r.cikis))return;
+  const [y,m,d]=gun.split('-').map(Number);let kaynak=null;
+  for(let i=1;i<=14;i++){const g=gunAnahtar(new Date(y,m-1,d-i));
+   try{const sn=await db.doc('arac/'+g).get({source:'server'});const o=sn.exists?sn.data():null;if(o&&Array.isArray(o.kayitlar)&&o.kayitlar.length){kaynak=o.kayitlar;break}}catch(e){aDuzeltGun='';return}}
+  if(!kaynak||gun!==aGun)return;
+  const duz=[];
+  aKayit.forEach(r=>{
+   if(!(r.devir&&r.giris&&!r.cikis))return;
+   const ayni=kaynak.filter(x=>x.plaka===r.plaka&&x.giris===r.giris);
+   if(ayni.length&&ayni.every(x=>x.cikis)){r.giris='';r.devir='';duz.push(r.plaka)}
+  });
+  if(duz.length){aKaydet();aCiz();hareket('Personel Araçları: önceki gün çıkış yaptığı hâlde içeride taşınan '+duz.length+' araç düzeltildi ('+duz.join(', ')+')')}
+ };
  let aBugunTakip=true;
  const aGunDegis=k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return;aGun=k;aTaban=null;aBugunTakip=k===gunAnahtar(new Date());aYukle();aCiz();aAbone();if(!db&&!aKayit.length)aDevret(k)};
  const aGunKontrol=()=>{const b=gunAnahtar(new Date());if(aBugunTakip&&aGun!==b)aGunDegis(b)};
- setInterval(()=>{if(!$('v-arac').hidden)aGunKontrol()},60000);
+ setInterval(aGunKontrol,60000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)aGunKontrol()});
  const aKaydir=n=>{const [y,m,g]=aGun.split('-').map(Number);aGunDegis(gunAnahtar(new Date(y,m-1,g+n)))};
  $('a-onceki').addEventListener('click',()=>aKaydir(-1));
@@ -1433,18 +1458,21 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  // Personel Araçları'nda çıkış: araç kapalı otoparktaysa yeri otomatik boşalt
  const opAracCikis=pk=>{const y=opNerede(pk);if(!y)return '';opYaz({[y]:null});return ' · Kapalı Otopark '+y+' boşaldı'};
  // Kapalı Otopark'ta giriş/çıkış: bugünkü Personel Araçları tablosuna da yaz
- const opPaGiris=o=>{
-  if(aGun!==opBugun())return '';
+ const opPaIs=(fn,n)=>{
+  n=n||0;const b=opBugun();
+  if(aGun!==b)aGunKontrol();
+  if(aGun!==b)return; // biri geçmiş bir günün tablosuna bakıyor; dokunma
+  if(db&&aTaban===null&&n<20){setTimeout(()=>opPaIs(fn,n+1),500);return} // bugünün güncel listesi gelsin
+  if(fn()){aKaydet();aCiz()}
+ };
+ const opPaGiris=o=>{opPaIs(()=>{
   const r=aKayit.find(x=>x.plaka===o.plaka&&!x.cikis);
-  if(r&&r.giris)return '';
+  if(r&&r.giris)return false;
   if(r)r.giris=o.giris;else aKayit.push({id:yeniId('a'),plaka:o.plaka,ad:o.ad||'',poz:o.poz||'',marka:o.marka||'',giris:o.giris,cikis:'',devir:''});
-  aKaydet();aCiz();return ' · Personel Araçları girişi yazıldı';
- };
- const opPaCikis=pk=>{
-  if(aGun!==opBugun())return '';
-  const r=aKayit.find(x=>x.plaka===pk&&x.giris&&!x.cikis);if(!r)return '';
-  r.cikis=simdiSaat();aKaydet();aCiz();return ' · Personel Araçları çıkışı yazıldı';
- };
+  return true});return ''};
+ const opPaCikis=pk=>{const c=simdiSaat();opPaIs(()=>{
+  const r=aKayit.find(x=>x.plaka===pk&&x.giris&&!x.cikis);if(!r)return false;
+  r.cikis=c;return true});return ''};
  const opBoyut=()=>{
   const cw=$('op-harita').clientWidth||320;
   const dar=cw<300,w=Math.max(18,Math.min(34,Math.floor((cw-(dar?66:72))/12)));
@@ -1630,10 +1658,19 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  };
  // ---- 00:00 kontrolü: gece yarısından önce girip hâlâ içeride görünen araçlar ----
  const opGeceListe=()=>{const b=opBugun();return opDolu().filter(y=>{const o=opYer[y];return o.gun&&o.gun<b&&o.geceOk!==b})};
- const opGeceKontrol=()=>{
+ let opGeceSunucu=false;
+ const opGeceKontrol=async()=>{
   if(new Date().getHours()>=8||!nobetci)return;
-  const l=opGeceListe();if(!l.length)return;
+  if(!opGeceListe().length)return;
   const b=opBugun();
+  if(db){
+   let son0=0;try{son0=Number(localStorage.getItem('gn-op-gece')||0)}catch(e){}
+   if(opGeceBayrak===b&&(perde.classList.contains('acik')||Date.now()-son0<30*60e3))return;
+   if(opGeceSunucu)return;opGeceSunucu=true;
+   try{const sn=await db.doc('otopark/durum').get({source:'server'});const d=sn.exists?(sn.data()||{}):{};opYer=d.yerler&&typeof d.yerler==='object'?kopya(d.yerler):{};opGeceBayrak=String(d.gece||'');opSakla();opIcerdeCiz()}
+   catch(e){return}finally{opGeceSunucu=false}
+  }
+  const l=opGeceListe();if(!l.length)return;
   if(db&&opGeceBayrak!==b){opGeceBayrak=b;db.doc('otopark/durum').set({gece:b},{merge:true}).catch(()=>{});hareket('00:00 kontrolü: Kapalı otoparkta '+l.length+' araç hâlâ içeride – '+l.map(y=>y+' '+opYer[y].plaka).join(', '))}
   if(perde.classList.contains('acik'))return;
   let son=0;try{son=Number(localStorage.getItem('gn-op-gece')||0)}catch(e){}
@@ -2076,6 +2113,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
     if(Array.isArray(d.kayitlar)&&(!esit(st.kayit,d.kayitlar)||st.taban===null)){st.kayit=kopya(d.kayitlar);st.t=Number(d.t)||0;st.taban=kopya(d.kayitlar);try{localStorage.setItem(tgKey(st.gun),JSON.stringify({kayitlar:st.kayit,t:st.t}))}catch(e){}}
    }else if(!sn.metadata.fromCache){if(st.taban===null)st.taban=[];if(st.kayit.length&&st.t)tgKaydet(st)}
    if(!sn.metadata.fromCache&&st.gun===tgBugun()&&!st.devirBakildi){st.devirBakildi=true;tgDevret(st)}
+   if(!sn.metadata.fromCache&&d&&st.gun===tgBugun()&&st.bayrak.devir&&!st.bekleyen)tgDevirDuzelt(st);
    tgSonra(st);
   },()=>{st.iptal=null;setTimeout(()=>tgAbone(st),3000+Math.random()*2000)});
  };
@@ -2083,12 +2121,26 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  const tgDevret=async st=>{
   if(st.bayrak.devir||!db)return;
   const [y,m,d]=st.gun.split('-').map(Number);let onceki=null,og=null;
-  for(let i=1;i<=7;i++){const g=gunAnahtar(new Date(y,m-1,d-i));try{const sn=await db.doc('giris/'+g).get();if(sn.exists){onceki=sn.data();og=g;break}}catch(e){st.devirBakildi=false;return}}
+  for(let i=1;i<=7;i++){const g=gunAnahtar(new Date(y,m-1,d-i));try{const sn=await db.doc('giris/'+g).get({source:'server'});if(sn.exists){onceki=sn.data();og=g;break}}catch(e){st.devirBakildi=false;return}}
   if(st.bayrak.devir)return;
   const acik=onceki&&Array.isArray(onceki.kayitlar)?onceki.kayitlar.filter(r=>r.giris&&!r.cikis):[];
   const ids=new Set(st.kayit.map(r=>r.id)),yeni=acik.filter(r=>!ids.has(r.id)).map(r=>({...r,devir:r.devir||og,gece:''}));
   if(yeni.length)st.kayit=[...yeni,...st.kayit];
   tgKaydet(st,{devir:true});
+ };
+ // Dünden taşınan kayıt dün aslında çıkış yapmışsa (eski kopyadan taşındıysa) bugünden kaldır
+ const tgDevirDuzelt=async st=>{
+  if(!db||st.duzeltBakildi||st.gun!==tgBugun())return;
+  st.duzeltBakildi=true;
+  if(!st.kayit.some(r=>r.devir&&r.giris&&!r.cikis))return;
+  const [y,m,d]=st.gun.split('-').map(Number);let onceki=null;
+  for(let i=1;i<=7;i++){const g=gunAnahtar(new Date(y,m-1,d-i));try{const sn=await db.doc('giris/'+g).get({source:'server'});if(sn.exists){onceki=sn.data();break}}catch(e){st.duzeltBakildi=false;return}}
+  const kapali=new Set((onceki&&Array.isArray(onceki.kayitlar)?onceki.kayitlar:[]).filter(r=>r.cikis).map(r=>r.id));
+  const sil=st.kayit.filter(r=>r.devir&&r.giris&&!r.cikis&&kapali.has(r.id));
+  if(!sil.length)return;
+  const ids=new Set(sil.map(r=>r.id));st.kayit=st.kayit.filter(r=>!ids.has(r.id));
+  tgKaydet(st);
+  hareket('Taşeron Giriş-Çıkış: önceki gün çıkış yaptığı hâlde içeride taşınan '+sil.length+' kayıt düzeltildi ('+sil.map(r=>r.kart+' '+r.ad).join(', ')+')');
  };
  const tgGunDegis=k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return;const b=tgBugun();if(k>b)k=b;tgGun=k;tgTakip=k===b;tgAbone(tgD(k));tgCiz()};
  const tgDevirYaz=g=>{const d=new Date();d.setDate(d.getDate()-1);return g===gunAnahtar(d)?'dünden':gunYaz(g).slice(0,5)+'\'den'};
@@ -2234,9 +2286,24 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   setTimeout(()=>$('tg-t-firma').focus(),60);
  };
  // ---- 20:00 kontrolü
- const tgUyariKontrol=()=>{
+ let tgUyariSunucu=false;
+ const tgUyariKontrol=async()=>{
   const st=tgD(tgBugun()),now=new Date();if(now.getHours()<20||!nobetci)return;
-  const l=st.kayit.filter(r=>r.giris&&!r.cikis&&r.gece!==st.gun);if(!l.length)return;
+  const acikL=()=>st.kayit.filter(r=>r.giris&&!r.cikis&&r.gece!==st.gun);
+  if(!acikL().length)return;
+  if(db){
+   // Telefon uykudan yeni uyandıysa elindeki liste eski olabilir; önce sunucudan güncelini al
+   let son0=0;try{son0=Number(localStorage.getItem('gn-giris-u20')||0)}catch(e){}
+   const hrk=!st.bayrak.uyari20&&!st.u20,pen=!perde.classList.contains('acik')&&Date.now()-son0>=30*60e3;
+   if(!hrk&&!pen)return;
+   if(tgUyariSunucu)return;tgUyariSunucu=true;
+   try{const sn=await db.doc('giris/'+st.gun).get({source:'server'});const d=sn.exists?(sn.data()||{}):{};
+    if(d.uyari20)st.bayrak.uyari20=true;
+    if(Array.isArray(d.kayitlar)&&!st.bekleyen&&!esit(st.kayit,d.kayitlar)){st.kayit=kopya(d.kayitlar);st.taban=kopya(d.kayitlar);st.t=Number(d.t)||0;try{localStorage.setItem(tgKey(st.gun),JSON.stringify({kayitlar:st.kayit,t:st.t}))}catch(e){}
+     Object.values(kapilar).forEach(K=>K.yenile&&K.yenile());if(!$('v-giris').hidden&&st.gun===tgGun)tgCiz();if(window.__ozet)window.__ozet()}
+   }catch(e){return}finally{tgUyariSunucu=false}
+  }
+  const l=acikL();if(!l.length)return;
   if(db&&!st.bayrak.uyari20&&!st.u20){st.u20=true;tgKaydet(st,{uyari20:true});hareket('20:00 kontrolü: '+l.length+' taşeron / ziyaretçi hâlâ içeride görünüyor')}
   if(perde.classList.contains('acik'))return;
   let son=0;try{son=Number(localStorage.getItem('gn-giris-u20')||0)}catch(e){}
