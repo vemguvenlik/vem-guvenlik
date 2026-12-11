@@ -141,13 +141,15 @@ a.bolum{text-decoration:none}
 .tg-ara1{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:13px;color:var(--muted)}.tg-ara1:empty{display:none}.tg-ara1 .ara{width:44px;height:44px;box-shadow:none;flex:none}.tg-ara1 .ara svg{width:20px;height:20px}.tg-ara1 b{color:var(--ink)}
 .tg-onay{display:flex!important;align-items:center;gap:8px;min-height:46px;margin-top:22px!important;font-weight:700;color:var(--ink)}.tg-onay input{width:22px;height:22px;min-height:0;margin:0}
 .tg-tsat{display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px;margin-top:6px}.tg-tsat select{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Red Hat Text",system-ui,sans-serif;padding:0 8px}
+.tg-kb{border:1px solid var(--line);border-radius:14px;overflow:hidden}.tg-kb-s{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:14.5px}.tg-kb-s:first-child{border-top:0}.tg-kb-s span{color:var(--muted)}.tg-kb-s b{text-align:right}
+.tg-kb-bas{margin:14px 2px 6px;font-size:13px;font-weight:800;color:var(--muted)}.tg-kb-g{list-style:none;margin:0;padding:0;display:grid;gap:6px}.tg-kb-g li{font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:12px}.tg-kb-g small{display:block;color:var(--muted)}
 .tg-u{list-style:none;margin:0;padding:0;display:grid;gap:10px}.tg-u li{border:1px solid var(--line);border-radius:14px;padding:10px}.tg-u p{margin:0 0 8px;font-size:15px}.tg-u small{display:block;color:var(--muted);font-size:12.5px}
 .tg-u-dug{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tg-u-dug .btn{margin:0;min-height:46px;padding:6px 4px;font-size:13px;line-height:1.2}.tg-u-dug .btn.tur{background:#d97706;border-color:#d97706;color:#fff}.tg-u-tamam{color:var(--c2);font-weight:700;margin:0!important}
 .kapiSec{display:grid;gap:10px}.kapiSec button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--cell);color:var(--ink);font:800 18px "Red Hat Display",system-ui,sans-serif;text-align:left;cursor:pointer;box-shadow:inset 5px 0 0 var(--acc)}.kapiSec button small{font:500 13px "Red Hat Text",system-ui,sans-serif;color:var(--muted)}.kapiSec button:active{transform:scale(.98)}
 .kno{background:var(--cell);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin-top:12px}
 .kno-bas{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-bottom:6px}.kno-bas b{font-size:15px}.kno-bas small{color:var(--muted);font-size:12.5px}
 .kno-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin:0 0 10px}.kno-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line);background:var(--bg)}
-.kno-leg i.v,.kno-grid button.v{background:color-mix(in srgb,var(--acc) 16%,var(--bg));border-color:var(--acc);color:var(--ink)}
+.kno-leg i.v,.kno-grid button.v{background:color-mix(in srgb,var(--c1) 24%,var(--bg));border-color:var(--c1);color:var(--ink)}.kno-grid.kilitli button.v{opacity:1}
 .kno-leg i.k,.kno-grid button.k{background:var(--c3);border-color:var(--c3);color:#fff}.kno-leg i.i,.kno-grid button.i{background:#d97706;border-color:#d97706;color:#fff}
 .kno-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
 .kno-grid button{min-height:42px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px "Red Hat Text",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
@@ -810,7 +812,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  const kapat=()=>{perde.classList.remove('acik');sayfa.innerHTML='';govdeAc()};
  perde.addEventListener('click',e=>{if(e.target===perde)kapat()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&perde.classList.contains('acik'))kapat()});
- const ac=h=>{sayfa.innerHTML=h;govdeKilit();perde.classList.add('acik');sayfa.scrollTop=0};
+ const ac=h=>{{const gb=document.getElementById('geriBar');if(gb)gb.hidden=true}sayfa.innerHTML=h;govdeKilit();perde.classList.add('acik');sayfa.scrollTop=0};
  const silButonu=(btn,fn,soru)=>{let onay=false;btn.addEventListener('click',()=>{if(!onay){onay=true;btn.textContent=soru||(btn.id==='y-yukle'?'Emin misin? Mevcut kayıtların üzerine yazılacak':'Emin Misin? Sil');return}fn()})};
 
  const kisiForm=(k)=>{
@@ -1063,8 +1065,8 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    $('kd-iade').addEventListener('click',()=>{const es=(v,l)=>{v=String(v||'').trim().replace(/\s+/g,' ');if(!v)return '';const b=l.find(z=>trKucuk(z)===trKucuk(v));return b||buyut(v)};const kim=es($('kd-kim').value,kisiler.map(k=>k.ad)),firma=es($('kd-firma').value,veri.firmalar.map(f=>f.ad));kapat();kartDegis(g.k,no,{d:'i',kim,firma,t:x.d==='i'&&x.t?x.t:Date.now()})});
   };
   $('kapi-'+KP.kod).addEventListener('click',e=>{const b=e.target.closest('[data-no]');if(!b)return;const gk=b.dataset.grup||b.closest('[data-grup]')?.dataset.grup;const g=KP.gruplar.find(z=>z.k===gk);if(!g)return;const no=b.dataset.no,x=(kno[gk]||{})[no];
+   if(!x&&b.classList.contains('v')&&typeof window.gKartBilgi==='function'){window.gKartBilgi(KP.kod,gk,no);return}
    if(b.closest('.kno-grid')&&st.kilit){const ks=$(P+gk+'-kilitSat');ks.classList.remove('salla');void ks.offsetWidth;ks.classList.add('salla');tost('Kutular kilitli. Önce "İşaretlemeyi Aç"a bas.');return}
-   if(!x&&b.classList.contains('v')){const r=(typeof window.gKartKullan==='function'?window.gKartKullan(KP.kod,gk):{})[no];if(r){tost(no+' numaralı kart şu an '+r.ad+(r.firma?' ('+r.firma+')':'')+' kişisinde. Çıkışı Taşeron Firmalar › Giriş - Çıkış\'tan yapılır.');return}}
    if(!x)kartDegis(gk,no,{d:'k'});else kartPencere(g,no)});
   const kilitle=v=>{st.kilit=v!==false;KP.gruplar.forEach(g=>knoCiz(g))};
   $('kapi-'+KP.kod).addEventListener('click',e=>{if(!e.target.closest('[data-kilit]'))return;kilitle(!st.kilit);if(!st.kilit)$('tost').hidden=true});
@@ -1774,8 +1776,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   });
  };
  // ---- Çıkış
- const tgCikis=r=>{
-  const st=tgD(tgGun);
+ const tgCikis=(r,st=tgD(tgGun))=>{
   ac('<h3>Çıkış · '+esc(r.kart)+' numaralı kart</h3><p class="not" style="margin:-6px 0 12px"><b>'+esc(r.ad)+'</b>'+(r.firma?' · '+esc(r.firma):'')+' · giriş '+esc(r.giris)+'</p>'+
    '<label for="tg-c-saat">Çıkış Saati</label><div class="f-saat"><input id="tg-c-saat" inputmode="numeric" autocomplete="off" maxlength="5" value="'+simdiSaat()+'"><button type="button" data-simdi="tg-c-saat">Şimdi</button></div>'+
    '<div class="hata" id="tg-c-hata" role="alert"></div>'+
@@ -1789,6 +1790,20 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    geriBarGoster(r.ad+' çıkış yaptı'+(yok?', kart verilmedi':''),()=>{const j=st.kayit.findIndex(x=>x.id===r.id);if(j>=0)st.kayit[j]=once;tgKaydet(st);if(yok&&kapilar[r.kapi])kapilar[r.kapi].iadeKaldir(r.grup,r.kart)});
   };
   $('tg-c-al').addEventListener('click',()=>bitir(false));$('tg-c-yok').addEventListener('click',()=>bitir(true));
+ };
+ // ---- Kart Takip'ten karta basınca: kimde, ne zaman girdi, bugünkü geçmişi
+ window.gKartBilgi=(k,g,no)=>{
+  const st=tgD(tgBugun()),r=tgAcik(st,k,g).find(x=>String(x.kart)===String(no));if(!r)return;
+  const z=g==='ziyaretci',gecmis=st.kayit.filter(x=>x.kapi===k&&x.grup===g&&String(x.kart)===String(no)&&x.id!==r.id).sort((a,c)=>(a.giris||'').localeCompare(c.giris||''));
+  const sat=(e,d)=>'<div class="tg-kb-s"><span>'+e+'</span><b>'+d+'</b></div>';
+  ac('<h3>'+esc(no)+' Numaralı Kart</h3><p class="not" style="margin:-6px 0 12px">'+esc(tgYer(k,g))+' · şu an '+(z?'ziyaretçide':'taşeronda')+'</p><div class="tg-kb">'+
+   sat('Adı Soyadı',esc(r.ad))+(r.firma?sat(z?'Firma / Kurum':'Firma',esc(r.firma)):'')+(z?(r.ziyaret?sat('Ziyaret Edilen',esc(r.ziyaret)):''):(r.bolum?sat('İlgili Bölüm',esc(r.bolum)):''))+sat('Plaka',esc(r.plaka||'—'))+
+   sat('Giriş Saati',esc(r.giris||'—')+(r.devir?' <em class="tg-devir">'+esc(tgDevirYaz(r.devir))+'</em>':''))+sat('Kontrol Eden',esc(r.kontrol||'—'))+'</div>'+
+   (gecmis.length?'<p class="tg-kb-bas">Bugün bu kartı kullananlar</p><ul class="tg-kb-g">'+gecmis.map(x=>'<li><b>'+esc(x.ad)+'</b>'+(x.firma?' · '+esc(x.firma):'')+'<small>'+esc(x.giris||'')+(x.cikis?' → '+esc(x.cikis):'')+(x.kartYok?' · kart verilmedi':'')+'</small></li>').join('')+'</ul>':'')+
+   '<div class="kd-dug"><button class="btn ana" type="button" id="tg-kb-cik">Çıkış Yap</button><button class="btn" type="button" id="tg-kb-git">Giriş - Çıkış Listesine Git</button><button class="btn" type="button" id="tg-kb-kapat">Kapat</button></div>');
+  $('tg-kb-kapat').addEventListener('click',kapat);
+  $('tg-kb-cik').addEventListener('click',()=>{kapat();setTimeout(()=>tgCikis(r,st),80)});
+  $('tg-kb-git').addEventListener('click',()=>{kapat();tgKapi=k;tgGrup=g;tgTakip=true;tgGun=tgBugun();tgSecKaydet();location.hash='giris'});
  };
  // ---- Toplu giriş
  const tgToplu=()=>{
