@@ -1743,7 +1743,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    '<div class="f-iki"><div><label for="tg-f-plaka">Plaka</label><input id="tg-f-plaka" autocomplete="off" autocapitalize="characters" value="'+esc(r?r.plaka||'':'Yaya')+'"></div>'+
    '<div><label for="tg-f-giris">Giriş Saati</label><div class="f-saat"><input id="tg-f-giris" inputmode="numeric" autocomplete="off" placeholder="SS:DD" maxlength="5" value="'+esc(r?r.giris||'':simdiSaat())+'"><button type="button" data-simdi="tg-f-giris">Şimdi</button></div></div></div>'+
    (yeni?'':'<div class="f-iki"><div><label for="tg-f-cikis">Çıkış Saati</label><div class="f-saat"><input id="tg-f-cikis" inputmode="numeric" autocomplete="off" placeholder="SS:DD" maxlength="5" value="'+esc(r.cikis||'')+'"><button type="button" data-simdi="tg-f-cikis">Şimdi</button></div></div>'+
-     '<div><label class="tg-onay"><input type="checkbox" id="tg-f-yok"'+(r.kartYok?' checked':'')+'> Kartı vermedi</label></div></div><p class="not" style="margin:6px 0 0">Kontrol eden: '+esc(r.kontrol||'—')+'</p>')+
+     '<div><label class="tg-onay"><input type="checkbox" id="tg-f-yok"'+(r.kartYok?' checked':'')+'> Kartı vermedi</label></div></div><p class="not" style="margin:6px 0 0">Girişi yapan: '+esc(r.kontrol||'—')+(r.cikis?' · Çıkışı yapan: '+esc(r.cikisKontrol||'—'):'')+'</p>')+
    '<div class="hata" id="tg-f-hata" role="alert"></div>'+
    '<div class="dugmeler">'+(yeni||!yonetici?'':'<button class="btn sil" type="button" id="tg-f-sil">Sil</button>')+'<button class="btn" type="button" id="tg-f-iptal">İptal</button><button class="btn ana" type="submit">'+(yeni?'Girişi Kaydet':'Kaydet')+'</button></div></form>');
   sayfa.querySelectorAll('[data-simdi]').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.simdi).value=simdiSaat()}));
@@ -1766,6 +1766,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    if(cikis&&!saatGecerli(cikis)){H.textContent='Çıkış saatini SS:DD şeklinde yaz.';return}
    if(!cikis){const cak=tgAcik(st,k,g).find(x=>String(x.kart)===String(kart)&&(!r||x.id!==r.id));if(cak){H.textContent=kart+' numaralı kart zaten '+cak.ad+' kişisinde. Başka kart seç.';return}}
    const o={...(r||{id:tgId(),kapi:k,grup:g,kontrol:nobetci||''}),kart:String(kart),ad,firma,plaka:pl,giris,cikis,kartYok:yok};
+   if(!cikis)o.cikisKontrol='';else if(!r||!r.cikis)o.cikisKontrol=nobetci||'';
    if(z)o.ziyaret=tgEsle($('tg-f-ziyaret').value,L.personel);else o.bolum=buyut($('tg-f-bolum').value)||'Fabrika';
    if(yeni){st.kayit.push(o);try{localStorage.setItem('gn-giris-son',JSON.stringify({bolum:o.bolum||son.bolum||''}))}catch(e){}}
    else{const i=st.kayit.findIndex(x=>x.id===r.id);if(i>=0)st.kayit[i]=o}
@@ -1785,7 +1786,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   $('tg-c-vaz').addEventListener('click',kapat);
   const bitir=yok=>{const c=saatDuzen($('tg-c-saat').value);if(!saatGecerli(c)){$('tg-c-hata').textContent='Saati SS:DD şeklinde yaz.';return}
    const i=st.kayit.findIndex(x=>x.id===r.id);if(i<0){kapat();return}const once=kopya(st.kayit[i]);
-   st.kayit[i]={...st.kayit[i],cikis:c,kartYok:yok};tgKaydet(st);kapat();
+   st.kayit[i]={...st.kayit[i],cikis:c,kartYok:yok,cikisKontrol:nobetci||''};tgKaydet(st);kapat();
    if(yok){if(kapilar[r.kapi])kapilar[r.kapi].iadeEkle(r.grup,r.kart,{kim:r.ad,firma:r.firma});hareket('Taşeron Giriş-Çıkış: '+r.kart+' numaralı kart verilmedi – '+r.ad+(r.firma?' ('+r.firma+')':'')+' · '+tgYer(r.kapi,r.grup))}
    geriBarGoster(r.ad+' çıkış yaptı'+(yok?', kart verilmedi':''),()=>{const j=st.kayit.findIndex(x=>x.id===r.id);if(j>=0)st.kayit[j]=once;tgKaydet(st);if(yok&&kapilar[r.kapi])kapilar[r.kapi].iadeKaldir(r.grup,r.kart)});
   };
@@ -1798,7 +1799,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   const sat=(e,d)=>'<div class="tg-kb-s"><span>'+e+'</span><b>'+d+'</b></div>';
   ac('<h3>'+esc(no)+' Numaralı Kart</h3><p class="not" style="margin:-6px 0 12px">'+esc(tgYer(k,g))+' · şu an '+(z?'ziyaretçide':'taşeronda')+'</p><div class="tg-kb">'+
    sat('Adı Soyadı',esc(r.ad))+(r.firma?sat(z?'Firma / Kurum':'Firma',esc(r.firma)):'')+(z?(r.ziyaret?sat('Ziyaret Edilen',esc(r.ziyaret)):''):(r.bolum?sat('İlgili Bölüm',esc(r.bolum)):''))+sat('Plaka',esc(r.plaka||'—'))+
-   sat('Giriş Saati',esc(r.giris||'—')+(r.devir?' <em class="tg-devir">'+esc(tgDevirYaz(r.devir))+'</em>':''))+sat('Kontrol Eden',esc(r.kontrol||'—'))+'</div>'+
+   sat('Giriş Saati',esc(r.giris||'—')+(r.devir?' <em class="tg-devir">'+esc(tgDevirYaz(r.devir))+'</em>':''))+sat('Girişi Yapan',esc(r.kontrol||'—'))+'</div>'+
    (gecmis.length?'<p class="tg-kb-bas">Bugün bu kartı kullananlar</p><ul class="tg-kb-g">'+gecmis.map(x=>'<li><b>'+esc(x.ad)+'</b>'+(x.firma?' · '+esc(x.firma):'')+'<small>'+esc(x.giris||'')+(x.cikis?' → '+esc(x.cikis):'')+(x.kartYok?' · kart verilmedi':'')+'</small></li>').join('')+'</ul>':'')+
    '<div class="kd-dug"><button class="btn ana" type="button" id="tg-kb-cik">Çıkış Yap</button><button class="btn" type="button" id="tg-kb-git">Giriş - Çıkış Listesine Git</button><button class="btn" type="button" id="tg-kb-kapat">Kapat</button></div>');
   $('tg-kb-kapat').addEventListener('click',kapat);
@@ -1861,7 +1862,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    '</ul><div class="dugmeler"><button class="btn" type="button" id="tg-u-kapat">Kapat</button></div>');
   $('tg-u-kapat').addEventListener('click',kapat);
   $('tg-u').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;const li=b.closest('li'),i=st.kayit.findIndex(x=>x.id===li.dataset.id);if(i<0)return;const r=st.kayit[i],u=b.dataset.u;
-   if(u==='ic')st.kayit[i]={...r,gece:st.gun};else st.kayit[i]={...r,cikis:simdiSaat(),kartYok:u==='yok'};
+   if(u==='ic')st.kayit[i]={...r,gece:st.gun};else st.kayit[i]={...r,cikis:simdiSaat(),kartYok:u==='yok',cikisKontrol:nobetci||''};
    tgKaydet(st);
    if(u==='yok'){if(kapilar[r.kapi])kapilar[r.kapi].iadeEkle(r.grup,r.kart,{kim:r.ad,firma:r.firma});hareket('Taşeron Giriş-Çıkış: '+r.kart+' numaralı kart verilmedi – '+r.ad+(r.firma?' ('+r.firma+')':'')+' · '+tgYer(r.kapi,r.grup))}
    li.querySelector('.tg-u-dug').outerHTML='<p class="tg-u-tamam">✓ '+(u==='ic'?'İçeride, ertesi güne taşınacak':u==='al'?'Çıkış yaptı, kart alındı':'Kart verilmedi olarak işaretlendi')+'</p>';
@@ -1873,7 +1874,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   const st=tgD(tgGun),z=tgGrup==='ziyaretci',b=tgBugun();
   const l=st.kayit.filter(r=>r.kapi===tgKapi&&r.grup===tgGrup).slice().sort((a,c)=>(a.giris||'').localeCompare(c.giris||'')||Number(a.kart)-Number(c.kart));
   const bas=['Sayı','Kart No','Adı Soyadı',z?'Firma / Kurum':'Çalıştığı Firma Adı',z?'Ziyaret Edilen Kişi':'İlgili Bölüm','Plaka','Giriş Saati','Çıkış Saati','Kontrol Eden'];
-  const sat=l.map((r,i)=>[i+1,r.kart||'',r.ad||'',r.firma||'',(z?r.ziyaret:r.bolum)||'',r.plaka||'',(r.giris||'')+(r.devir?' ('+gunYaz(r.devir).slice(0,5)+')':''),r.cikis?(r.cikis+(r.kartYok?' (kart verilmedi)':'')):(st.gun<b?'Ertesi güne devretti':''),r.kontrol||'']);
+  const sat=l.map((r,i)=>[i+1,r.kart||'',r.ad||'',r.firma||'',(z?r.ziyaret:r.bolum)||'',r.plaka||'',(r.giris||'')+(r.devir?' ('+gunYaz(r.devir).slice(0,5)+')':''),r.cikis?(r.cikis+(r.kartYok?' (kart verilmedi)':'')):(st.gun<b?'Ertesi güne devretti':''),r.kontrol&&r.cikis&&r.cikisKontrol&&r.cikisKontrol!==r.kontrol?r.kontrol+' / '+r.cikisKontrol:(r.kontrol||r.cikisKontrol||'')]);
   const ad=(z?'Ziyaretci':'Taseron')+'_Giris_Cikis_'+tgKapi.toUpperCase()+'_Kapi_'+gunYaz(st.gun).replace(/\//g,'-')+'.xlsx';
   return {l,bas,sat,ad,baslik:(z?'Ziyaretçi':'Taşeron')+' Giriş - Çıkış Takip Formu',alt:'Tarih: '+gunYaz(st.gun)+'  ·  '+tgYer(tgKapi,tgGrup),ic:l.filter(r=>r.giris&&!r.cikis).length,cik:l.filter(r=>r.cikis).length,yok:l.filter(r=>r.kartYok).length};
  };
@@ -1881,8 +1882,8 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   const C=(v,s2)=>({v,s:s2}),n=x.l.length;
   const satirlar=[{h:24,c:[C(x.baslik,1)]},{c:[C(x.alt,4)]},{c:[]},{h:32,c:x.bas.map(t=>C(t,2))},
    ...x.sat.map(r=>({c:r.map((v,i)=>C(v,[0,1,5,6,7].includes(i)?5:3))})),{c:[]},
-   {c:[C('Toplam Kayıt',4),null,C(n,4)]},{c:[C('İçeride',4),null,C(x.ic,4)]},{c:[C('Çıkış Yapan',4),null,C(x.cik,4)]},{c:[C('Kartı Vermeden Çıkan',4),null,C(x.yok,4)]}];
-  return xlsxYap(x.alt.slice(7,17).replace(/\//g,'.'),satirlar,[7,9,24,24,20,12,13,22,22],['A1:I1','A2:I2',...[6,7,8,9].map(k=>'A'+(n+k)+':B'+(n+k))],4);
+   {c:[C('Toplam Kayıt',4),null,null,C(n,4)]},{c:[C('İçeride',4),null,null,C(x.ic,4)]},{c:[C('Çıkış Yapan',4),null,null,C(x.cik,4)]},{c:[C('Kartı Vermeden Çıkan',4),null,null,C(x.yok,4)]}];
+  return xlsxYap(x.alt.slice(7,17).replace(/\//g,'.'),satirlar,[7,9,24,24,20,12,13,22,34],['A1:I1','A2:I2',...[6,7,8,9].map(k=>'A'+(n+k)+':C'+(n+k))],4);
  };
  const tgExcel=()=>{
   const x=tgExcelVeri(),not=$('tg-not');
