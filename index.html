@@ -1439,13 +1439,13 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  const girisBaslat=()=>{
   kilitle();gAyar('bekle','Bağlanıyor…');
   if(!fbAuth){gAyar('erisim',window.firebase?'Uygulama ayarları eksik.':'Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip uygulamayı yeniden aç.');return}
-  fbAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(()=>{});
+  fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
   fbAuth.onAuthStateChanged(u=>{
    if(u){
     yonetici=String(u.email||'').toLowerCase()===YONETICI;yetkiUygula();
     dbCoz(fdb);
     if(gMod==='degis')return;
-    let n='';try{n=sessionStorage.getItem(NOB)||''}catch(e){}
+    let n='';try{n=localStorage.getItem(NOB)||sessionStorage.getItem(NOB)||''}catch(e){}
     if(yonetici){if(n===YONETICI_AD){nobetciAyarla(n);ac2()}else{isimGir(YONETICI_AD);location.hash=''}return}
     if(n){nobetciAyarla(n);ac2()}else isimSec();
    }else{kilitle();gAyar('giris','Devam etmek için giriş yap.')}
@@ -1482,7 +1482,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  $('cikisBtn').addEventListener('click',async()=>{
   $('cikisBtn').disabled=true;
   try{if(nobetci){hareket('Çıkış yaptı');vardiyaYaz(nobetci,false);const d=await dbSoz;if(d&&d.waitForPendingWrites)await Promise.race([d.waitForPendingWrites(),new Promise(r=>setTimeout(r,2500))])}}catch(e){}
-  nobetci='';try{sessionStorage.removeItem(NOB)}catch(e){}
+  nobetci='';try{localStorage.removeItem(NOB);sessionStorage.removeItem(NOB)}catch(e){}
   try{await fbAuth.signOut()}catch(e){}
   location.reload();
  });
@@ -1496,7 +1496,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  // ---------- Nöbetçi seçimi ----------
  const NOB='gn-nobetci';
  const gBul=ad=>(veri.gorevliler||[]).find(g=>g.ad===ad);
- const nobetciAyarla=ad=>{nobetci=ad;try{sessionStorage.setItem(NOB,ad)}catch(e){};const g=gBul(ad);$('nobetciAd').textContent='Nöbetçi: '+ad+(g&&g.poz?' · '+g.poz:'')+(yonetici?' · Yönetici':'');zilCiz()};
+ const nobetciAyarla=ad=>{nobetci=ad;try{localStorage.setItem(NOB,ad)}catch(e){};const g=gBul(ad);$('nobetciAd').textContent='Nöbetçi: '+ad+(g&&g.poz?' · '+g.poz:'')+(yonetici?' · Yönetici':'');zilCiz()};
  const yetkiUygula=()=>{$('sifreDegis').hidden=!yonetici;$('nobetciDegis').hidden=yonetici;$('a-plakaListe').hidden=!yonetici;$('g-ekleAlan').hidden=!yonetici;document.body.classList.toggle('yonetici',yonetici)};
  const siraliG=()=>(veri.gorevliler||[]).slice().sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr'));
  // vardiya durumu: bugünkü son giriş/çıkış hareketine göre
@@ -1519,7 +1519,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   if(nobetci&&nobetci!==ad){hareket('Çıkış yaptı (nöbeti '+ad+' devraldı)');vardiyaYaz(nobetci,false)}
   const ayni=nobetci===ad;
   nobetciAyarla(ad);ac2();gAyar('giris','Devam etmek için giriş yap.');
-  if(!ayni){hareket('Uygulamaya giriş yaptı');vardiyaYaz(ad,true);try{sessionStorage.setItem('gn-girisT',String(Date.now()))}catch(e){}}
+  if(!ayni){hareket('Uygulamaya giriş yaptı');vardiyaYaz(ad,true);try{localStorage.setItem('gn-girisT',String(Date.now()))}catch(e){}}
  };
  const isimOnay=ad=>{
   const g=gBul(ad)||{ad};
@@ -2283,8 +2283,8 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   });
   dinle('vardiya/durum',sn=>{vardiya=sn.exists?kopya(sn.data())||{}:{};ozetCiz();
    // Yönetici bu cihazdaki nöbetçinin vardiyasını bitirdiyse nöbetçi seçme ekranına dön
-   if(!yonetici&&nobetci){const v=vardiya[nobetci];let gt=0;try{gt=Number(sessionStorage.getItem('gn-girisT'))||0}catch(e){}
-    if(v&&v.on===false&&v.zorla&&Number(v.t)>gt){try{sessionStorage.removeItem(NOB)}catch(e){}nobetci='';kapat();isimSec();tost('Vardiyan yönetici tarafından sonlandırıldı. Devam etmek için adını seç.')}}
+   if(!yonetici&&nobetci){const v=vardiya[nobetci];let gt=0;try{gt=Number(localStorage.getItem('gn-girisT')||sessionStorage.getItem('gn-girisT'))||0}catch(e){}
+    if(v&&v.on===false&&v.zorla&&Number(v.t)>gt){try{localStorage.removeItem(NOB);sessionStorage.removeItem(NOB)}catch(e){}nobetci='';kapat();isimSec();tost('Vardiyan yönetici tarafından sonlandırıldı. Devam etmek için adını seç.')}}
   });
   dinle('yonetim/anahtarlar',sn=>{anahtarAdlari=sn.exists&&Array.isArray((sn.data()||{}).liste)?kopya(sn.data().liste):[];anTaban=kopya(anahtarAdlari);anCizEger()});
   anAbone();
