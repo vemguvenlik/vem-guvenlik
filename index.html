@@ -1384,7 +1384,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    if(yeni)aKayit.push({id:yeniId('a'),...kayit});else Object.assign(aKayit.find(x=>x.id===r.id)||{},kayit);
    aKaydet();
    veri.plakalar[plaka]={ad,poz,marka};kaydet();
-   let ek='';if(aGun===gunAnahtar(new Date())){if(cikis&&!(r&&r.cikis))ek=opAracCikis(plaka);else if(giris&&!cikis&&!(r&&r.giris))ek=opAracGiris({plaka,ad,poz,marka},giris)}
+   let ek='';if(cikis&&!(r&&r.cikis)){if(opSenkGun())ek=opAracCikis(plaka)}else if(aGun===gunAnahtar(new Date())&&giris&&!cikis&&!(r&&r.giris))ek=opAracGiris({plaka,ad,poz,marka},giris);
    aCiz();kapat();
    hareket('Personel Araçları: '+plaka+(yeni?' eklendi':' kaydı güncellendi')+ek);
   });
@@ -1409,8 +1409,13 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  const opSakla=()=>{try{localStorage.setItem('gn-otopark',JSON.stringify(opYer))}catch(e){}};
  const opAtamaSakla=()=>{try{localStorage.setItem('gn-otopark-atama',JSON.stringify(opAtama))}catch(e){}};
  const opDolu=()=>OP_YERLER.filter(y=>opYer[y]&&opYer[y].plaka);
- const opNerede=pk=>OP_YERLER.find(y=>opYer[y]&&opYer[y].plaka===pk);
- const opSahipYer=pk=>OP_YERLER.find(y=>opAtama[y]&&opAtama[y].plaka===pk);
+ // Plakaları boşluk/tire/küçük harf farkı gözetmeden karşılaştır ("34ABC941" = "34 abc 941")
+ const opPk=t=>String(t||'').toLocaleUpperCase('tr-TR').replace(/[^0-9A-ZÇĞİÖŞÜ]/g,'');
+ const opAyni=(a,b)=>!!opPk(a)&&opPk(a)===opPk(b);
+ // Personel Araçları'nda dün ya da bugünün tablosundan yapılan çıkış kapalı otoparkı da boşaltır
+ const opSenkGun=()=>{const d=new Date();d.setDate(d.getDate()-1);return aGun>=gunAnahtar(d)};
+ const opNerede=pk=>OP_YERLER.find(y=>opYer[y]&&opAyni(opYer[y].plaka,pk));
+ const opSahipYer=pk=>OP_YERLER.find(y=>opAtama[y]&&opAyni(opAtama[y].plaka,pk));
  const opGunYaz=g=>{if(!g||g===opBugun())return '';const d=new Date();d.setDate(d.getDate()-1);return g===gunAnahtar(d)?'dünden':gunYaz(g).slice(0,5)+'\'den'};
  const opIcerdeCiz=()=>{if(!$('v-otopark').hidden)opCiz()};
  // Sadece değişen yerleri yaz (aynı anda iki kişi farklı yerlere park ederse birbirini ezmez)
@@ -1466,12 +1471,12 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   if(fn()){aKaydet();aCiz()}
  };
  const opPaGiris=o=>{opPaIs(()=>{
-  const r=aKayit.find(x=>x.plaka===o.plaka&&!x.cikis);
+  const r=aKayit.find(x=>opAyni(x.plaka,o.plaka)&&!x.cikis);
   if(r&&r.giris)return false;
   if(r)r.giris=o.giris;else aKayit.push({id:yeniId('a'),plaka:o.plaka,ad:o.ad||'',poz:o.poz||'',marka:o.marka||'',giris:o.giris,cikis:'',devir:''});
   return true});return ''};
  const opPaCikis=pk=>{const c=simdiSaat();opPaIs(()=>{
-  const r=aKayit.find(x=>x.plaka===pk&&x.giris&&!x.cikis);if(!r)return false;
+  const r=aKayit.find(x=>opAyni(x.plaka,pk)&&x.giris&&!x.cikis);if(!r)return false;
   r.cikis=c;return true});return ''};
  const opBoyut=()=>{
   const cw=$('op-harita').clientWidth||320;
@@ -1828,7 +1833,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  });
  $('a-liste').addEventListener('click',e=>{
   const c=e.target.closest('[data-cik]');
-  if(c){const r=aKayit.find(x=>x.id===c.dataset.cik);if(r){r.cikis=simdiSaat();aKaydet();const ek=aGun===gunAnahtar(new Date())?opAracCikis(r.plaka):'';aCiz();hareket('Personel Araçları: '+r.plaka+' çıkış yaptı ('+r.cikis+')'+ek)}return}
+  if(c){const r=aKayit.find(x=>x.id===c.dataset.cik);if(r){r.cikis=simdiSaat();aKaydet();const ek=opSenkGun()?opAracCikis(r.plaka):'';aCiz();hareket('Personel Araçları: '+r.plaka+' çıkış yaptı ('+r.cikis+')'+ek)}return}
   const g=e.target.closest('[data-gir]');
   if(g){const r=aKayit.find(x=>x.id===g.dataset.gir);if(r){r.giris=simdiSaat();aKaydet();const ek=aGun===gunAnahtar(new Date())?opAracGiris(r,r.giris):'';aCiz();hareket('Personel Araçları: '+r.plaka+' giriş yaptı ('+r.giris+')'+ek)}return}
   const pl=e.target.closest('td.plaka');if(!pl)return;
