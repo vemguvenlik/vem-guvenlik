@@ -771,6 +771,27 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
 
 <script>
 {
+ // ---------- Deneme sürümü (/test/ adresi) ----------
+ // Aynı uygulama, ama kayıtlar Firebase'de ayrı bir yerde (deneme/veri/...) ve telefon hafızasında
+ // ayrı anahtarlarla tutulur; canlı uygulamanın verisine hiçbir şekilde yazmaz.
+ const DENEME=/\/test\//.test(location.pathname);
+ if(DENEME){
+  try{const P='deneme:',S=Storage.prototype,g=S.getItem,st=S.setItem,r=S.removeItem,k=S.key;
+   S.getItem=function(x){return g.call(this,P+x)};
+   S.setItem=function(x,v){return st.call(this,P+x,v)};
+   S.removeItem=function(x){return r.call(this,P+x)};
+   S.key=function(i){const x=k.call(this,i);return x&&x.startsWith(P)?x.slice(P.length):'~'};
+   S.clear=function(){};
+  }catch(e){}
+  document.title='DENEME – '+document.title;
+  const b=document.createElement('div');b.id='denemeBant';
+  b.innerHTML='<b>DENEME</b><span>gerçek kayıt değil</span><button type="button" id="denemeKopya">Canlıdan kopyala</button>';
+  document.body.appendChild(b);document.body.classList.add('deneme');
+  const cs=document.createElement('style');
+  cs.textContent='#denemeBant{position:fixed;left:0;right:0;top:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:calc(env(safe-area-inset-top) + 4px) 10px 4px;background:#f59e0b;color:#1a1300;font:600 12px "Red Hat Text",system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25)}#denemeBant b{font-weight:800;letter-spacing:.04em}#denemeBant button{border:1px solid #1a1300;background:rgba(255,255,255,.55);color:#1a1300;border-radius:8px;font:700 11.5px "Red Hat Text",system-ui,sans-serif;padding:3px 8px;cursor:pointer}body:not(.yonetici) #denemeKopya{display:none}';
+  document.head.appendChild(cs);
+  const pd=()=>{document.body.style.paddingTop=b.offsetHeight+'px'};pd();addEventListener('resize',pd);
+ }
  const $=i=>document.getElementById(i);
  let tostZ=null,nobetci='';
  let geriBarZ=null;
@@ -1849,6 +1870,9 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  const epostaYap=k=>{k=String(k).trim().toLocaleLowerCase('tr-TR');if(k.includes('@'))return k;k=k.replace(/[çğıöşü]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'}[c])).replace(/[^a-z0-9._-]/g,'');return k+'@'+KULLANICI_ALANI};
  let fbAuth=null,fdb=null,dbCoz;
  const dbSoz=new Promise(r=>{dbCoz=r});
+ // Deneme sürümünde tüm okuma/yazmalar deneme/veri/ altına yönlenir
+ const DKOK='deneme/veri/';
+ const dbSar=f=>new Proxy(f,{get(t,k){if(k==='doc')return p=>t.doc(DKOK+p);if(k==='collection')return p=>t.collection(DKOK+p);const v=t[k];return typeof v==='function'?v.bind(t):v}});
  try{if(FIREBASE_CONFIG&&window.firebase){firebase.initializeApp(FIREBASE_CONFIG);fbAuth=firebase.auth();fdb=firebase.firestore();try{const pr=fdb.enablePersistence&&fdb.enablePersistence({synchronizeTabs:true});if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}}catch(e){}
  // ---------- Giriş ekranı (ortak kullanıcı adı / şifre) ----------
  let gMod='bekle';
@@ -1876,7 +1900,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   fbAuth.onAuthStateChanged(u=>{
    if(u){
     yonetici=String(u.email||'').toLowerCase()===YONETICI;yetkiUygula();
-    dbCoz(fdb);
+    dbCoz(DENEME?dbSar(fdb):fdb);
     if(gMod==='degis')return;
     let n='';try{n=localStorage.getItem(NOB)||sessionStorage.getItem(NOB)||''}catch(e){}
     if(yonetici){if(n===YONETICI_AD){nobetciAyarla(n);ac2()}else{isimGir(YONETICI_AD);location.hash=''}return}
@@ -2940,6 +2964,25 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  window.addEventListener('offline',cevrimCiz);
  window.addEventListener('online',async()=>{cevrimCiz();const d=await dbSoz;if(d&&d.waitForPendingWrites){try{await d.waitForPendingWrites();tost('İnternet geldi; bekleyen kayıtlar gönderildi.')}catch(e){}}});
  cevrimCiz();
+ // Deneme: canlı verilerin bir kopyasını deneme alanına al (canlıdan sadece OKUR)
+ if(DENEME&&$('denemeKopya'))$('denemeKopya').addEventListener('click',()=>{
+  if(!yonetici){tost('Canlı verileri sadece yönetici kopyalayabilir.');return}
+  ac('<h3>Canlı Verileri Kopyala</h3><p class="not" style="margin:-6px 0 12px">Canlı uygulamadaki rehber, görevliler, plaka listesi, kart sayıları, anahtarlar, kapalı otopark ve dün-bugünün araç / taşeron listeleri deneme sürümüne kopyalanır. Canlı veriler değişmez. Deneme sürümündeki mevcut kayıtların üzerine yazılır.</p><div class="hata" id="dk-hata"></div><div class="dugmeler"><button class="btn" type="button" id="dk-iptal">Vazgeç</button><button class="btn ana" type="button" id="dk-tamam">Kopyala</button></div>');
+  $('dk-iptal').addEventListener('click',kapat);
+  $('dk-tamam').addEventListener('click',async()=>{
+   if(!fdb){$('dk-hata').textContent='Sunucuya bağlanılamadı.';return}
+   $('dk-tamam').disabled=true;$('dk-tamam').textContent='Kopyalanıyor…';
+   const bug=new Date(),dun=new Date();dun.setDate(dun.getDate()-1);
+   const yollar=['rehber/veri','yonetim/gorevliler','yonetim/anahtarlar','vardiya/durum','otopark/durum','otopark/atama',...KAPILAR.map(K=>'kart-'+K.kod+'/guncel'),...[dun,bug].flatMap(d=>['arac/'+gunAnahtar(d),'giris/'+gunAnahtar(d)])];
+   try{
+    let n=0;
+    for(const y of yollar){const sn=await fdb.doc(y).get({source:'server'});if(sn.exists){await fdb.doc(DKOK+y).set(sn.data());n++}}
+    const qs=await fdb.collection('anahtarKayit').where('iade','==',false).get({source:'server'});
+    for(const d of qs.docs){await fdb.doc(DKOK+'anahtarKayit/'+d.id).set(d.data());n++}
+    $('dk-hata').textContent='';tost(n+' kayıt kopyalandı. Uygulama yenileniyor…');setTimeout(()=>location.reload(),1500);
+   }catch(e){$('dk-hata').textContent='Kopyalanamadı: '+(e&&e.code?e.code:'bağlantı hatası')+'. Firebase kuralları deneme alanına yazmaya izin vermiyor olabilir.';$('dk-tamam').disabled=false;$('dk-tamam').textContent='Tekrar Dene'}
+  });
+ });
  goster();
  girisBaslat();
  baglan();
