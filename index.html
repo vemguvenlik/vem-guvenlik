@@ -377,6 +377,11 @@ header:not(.alt) .cikis{margin-left:0}
 .op-dug{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.op-dug .btn{margin:0;width:100%;min-height:50px}
 .op-evNot{margin:-4px 0 10px;padding:8px 10px;border-radius:10px;background:light-dark(#e6eefc,#132a5c);color:light-dark(#1d3f8f,#a9c2f5);font-weight:700;font-size:13px}
 .a-araKutu input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.op-s span.sh{opacity:.5;font-weight:600}
+.op-s.yab{border:2px solid var(--acc)}
+.op-chip.bosY{background:var(--soft);color:var(--muted)}
+.op-u-dug{grid-template-columns:repeat(2,minmax(0,1fr))}
+.op-metin{width:100%;min-height:200px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px/1.5 "Red Hat Text",system-ui,sans-serif;resize:vertical}
 label.op-onay{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:12px;font-weight:700;cursor:pointer}
 .op-onay input{width:24px!important;height:24px!important;min-height:0!important;flex:none;margin:0;padding:0!important;accent-color:var(--c1)}
 .a-ozet{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 10px;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}
@@ -678,7 +683,8 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   <div class="a-araKutu op-bul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="op-ara" type="search" placeholder="Plaka, isim ya da yer ara (ör. A5)" autocomplete="off" enterkeyhint="search" aria-label="Otoparkta araç ara"><button type="button" id="op-araTemiz" aria-label="Aramayı temizle" hidden>×</button></div>
   <h2 class="an-bas" id="op-listeBas">Otoparktaki Araçlar</h2>
   <ul class="op-liste" id="op-liste"></ul>
-  <p class="not">Boş yere dokun, aracı park et. Dolu yere dokun; çıkış, yer değiştirme ya da düzenleme yap. Listeden bir araca dokununca yeri haritada yanıp söner. EA yerlerine sadece elektrikli araçlar park edebilir.</p>
+  <button class="sifre-link" id="op-sahipBtn" type="button" hidden>Yer Sahipleri (Yönetici)</button>
+  <p class="not">Personel Araçları ile bağlıdır: orada giriş yapan aracın sabit yeri otomatik dolar, çıkış yapınca boşalır. Burada yapılan giriş-çıkış da Personel Araçları tablosuna yazılır. Silik plaka o yerin sahibidir. EA yerlerine sadece elektrikli araçlar park edebilir. 00:00'da içeride kalan araç varsa uyarı çıkar.</p>
  </section>
  <section class="view" id="v-kart" hidden>
   <div id="kapi-a" class="kapi"></div>
@@ -1353,12 +1359,15 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    if(yeni)aKayit.push({id:yeniId('a'),...kayit});else Object.assign(aKayit.find(x=>x.id===r.id)||{},kayit);
    aKaydet();
    veri.plakalar[plaka]={ad,poz,marka};kaydet();
+   let ek='';if(aGun===gunAnahtar(new Date())){if(cikis&&!(r&&r.cikis))ek=opAracCikis(plaka);else if(giris&&!cikis&&!(r&&r.giris))ek=opAracGiris({plaka,ad,poz,marka},giris)}
    aCiz();kapat();
-   hareket('Personel Araçları: '+plaka+(yeni?' eklendi':' kaydı güncellendi'));
+   hareket('Personel Araçları: '+plaka+(yeni?' eklendi':' kaydı güncellendi')+ek);
   });
  };
  $('a-ekle').addEventListener('click',()=>aForm(null));
  // ---------- Kapalı Otopark (44 yer: A1–A28, EA1–EA6 elektrikli, B1–B10) ----------
+ // Her yerin sabit bir sahibi (plakası) olabilir: otopark/atama. Anlık doluluk: otopark/durum.
+ // Personel Araçları ile otomatik bağlı: orada giriş → sahibinin yeri dolar, çıkış → yer boşalır (ve tersi).
  const OP_DUZEN={
   b910:['B10','G','B9','G'],
   ust:['A28','A27','A26','g','A25','A24','A23','EA4','EA5','EA6','A17','A18','A19','g','A20','A21','A22','EA1','EA2','EA3'],
@@ -1368,28 +1377,73 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  };
  const OP_YERLER=[...Array.from({length:28},(_,i)=>'A'+(i+1)),...Array.from({length:6},(_,i)=>'EA'+(i+1)),...Array.from({length:10},(_,i)=>'B'+(i+1))];
  const opEv=y=>y.startsWith('EA');
- let opYer={},opTasi=null,opAra='',opVurgu='',opVurguZ=null;
- try{const o=JSON.parse(localStorage.getItem('gn-otopark')||'null');if(o&&typeof o==='object'&&!Array.isArray(o))opYer=o}catch(e){}
+ const opBugun=()=>gunAnahtar(new Date());
+ let opYer={},opAtama={},opTasi=null,opAra='',opVurgu='',opVurguZ=null,opGeceBayrak='';
+ const opOku=k=>{try{const o=JSON.parse(localStorage.getItem(k)||'null');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return {}}};
+ opYer=opOku('gn-otopark');opAtama=opOku('gn-otopark-atama');
  const opSakla=()=>{try{localStorage.setItem('gn-otopark',JSON.stringify(opYer))}catch(e){}};
+ const opAtamaSakla=()=>{try{localStorage.setItem('gn-otopark-atama',JSON.stringify(opAtama))}catch(e){}};
  const opDolu=()=>OP_YERLER.filter(y=>opYer[y]&&opYer[y].plaka);
  const opNerede=pk=>OP_YERLER.find(y=>opYer[y]&&opYer[y].plaka===pk);
- const opGunYaz=g=>{if(!g||g===gunAnahtar(new Date()))return '';const d=new Date();d.setDate(d.getDate()-1);return g===gunAnahtar(d)?'dünden':gunYaz(g).slice(0,5)+'\'den'};
+ const opSahipYer=pk=>OP_YERLER.find(y=>opAtama[y]&&opAtama[y].plaka===pk);
+ const opGunYaz=g=>{if(!g||g===opBugun())return '';const d=new Date();d.setDate(d.getDate()-1);return g===gunAnahtar(d)?'dünden':gunYaz(g).slice(0,5)+'\'den'};
+ const opIcerdeCiz=()=>{if(!$('v-otopark').hidden)opCiz()};
  // Sadece değişen yerleri yaz (aynı anda iki kişi farklı yerlere park ederse birbirini ezmez)
- const opYaz=deg=>{
-  Object.entries(deg).forEach(([y,o])=>{if(o)opYer[y]=o;else delete opYer[y]});
-  opSakla();opCiz();
+ const opYazDoc=(yol,deg)=>{
   if(!db||!window.firebase)return;
   const FV=firebase.firestore.FieldValue,m={};
   Object.entries(deg).forEach(([y,o])=>{m[y]=o||FV.delete()});
-  db.doc('otopark/durum').set({yerler:m,t:Date.now()},{merge:true}).catch(()=>tost('Otopark kaydı ortak kayda yazılamadı. İnternet bağlantını kontrol et.'));
+  db.doc(yol).set({yerler:m,t:Date.now()},{merge:true}).catch(()=>tost('Otopark kaydı ortak kayda yazılamadı. İnternet bağlantını kontrol et.'));
+ };
+ const opYaz=deg=>{
+  Object.entries(deg).forEach(([y,o])=>{if(o)opYer[y]=o;else delete opYer[y]});
+  opSakla();opIcerdeCiz();
+  opYazDoc('otopark/durum',deg);
+ };
+ const opAtamaYaz=deg=>{
+  Object.entries(deg).forEach(([y,o])=>{if(o)opAtama[y]=o;else delete opAtama[y]});
+  opAtamaSakla();opIcerdeCiz();
+  opYazDoc('otopark/atama',deg);
  };
  const opSnap=sn=>{
   if(!sn.exists&&sn.metadata.fromCache)return;
   const d=sn.exists?(sn.data()||{}):{};
   opYer=d.yerler&&typeof d.yerler==='object'?kopya(d.yerler):{};
+  opGeceBayrak=String(d.gece||'');
   opSakla();
   if(opTasi&&!opYer[opTasi])opTasi=null;
-  if(!$('v-otopark').hidden)opCiz();
+  opIcerdeCiz();
+  setTimeout(opGeceKontrol,1500);
+ };
+ const opAtamaSnap=sn=>{
+  if(!sn.exists&&sn.metadata.fromCache)return;
+  const d=sn.exists?(sn.data()||{}):{};
+  opAtama=d.yerler&&typeof d.yerler==='object'?kopya(d.yerler):{};
+  opAtamaSakla();opIcerdeCiz();
+ };
+ // ---- Personel Araçları ile bağlantı ----
+ // Personel Araçları'nda giriş: plakanın sabit yeri boşsa otomatik doldur
+ const opAracGiris=(r,saat)=>{
+  const pk=r&&r.plaka;if(!pk||opNerede(pk))return '';
+  const y=opSahipYer(pk);if(!y||opYer[y])return '';
+  const a=opAtama[y]||{};
+  opYaz({[y]:{plaka:pk,ad:r.ad||a.ad||'',poz:r.poz||a.poz||'',marka:r.marka||a.marka||'',giris:saat||simdiSaat(),gun:opBugun(),kim:nobetci||'',t:Date.now(),ev:opEv(y)}});
+  return ' · Kapalı Otopark '+y+' doldu';
+ };
+ // Personel Araçları'nda çıkış: araç kapalı otoparktaysa yeri otomatik boşalt
+ const opAracCikis=pk=>{const y=opNerede(pk);if(!y)return '';opYaz({[y]:null});return ' · Kapalı Otopark '+y+' boşaldı'};
+ // Kapalı Otopark'ta giriş/çıkış: bugünkü Personel Araçları tablosuna da yaz
+ const opPaGiris=o=>{
+  if(aGun!==opBugun())return '';
+  const r=aKayit.find(x=>x.plaka===o.plaka&&!x.cikis);
+  if(r&&r.giris)return '';
+  if(r)r.giris=o.giris;else aKayit.push({id:yeniId('a'),plaka:o.plaka,ad:o.ad||'',poz:o.poz||'',marka:o.marka||'',giris:o.giris,cikis:'',devir:''});
+  aKaydet();aCiz();return ' · Personel Araçları girişi yazıldı';
+ };
+ const opPaCikis=pk=>{
+  if(aGun!==opBugun())return '';
+  const r=aKayit.find(x=>x.plaka===pk&&x.giris&&!x.cikis);if(!r)return '';
+  r.cikis=simdiSaat();aKaydet();aCiz();return ' · Personel Araçları çıkışı yazıldı';
  };
  const opBoyut=()=>{
   const cw=$('op-harita').clientWidth||320;
@@ -1402,15 +1456,16 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   if(n==='g')return '<i class="op-g"></i>';
   if(n==='-')return '<i class="op-s bos" aria-hidden="true"></i>';
   if(n==='G')return '<i class="op-yesil" aria-hidden="true"></i>';
-  const o=opYer[n],ev=opEv(n);
-  const c='op-s'+(o?' d':'')+(ev?' e':'')+(opBulunan.has(n)?' bul':'')+(opVurgu===n?' vur':'')+(opTasi&&!o?' hedef':'')+(opTasi===n?' tasinan':'');
-  return '<button type="button" class="'+c+'" data-yer="'+n+'" aria-label="'+n+(o?' dolu, '+esc(o.plaka):' boş')+(ev?', elektrikli araç yeri':'')+'"><b>'+n+'</b>'+(o?'<span>'+esc(String(o.plaka).replace(/\s+/g,''))+'</span>':'')+'</button>';
+  const o=opYer[n],a=opAtama[n],ev=opEv(n),yab=o&&a&&a.plaka&&o.plaka!==a.plaka;
+  const c='op-s'+(o?' d':'')+(ev?' e':'')+(yab?' yab':'')+(opBulunan.has(n)?' bul':'')+(opVurgu===n?' vur':'')+(opTasi&&!o?' hedef':'')+(opTasi===n?' tasinan':'');
+  const pl=o?o.plaka:a?a.plaka:'';
+  return '<button type="button" class="'+c+'" data-yer="'+n+'" aria-label="'+n+(o?' dolu, '+esc(o.plaka):' boş')+(!o&&a?', yer sahibi '+esc(a.plaka):'')+(ev?', elektrikli araç yeri':'')+'"><b>'+n+'</b>'+(pl?'<span'+(o?'':' class="sh"')+'>'+esc(String(pl).replace(/\s+/g,''))+'</span>':'')+'</button>';
  };
  const opCiz=()=>{
   if(!$('op-plan'))return;
   const d=opDolu(),q=aBos(opAra);
-  const uy=y=>{const o=opYer[y];return aBos(y+'|'+o.plaka+'|'+(o.ad||'')+'|'+(o.poz||'')+'|'+(o.marka||'')).includes(q)};
-  const l=q?d.filter(uy):d;
+  const uy=x=>x&&aBos((x.plaka||'')+'|'+(x.ad||'')+'|'+(x.poz||'')+'|'+(x.marka||'')).includes(q);
+  const l=q?OP_YERLER.filter(y=>aBos(y)===q||uy(opYer[y])||uy(opAtama[y])):d;
   opBulunan=new Set(q?l:[]);
   Object.entries(OP_DUZEN).forEach(([k,a])=>{$('op-'+k).innerHTML=a.map(opHucre).join('')});
   const evBos=OP_YERLER.filter(y=>opEv(y)&&!opYer[y]).length;
@@ -1418,34 +1473,36 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   $('op-tasiBar').hidden=!opTasi;
   if(opTasi&&opYer[opTasi])$('op-tasiMetin').textContent=opTasi+' yerindeki '+opYer[opTasi].plaka+' için yeni boş yeri seç.';
   $('op-araTemiz').hidden=!opAra;
-  $('op-listeBas').textContent='Otoparktaki Araçlar ('+d.length+')';
-  $('op-liste').innerHTML=l.length?l.map(y=>{const o=opYer[y],gy=opGunYaz(o.gun);return '<li><button type="button" data-yer="'+y+'"><span class="op-chip'+(opEv(y)?' e':'')+'">'+y+'</span><span class="op-li"><b>'+esc(o.plaka)+'</b><small>'+esc([o.ad,o.poz].filter(Boolean).join(' · ')||'—')+'</small></span><span class="op-sa">'+esc(o.giris||'')+(gy?'<small>'+esc(gy)+'</small>':'')+'</span></button></li>'}).join(''):'<li class="bos">'+(d.length?'Bu aramaya uyan araç yok.':'Otoparkta kayıtlı araç yok.')+'</li>';
+  $('op-listeBas').textContent=q?'Arama Sonucu ('+l.length+')':'Otoparktaki Araçlar ('+d.length+')';
+  $('op-liste').innerHTML=l.length?l.map(y=>{const o=opYer[y],a=opAtama[y]||{},x=o||a,gy=o?opGunYaz(o.gun):'';return '<li><button type="button" data-yer="'+y+'"><span class="op-chip'+(opEv(y)?' e':'')+(o?'':' bosY')+'">'+y+'</span><span class="op-li"><b>'+esc(x.plaka||'Atanmadı')+'</b><small>'+esc([x.ad,x.poz].filter(Boolean).join(' · ')||'—')+'</small></span><span class="op-sa">'+(o?esc(o.giris||'')+(gy?'<small>'+esc(gy)+'</small>':''):'<small>Dışarıda</small>')+'</span></button></li>'}).join(''):'<li class="bos">'+(q?'Bu aramaya uyan araç yok.':'Otoparkta kayıtlı araç yok.')+'</li>';
  };
  const opGoster=y=>{
   opVurgu=y;opCiz();clearTimeout(opVurguZ);
   const el=document.querySelector('#op-plan [data-yer="'+y+'"]');
   if(el)try{el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})}catch(e){el.scrollIntoView()}
-  opVurguZ=setTimeout(()=>{opVurgu='';if(!$('v-otopark').hidden)opCiz()},3200);
+  opVurguZ=setTimeout(()=>{opVurgu='';opIcerdeCiz()},3200);
  };
  const opEvSor=(plaka,y,evet)=>{
   ac('<h3>Elektrikli Araç Yeri</h3><p class="not" style="margin:-6px 0 12px">'+esc(y)+' sadece elektrikli araçlar içindir. <b>'+esc(plaka)+'</b> elektrikli mi?</p><div class="dugmeler"><button class="btn" type="button" id="oe-hayir">Hayır, Vazgeç</button><button class="btn ana" type="button" id="oe-evet">Evet, Elektrikli</button></div>');
   $('oe-hayir').addEventListener('click',()=>{kapat();tost('Elektrikli olmayan araç '+y+' yerine park edemez. Başka bir yer seç.')});
   $('oe-evet').addEventListener('click',()=>{kapat();evet()});
  };
+ const opPlakaListesi=()=>{const s=new Set(Object.keys(veri.plakalar||{}));OP_YERLER.forEach(y=>{if(opAtama[y]&&opAtama[y].plaka)s.add(opAtama[y].plaka)});return [...s].sort((a,b)=>a.localeCompare(b,'tr'))};
+ const opBilgi=pk=>{const y=opSahipYer(pk);return (y&&opAtama[y])||veri.plakalar?.[pk]||null};
  const opForm=(y,r)=>{
-  const yeni=!r,ev=opEv(y);
-  const plakalar=Object.keys(veri.plakalar||{}).sort((a,b)=>a.localeCompare(b,'tr'));
-  ac('<h3>'+esc(y)+' – '+(yeni?'Araç Park Et':'Kaydı Düzenle')+'</h3>'+(ev?'<p class="op-evNot">⚡ Elektrikli araç yeri: sadece elektrikli araçlar park edebilir.</p>':'')+'<form id="op-form" novalidate>'+
-   '<label for="of-plaka">Araç Plakası</label><input id="of-plaka" list="of-plakaListe" autocapitalize="characters" autocomplete="off" placeholder="Ör. 34 ABC 123" value="'+esc(r?.plaka)+'"><datalist id="of-plakaListe">'+plakalar.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist>'+
+  const yeni=!r,ev=opEv(y),a=opAtama[y];
+  const v=r||(a?{plaka:a.plaka,ad:a.ad,poz:a.poz,marka:a.marka,ev:ev}:null);
+  ac('<h3>'+esc(y)+' – '+(yeni?'Araç Park Et':'Kaydı Düzenle')+'</h3>'+(ev?'<p class="op-evNot">⚡ Elektrikli araç yeri: sadece elektrikli araçlar park edebilir.</p>':'')+(a?'<p class="not" style="margin:-4px 0 6px">Yer sahibi: <b>'+esc(a.plaka)+'</b>'+(a.ad?' · '+esc(a.ad):'')+'</p>':'')+'<form id="op-form" novalidate>'+
+   '<label for="of-plaka">Araç Plakası</label><input id="of-plaka" list="of-plakaListe" autocapitalize="characters" autocomplete="off" placeholder="Ör. 34 ABC 123" value="'+esc(v?.plaka)+'"><datalist id="of-plakaListe">'+opPlakaListesi().map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist>'+
    '<div class="oneri" id="of-oneri"></div>'+
-   '<label for="of-ad">Adı Soyadı</label><input id="of-ad" autocomplete="off" value="'+esc(r?.ad)+'">'+
-   '<label for="of-poz">Pozisyonu</label><input id="of-poz" autocomplete="off" placeholder="Ör. Depo Sorumlusu" value="'+esc(r?.poz)+'">'+
-   '<label for="of-marka">Araç Marka ve Modeli</label><input id="of-marka" autocomplete="off" placeholder="Ör. Renault Clio" value="'+esc(r?.marka)+'">'+
+   '<label for="of-ad">Adı Soyadı</label><input id="of-ad" autocomplete="off" value="'+esc(v?.ad)+'">'+
+   '<label for="of-poz">Pozisyonu</label><input id="of-poz" autocomplete="off" placeholder="Ör. Depo Sorumlusu" value="'+esc(v?.poz)+'">'+
+   '<label for="of-marka">Araç Marka ve Modeli</label><input id="of-marka" autocomplete="off" placeholder="Ör. Renault Clio" value="'+esc(v?.marka)+'">'+
    '<label for="of-giris">Giriş Saati</label><div class="f-saat"><input id="of-giris" inputmode="numeric" autocomplete="off" placeholder="SS:DD" maxlength="5" value="'+esc(r?r.giris:simdiSaat())+'"><button type="button" id="of-simdi">Şimdi</button></div>'+
-   (ev?'<label class="op-onay"><input type="checkbox" id="of-ev"'+(r&&r.ev?' checked':'')+'> Bu araç elektrikli</label>':'')+
+   (ev?'<label class="op-onay"><input type="checkbox" id="of-ev"'+(v&&v.ev?' checked':'')+'> Bu araç elektrikli</label>':'')+
    '<div class="hata" id="of-hata" role="alert"></div>'+
    '<div class="dugmeler"><button class="btn" type="button" id="of-iptal">Vazgeç</button><button class="btn ana" type="submit">'+(yeni?'Park Etti':'Kaydet')+'</button></div></form>');
-  if(yeni)setTimeout(()=>$('of-plaka')&&$('of-plaka').focus(),50);
+  if(yeni&&!a)setTimeout(()=>$('of-plaka')&&$('of-plaka').focus(),50);
   $('of-iptal').addEventListener('click',kapat);
   $('of-simdi').addEventListener('click',()=>{$('of-giris').value=simdiSaat()});
   const g=$('of-giris');
@@ -1453,11 +1510,13 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   g.addEventListener('blur',()=>{g.value=saatDuzen(g.value)});
   g.addEventListener('focus',()=>{try{g.select()}catch(e){}});
   $('of-plaka').addEventListener('input',()=>{
-   const pk=plakaDuzen($('of-plaka').value),bil=veri.plakalar?.[pk],nerede=opNerede(pk);
+   const pk=plakaDuzen($('of-plaka').value),bil=opBilgi(pk),nerede=opNerede(pk),sy=opSahipYer(pk);
    if(nerede&&nerede!==y){$('of-oneri').textContent='';$('of-hata').textContent='Bu plaka şu an '+nerede+' yerinde görünüyor.';return}
    $('of-hata').textContent='';
-   if(bil){let dolu=false;[['of-ad','ad'],['of-poz','poz'],['of-marka','marka']].forEach(([i,a])=>{if(!$(i).value.trim()&&bil[a]){$(i).value=bil[a];dolu=true}});$('of-oneri').textContent='Plaka listede var'+(dolu?'; bilgiler dolduruldu.':'.')}
-   else $('of-oneri').textContent='';
+   let m='';
+   if(bil){let dolu=false;[['of-ad','ad'],['of-poz','poz'],['of-marka','marka']].forEach(([i,k])=>{if(!$(i).value.trim()&&bil[k]){$(i).value=bil[k];dolu=true}});m='Plaka listede var'+(dolu?'; bilgiler dolduruldu.':'.')}
+   if(sy&&sy!==y)m+=(m?' ':'')+'Bu aracın kendi yeri '+sy+'.';
+   $('of-oneri').textContent=m;
   });
   $('op-form').addEventListener('submit',e=>{
    e.preventDefault();
@@ -1469,23 +1528,26 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    if(baska&&baska!==y)return hata('Bu plaka zaten '+baska+' yerinde görünüyor. Önce oradan çıkış yap ya da yer değiştir.','of-plaka');
    if(yeni&&opYer[y])return hata(y+' az önce başka bir görevli tarafından dolduruldu. Vazgeç ile kapatıp başka bir yer seç.');
    if(ev&&!$('of-ev').checked)return hata('Bu yere sadece elektrikli araç park edebilir. Araç elektrikliyse kutuyu işaretle.');
-   const o={plaka,ad,poz,marka,giris,gun:r&&r.gun?r.gun:gunAnahtar(new Date()),kim:r&&r.kim?r.kim:(nobetci||''),t:r&&r.t?r.t:Date.now(),ev:ev?true:!!(r&&r.ev)};
+   const o={plaka,ad,poz,marka,giris,gun:r&&r.gun?r.gun:opBugun(),kim:r&&r.kim?r.kim:(nobetci||''),t:r&&r.t?r.t:Date.now(),ev:ev?true:!!(r&&r.ev)};
+   if(r&&r.geceOk)o.geceOk=r.geceOk;
    opYaz({[y]:o});
    if(veri.plakalar&&!veri.plakalar[plaka]&&(ad||poz||marka)){veri.plakalar[plaka]={ad,poz,marka};kaydet()}
    kapat();
-   hareket('Kapalı Otopark: '+plaka+(yeni?' '+y+' yerine park etti ('+giris+')':' – '+y+' kaydı düzenlendi'));
+   const ek=yeni?opPaGiris(o):'';
+   hareket('Kapalı Otopark: '+plaka+(yeni?' '+y+' yerine park etti ('+giris+')':' – '+y+' kaydı düzenlendi')+ek);
   });
  };
+ const opCikisYap=y=>{const o=opYer[y];if(!o)return;const c=simdiSaat();opYaz({[y]:null});const ek=opPaCikis(o.plaka);hareket('Kapalı Otopark: '+o.plaka+' '+y+' yerinden çıkış yaptı ('+c+')'+ek);return o};
  const opDetay=y=>{
   const o=opYer[y];if(!o)return;
-  const gy=opGunYaz(o.gun);
+  const gy=opGunYaz(o.gun),a=opAtama[y];
   ac('<h3>'+esc(y)+' · '+esc(o.plaka)+'</h3>'+(opEv(y)?'<p class="op-evNot">⚡ Elektrikli araç yeri</p>':'')+
-   '<dl class="op-dl"><dt>Adı Soyadı</dt><dd>'+esc(o.ad||'—')+'</dd><dt>Pozisyonu</dt><dd>'+esc(o.poz||'—')+'</dd><dt>Marka / Model</dt><dd>'+esc(o.marka||'—')+'</dd><dt>Giriş</dt><dd>'+esc(o.giris||'—')+(o.gun?' · '+esc(gunYaz(o.gun)):'')+(gy?' ('+esc(gy)+')':'')+'</dd><dt>Kaydeden</dt><dd>'+esc(o.kim||'—')+'</dd></dl>'+
+   '<dl class="op-dl"><dt>Adı Soyadı</dt><dd>'+esc(o.ad||'—')+'</dd><dt>Pozisyonu</dt><dd>'+esc(o.poz||'—')+'</dd><dt>Marka / Model</dt><dd>'+esc(o.marka||'—')+'</dd><dt>Giriş</dt><dd>'+esc(o.giris||'—')+(o.gun?' · '+esc(gunYaz(o.gun)):'')+(gy?' ('+esc(gy)+')':'')+'</dd><dt>Kaydeden</dt><dd>'+esc(o.kim||'—')+'</dd>'+(a&&a.plaka&&a.plaka!==o.plaka?'<dt>Yer Sahibi</dt><dd style="color:var(--acc)">'+esc(a.plaka)+(a.ad?' · '+esc(a.ad):'')+'</dd>':'')+'</dl>'+
    '<div class="op-dug"><button class="btn ana" type="button" id="od-cik">Çıkış Yaptı</button><button class="btn" type="button" id="od-tasi">Yer Değiştir</button><button class="btn" type="button" id="od-duz">Düzenle</button><button class="btn" type="button" id="od-kapat">Kapat</button></div>');
   $('od-kapat').addEventListener('click',kapat);
   $('od-duz').addEventListener('click',()=>opForm(y,o));
   $('od-tasi').addEventListener('click',()=>{kapat();opTasi=y;opCiz();try{$('op-tasiBar').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}});
-  $('od-cik').addEventListener('click',()=>{const c=simdiSaat();opYaz({[y]:null});kapat();hareket('Kapalı Otopark: '+o.plaka+' '+y+' yerinden çıkış yaptı ('+c+')');tost(o.plaka+' çıkış yaptı, '+y+' boşaldı.')});
+  $('od-cik').addEventListener('click',()=>{kapat();opCikisYap(y);tost(o.plaka+' çıkış yaptı, '+y+' boşaldı.')});
  };
  const opTikla=y=>{
   const o=opYer[y];
@@ -1499,11 +1561,108 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   }
   if(o)opDetay(y);else opForm(y,null);
  };
+ // ---- Yer sahipleri (sabit plakalar) – yönetici ----
+ const opSahipler=()=>{
+  const n=OP_YERLER.filter(y=>opAtama[y]).length;
+  ac('<div class="sayfa-bas"><h3>Yer Sahipleri</h3><button class="kapatX" type="button" id="os-kapat">✕ Kapat</button></div>'+
+   '<p class="not" style="margin:10px 0">'+n+' / '+OP_YERLER.length+' yer atandı. Personel Araçları\'nda bu plakalar giriş yapınca yerleri otomatik dolar, çıkınca boşalır.</p>'+
+   '<button class="btn ana" type="button" id="os-toplu" style="width:100%;margin:0 0 12px">Toplu Ekle (Liste Yapıştır)</button>'+
+   '<ul class="op-liste" id="os-liste">'+OP_YERLER.map(y=>{const a=opAtama[y];return '<li><button type="button" data-yer="'+y+'"><span class="op-chip'+(opEv(y)?' e':'')+(a?'':' bosY')+'">'+y+'</span><span class="op-li"><b>'+(a?esc(a.plaka):'Atanmadı')+'</b><small>'+esc(a?[a.ad,a.poz].filter(Boolean).join(' · ')||'—':'Dokun, plaka ata')+'</small></span></button></li>'}).join('')+'</ul>');
+  $('os-kapat').addEventListener('click',kapat);
+  $('os-toplu').addEventListener('click',opToplu);
+  $('os-liste').addEventListener('click',e=>{const b=e.target.closest('[data-yer]');if(b)opSahipForm(b.dataset.yer)});
+ };
+ const opSahipForm=y=>{
+  const a=opAtama[y];
+  ac('<h3>'+esc(y)+' – Yer Sahibi</h3>'+(opEv(y)?'<p class="op-evNot">⚡ Elektrikli araç yeri: sadece elektrikli araç ata.</p>':'')+'<form id="os-form" novalidate>'+
+   '<label for="os-plaka">Araç Plakası</label><input id="os-plaka" list="os-plakaListe" autocapitalize="characters" autocomplete="off" placeholder="Ör. 34 ABC 123" value="'+esc(a?.plaka)+'"><datalist id="os-plakaListe">'+opPlakaListesi().map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist>'+
+   '<div class="oneri" id="os-oneri"></div>'+
+   '<label for="os-ad">Adı Soyadı</label><input id="os-ad" autocomplete="off" value="'+esc(a?.ad)+'">'+
+   '<label for="os-poz">Pozisyonu</label><input id="os-poz" autocomplete="off" value="'+esc(a?.poz)+'">'+
+   '<label for="os-marka">Araç Marka ve Modeli</label><input id="os-marka" autocomplete="off" value="'+esc(a?.marka)+'">'+
+   '<div class="hata" id="os-hata" role="alert"></div>'+
+   '<div class="dugmeler">'+(a?'<button class="btn sil" type="button" id="os-sil">Kaldır</button>':'')+'<button class="btn" type="button" id="os-iptal">Geri</button><button class="btn ana" type="submit">Kaydet</button></div></form>');
+  $('os-iptal').addEventListener('click',opSahipler);
+  $('os-plaka').addEventListener('input',()=>{const pk=plakaDuzen($('os-plaka').value),bil=veri.plakalar?.[pk];if(bil){[['os-ad','ad'],['os-poz','poz'],['os-marka','marka']].forEach(([i,k])=>{if(!$(i).value.trim()&&bil[k])$(i).value=bil[k]});$('os-oneri').textContent='Plaka listede var; bilgiler dolduruldu.'}else $('os-oneri').textContent=''});
+  if(a)silButonu($('os-sil'),()=>{opAtamaYaz({[y]:null});hareket('Kapalı Otopark: '+y+' yer sahibi kaldırıldı ('+a.plaka+')');opSahipler()});
+  $('os-form').addEventListener('submit',e=>{
+   e.preventDefault();
+   const plaka=plakaDuzen($('os-plaka').value),ad=buyut($('os-ad').value),poz=buyut($('os-poz').value),marka=buyut($('os-marka').value);
+   if(plaka.length<5){$('os-hata').textContent='Araç plakasını yaz (ör. 34 ABC 123).';return}
+   const baska=opSahipYer(plaka);
+   if(baska&&baska!==y){$('os-hata').textContent='Bu plaka zaten '+baska+' yerine atanmış. Önce oradan kaldır.';return}
+   opAtamaYaz({[y]:{plaka,ad,poz,marka}});
+   if(veri.plakalar&&!veri.plakalar[plaka]&&(ad||poz||marka)){veri.plakalar[plaka]={ad,poz,marka};kaydet()}
+   hareket('Kapalı Otopark: '+y+' yeri '+plaka+(ad?' ('+ad+')':'')+' için ayrıldı');
+   opSahipler();
+  });
+ };
+ // Satır biçimi: "A5 34 ABC 123 Ahmet Yılmaz" (isteğe bağlı: " - Pozisyon")
+ const opSatirCoz=s=>{
+  const m=String(s).trim().match(/^(EA\s*\d{1,2}|[AB]\s*\d{1,2})\s*[:.\-–)]?\s*(\d{2})\s*([A-Za-zÇĞİÖŞÜçğıöşü]{1,3})\s*(\d{2,5})(?![0-9])\s*[-–:,]?\s*(.*)$/i);
+  if(!m)return null;
+  const y=m[1].replace(/\s+/g,'').toLocaleUpperCase('tr-TR');if(!OP_YERLER.includes(y))return null;
+  const plaka=plakaDuzen(m[2]+m[3]+m[4]);
+  const p=m[5].split(/\s+[-–]\s+|\s*,\s*/);
+  return {y,plaka,ad:buyut(p[0]||''),poz:buyut(p.slice(1).join(' ')||'')};
+ };
+ const opToplu=()=>{
+  ac('<h3>Toplu Ekle</h3><p class="not" style="margin:-6px 0 10px">Her satıra bir yer yaz: <b>Yer, plaka, isim</b>. İstersen tireden sonra pozisyon ekle.<br>Ör. <b>A5 34 ABC 123 Ahmet Yılmaz - Depo Sorumlusu</b></p>'+
+   '<textarea id="ot-metin" class="op-metin" rows="10" autocapitalize="characters" spellcheck="false" placeholder="A1 34 ABC 123 Ahmet Yılmaz&#10;A2 59 KL 227 Mehmet Demir&#10;EA1 34 EV 10 Ayşe Kaya"></textarea>'+
+   '<div class="oneri" id="ot-oneri"></div><div class="hata" id="ot-hata" role="alert"></div>'+
+   '<div class="dugmeler"><button class="btn" type="button" id="ot-geri">Geri</button><button class="btn ana" type="button" id="ot-ekle">Ekle</button></div>');
+  const coz=()=>{const ok=[],bad=[];$('ot-metin').value.split(/\r?\n/).forEach(s=>{if(!s.trim())return;const r=opSatirCoz(s);if(r)ok.push(r);else bad.push(s.trim())});return {ok,bad}};
+  $('ot-metin').addEventListener('input',()=>{const {ok,bad}=coz();$('ot-oneri').textContent=ok.length?ok.length+' satır okundu.':'';$('ot-hata').textContent=bad.length?'Okunamayan: '+bad.slice(0,3).join(' | ')+(bad.length>3?' …':''):''});
+  $('ot-geri').addEventListener('click',opSahipler);
+  $('ot-ekle').addEventListener('click',()=>{
+   const {ok,bad}=coz();
+   if(!ok.length){$('ot-hata').textContent='Okunabilen satır yok. Örnekteki gibi yaz.';return}
+   const pl=new Map(),cift=[];ok.forEach(r=>{if(pl.has(r.plaka)&&pl.get(r.plaka)!==r.y)cift.push(r.plaka);pl.set(r.plaka,r.y)});
+   if(cift.length){$('ot-hata').textContent='Aynı plaka iki yere yazılmış: '+cift.join(', ');return}
+   const deg={};
+   ok.forEach(r=>{const b=opSahipYer(r.plaka);if(b&&b!==r.y&&!ok.some(x=>x.y===b))deg[b]=null;deg[r.y]={plaka:r.plaka,ad:r.ad,poz:r.poz,marka:(opAtama[r.y]&&opAtama[r.y].plaka===r.plaka&&opAtama[r.y].marka)||veri.plakalar?.[r.plaka]?.marka||''}});
+   opAtamaYaz(deg);
+   if(veri.plakalar){let y=false;ok.forEach(r=>{if(!veri.plakalar[r.plaka]&&(r.ad||r.poz)){veri.plakalar[r.plaka]={ad:r.ad,poz:r.poz,marka:''};y=true}});if(y)kaydet()}
+   hareket('Kapalı Otopark: '+ok.length+' yere sabit plaka atandı (toplu)');
+   tost(ok.length+' yer kaydedildi'+(bad.length?', '+bad.length+' satır okunamadı.':'.'));
+   opSahipler();
+  });
+ };
+ // ---- 00:00 kontrolü: gece yarısından önce girip hâlâ içeride görünen araçlar ----
+ const opGeceListe=()=>{const b=opBugun();return opDolu().filter(y=>{const o=opYer[y];return o.gun&&o.gun<b&&o.geceOk!==b})};
+ const opGeceKontrol=()=>{
+  if(new Date().getHours()>=8||!nobetci)return;
+  const l=opGeceListe();if(!l.length)return;
+  const b=opBugun();
+  if(db&&opGeceBayrak!==b){opGeceBayrak=b;db.doc('otopark/durum').set({gece:b},{merge:true}).catch(()=>{});hareket('00:00 kontrolü: Kapalı otoparkta '+l.length+' araç hâlâ içeride – '+l.map(y=>y+' '+opYer[y].plaka).join(', '))}
+  if(perde.classList.contains('acik'))return;
+  let son=0;try{son=Number(localStorage.getItem('gn-op-gece')||0)}catch(e){}
+  if(Date.now()-son<30*60e3)return;
+  try{localStorage.setItem('gn-op-gece',String(Date.now()))}catch(e){}
+  opGeceAc();
+ };
+ const opGeceAc=()=>{
+  const l=opGeceListe();if(!l.length)return;
+  ac('<h3>⚠ Kapalı otoparkta '+l.length+' araç hâlâ içeride</h3><p class="not" style="margin:-6px 0 10px">Saat 00:00 kontrolü. Her araç için durumu seç.</p><ul class="tg-u" id="op-u">'+
+   l.map(y=>{const o=opYer[y],gy=opGunYaz(o.gun);return '<li data-yer="'+y+'"><p><b>'+y+'</b> '+esc(o.plaka)+'<small>'+esc([o.ad,o.giris?'giriş '+o.giris+(gy?' ('+gy+')':''):''].filter(Boolean).join(' · '))+'</small></p><div class="tg-u-dug op-u-dug"><button type="button" class="btn" data-u="ic">İçeride, gece kalıyor</button><button type="button" class="btn" data-u="cik">Çıkış Yaptı</button></div></li>'}).join('')+
+   '</ul><div class="dugmeler"><button class="btn" type="button" id="op-u-git">Haritayı Aç</button><button class="btn" type="button" id="op-u-kapat">Kapat</button></div>');
+  $('op-u-kapat').addEventListener('click',kapat);
+  $('op-u-git').addEventListener('click',()=>{kapat();location.hash='otopark'});
+  $('op-u').addEventListener('click',e=>{
+   const bt=e.target.closest('[data-u]');if(!bt)return;
+   const li=bt.closest('li'),y=li.dataset.yer,o=opYer[y];if(!o)return;
+   if(bt.dataset.u==='ic')opYaz({[y]:{...o,geceOk:opBugun()}});else opCikisYap(y);
+   li.querySelector('.tg-u-dug').outerHTML='<p class="tg-u-tamam">✓ '+(bt.dataset.u==='ic'?'İçeride, gece kalıyor':'Çıkış yaptı, yer boşaldı')+'</p>';
+   if(![...$('op-u').querySelectorAll('.tg-u-dug')].length)setTimeout(kapat,900);
+  });
+ };
+ setInterval(opGeceKontrol,60000);
  $('op-plan').addEventListener('click',e=>{const b=e.target.closest('button[data-yer]');if(b)opTikla(b.dataset.yer)});
  $('op-liste').addEventListener('click',e=>{const b=e.target.closest('button[data-yer]');if(b)opGoster(b.dataset.yer)});
  $('op-tasiVazgec').addEventListener('click',()=>{opTasi=null;opCiz()});
  $('op-ara').addEventListener('input',()=>{opAra=$('op-ara').value;opCiz()});
  $('op-araTemiz').addEventListener('click',()=>{opAra='';$('op-ara').value='';opCiz();$('op-ara').focus()});
+ $('op-sahipBtn').addEventListener('click',opSahipler);
  let opBoyutZ=null;window.addEventListener('resize',()=>{clearTimeout(opBoyutZ);opBoyutZ=setTimeout(()=>{if(!$('v-otopark').hidden)opBoyut()},120)});
  const aracSec=()=>{
   const d=opDolu().length;
@@ -1632,9 +1791,9 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  });
  $('a-liste').addEventListener('click',e=>{
   const c=e.target.closest('[data-cik]');
-  if(c){const r=aKayit.find(x=>x.id===c.dataset.cik);if(r){r.cikis=simdiSaat();aKaydet();aCiz();hareket('Personel Araçları: '+r.plaka+' çıkış yaptı ('+r.cikis+')')}return}
+  if(c){const r=aKayit.find(x=>x.id===c.dataset.cik);if(r){r.cikis=simdiSaat();aKaydet();const ek=aGun===gunAnahtar(new Date())?opAracCikis(r.plaka):'';aCiz();hareket('Personel Araçları: '+r.plaka+' çıkış yaptı ('+r.cikis+')'+ek)}return}
   const g=e.target.closest('[data-gir]');
-  if(g){const r=aKayit.find(x=>x.id===g.dataset.gir);if(r){r.giris=simdiSaat();aKaydet();aCiz();hareket('Personel Araçları: '+r.plaka+' giriş yaptı ('+r.giris+')')}return}
+  if(g){const r=aKayit.find(x=>x.id===g.dataset.gir);if(r){r.giris=simdiSaat();aKaydet();const ek=aGun===gunAnahtar(new Date())?opAracGiris(r,r.giris):'';aCiz();hareket('Personel Araçları: '+r.plaka+' giriş yaptı ('+r.giris+')'+ek)}return}
   const pl=e.target.closest('td.plaka');if(!pl)return;
   const tr=pl.closest('tr.a-satir');if(!tr)return;
   const r=aKayit.find(x=>x.id===tr.dataset.id);if(r)aForm(r);
@@ -1729,7 +1888,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  const NOB='gn-nobetci';
  const gBul=ad=>(veri.gorevliler||[]).find(g=>g.ad===ad);
  const nobetciAyarla=ad=>{nobetci=ad;try{localStorage.setItem(NOB,ad)}catch(e){};const g=gBul(ad);$('nobetciAd').textContent='Nöbetçi: '+ad+(g&&g.poz?' · '+g.poz:'')+(yonetici?' · Yönetici':'');zilCiz()};
- const yetkiUygula=()=>{$('sifreDegis').hidden=!yonetici;$('nobetciDegis').hidden=yonetici;$('a-plakaListe').hidden=!yonetici;$('g-ekleAlan').hidden=!yonetici;document.body.classList.toggle('yonetici',yonetici)};
+ const yetkiUygula=()=>{$('sifreDegis').hidden=!yonetici;$('nobetciDegis').hidden=yonetici;$('a-plakaListe').hidden=!yonetici;$('op-sahipBtn').hidden=!yonetici;$('g-ekleAlan').hidden=!yonetici;document.body.classList.toggle('yonetici',yonetici)};
  const siraliG=()=>(veri.gorevliler||[]).slice().sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr'));
  // vardiya durumu: bugünkü son giriş/çıkış hareketine göre
  let vardiya={};
@@ -2615,6 +2774,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   dinle('yonetim/anahtarlar',sn=>{anahtarAdlari=sn.exists&&Array.isArray((sn.data()||{}).liste)?kopya(sn.data().liste):[];anTaban=kopya(anahtarAdlari);anCizEger()});
   anAbone();
   dinle('otopark/durum',opSnap);
+  dinle('otopark/atama',opAtamaSnap);
   dinle('rehber/veri',sn=>{
    if(!sn.exists){if(veri.t&&!bekleyen)kaydet();return}
    if(bekleyen)return; // kendi yazımız bitince güncel hal zaten alınacak
