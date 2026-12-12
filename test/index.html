@@ -1865,7 +1865,8 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
 
  // ---------- Firebase bağlantısı ----------
  const FIREBASE_CONFIG={apiKey:"AIzaSyC77Q9QqcZ8B0bt9cmlEsh18FeMvzGfoJU",authDomain:"vem-guvenlik.firebaseapp.com",projectId:"vem-guvenlik",storageBucket:"vem-guvenlik.firebasestorage.app",messagingSenderId:"924059121987",appId:"1:924059121987:web:a9db177dfaeb469ce517f6"};
- const KULLANICI_ALANI='vemguvenlik.app',YONETICI='berkan@vemguvenlik.app',YONETICI_AD='Berkan AY';
+ // Hesaplar vemguvenlik.com'a taşındı; geçiş süresince eski .app yönetici hesabı da tanınır
+ const KULLANICI_ALANI='vemguvenlik.com',YONETICI_EPOSTALAR=['berkan@vemguvenlik.com','berkan@vemguvenlik.app'],YONETICI_AD='Berkan AY';
  let yonetici=false;
  const epostaYap=k=>{k=String(k).trim().toLocaleLowerCase('tr-TR');if(k.includes('@'))return k;k=k.replace(/[çğıöşü]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'}[c])).replace(/[^a-z0-9._-]/g,'');return k+'@'+KULLANICI_ALANI};
  let fbAuth=null,fdb=null,dbCoz;
@@ -1899,7 +1900,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
   fbAuth.onAuthStateChanged(u=>{
    if(u){
-    yonetici=String(u.email||'').toLowerCase()===YONETICI;yetkiUygula();
+    yonetici=YONETICI_EPOSTALAR.includes(String(u.email||'').toLowerCase());yetkiUygula();
     dbCoz(DENEME?dbSar(fdb):fdb);
     if(gMod==='degis')return;
     let n='';try{n=localStorage.getItem(NOB)||sessionStorage.getItem(NOB)||''}catch(e){}
