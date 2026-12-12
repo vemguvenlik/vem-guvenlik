@@ -1338,20 +1338,22 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  };
  // Dünden "içeride" taşınan araç aslında dün çıkış yapmışsa (eski kopyadan taşındıysa) düzelt
  let aDuzeltGun='';
+ // Taşınan kayıt, girdiği günden itibaren herhangi bir günün listesinde (aynı plaka + aynı giriş saati) çıkış yapmış mı?
+ const aPk=t=>String(t||'').toLocaleUpperCase('tr-TR').replace(/[^0-9A-ZÇĞİÖŞÜ]/g,'');
+ const aDevirCikmis=(r,gunler)=>Object.entries(gunler).some(([g,l])=>g>=r.devir&&Array.isArray(l)&&l.some(x=>x&&x.cikis&&x.giris===r.giris&&aPk(x.plaka)===aPk(r.plaka)));
  const aDevirDuzelt=async gun=>{
   if(!db||aDuzeltGun===gun||gun!==gunAnahtar(new Date()))return;
   aDuzeltGun=gun;
-  if(!aKayit.some(r=>r.devir&&r.giris&&!r.cikis))return;
-  const [y,m,d]=gun.split('-').map(Number);let kaynak=null;
-  for(let i=1;i<=14;i++){const g=gunAnahtar(new Date(y,m-1,d-i));
-   try{const sn=await db.doc('arac/'+g).get({source:'server'});const o=sn.exists?sn.data():null;if(o&&Array.isArray(o.kayitlar)&&o.kayitlar.length){kaynak=o.kayitlar;break}}catch(e){aDuzeltGun='';return}}
-  if(!kaynak||gun!==aGun)return;
+  const acik=aKayit.filter(r=>r.devir&&r.giris&&!r.cikis);
+  if(!acik.length)return;
+  // Aracın girdiği günden düne kadar her güne bak (çıkış, taşınan kopyaya değil girdiği günün listesine yazılmış olabilir)
+  const enEski=acik.reduce((a,r)=>r.devir<a?r.devir:a,gun);
+  const [y,m,d]=gun.split('-').map(Number),gunler={};
+  for(let i=1;i<=14;i++){const g=gunAnahtar(new Date(y,m-1,d-i));if(g<enEski)break;
+   try{const sn=await db.doc('arac/'+g).get({source:'server'});const o=sn.exists?sn.data():null;if(o&&Array.isArray(o.kayitlar))gunler[g]=o.kayitlar}catch(e){aDuzeltGun='';return}}
+  if(gun!==aGun)return;
   const duz=[];
-  aKayit.forEach(r=>{
-   if(!(r.devir&&r.giris&&!r.cikis))return;
-   const ayni=kaynak.filter(x=>x.plaka===r.plaka&&x.giris===r.giris);
-   if(ayni.length&&ayni.every(x=>x.cikis)){r.giris='';r.devir='';duz.push(r.plaka)}
-  });
+  aKayit.forEach(r=>{if(r.devir&&r.giris&&!r.cikis&&aDevirCikmis(r,gunler)){r.giris='';r.devir='';duz.push(r.plaka)}});
   if(duz.length){aKaydet();aCiz();hareket('Personel Araçları: önceki gün çıkış yaptığı hâlde içeride taşınan '+duz.length+' araç düzeltildi ('+duz.join(', ')+')')}
  };
  let aBugunTakip=true;
@@ -2163,9 +2165,9 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   if(!db||st.duzeltBakildi||st.gun!==tgBugun())return;
   st.duzeltBakildi=true;
   if(!st.kayit.some(r=>r.devir&&r.giris&&!r.cikis))return;
-  const [y,m,d]=st.gun.split('-').map(Number);let onceki=null;
-  for(let i=1;i<=7;i++){const g=gunAnahtar(new Date(y,m-1,d-i));try{const sn=await db.doc('giris/'+g).get({source:'server'});if(sn.exists){onceki=sn.data();break}}catch(e){st.duzeltBakildi=false;return}}
-  const kapali=new Set((onceki&&Array.isArray(onceki.kayitlar)?onceki.kayitlar:[]).filter(r=>r.cikis).map(r=>r.id));
+  const enEski=st.kayit.filter(r=>r.devir&&r.giris&&!r.cikis).reduce((a,r)=>r.devir<a?r.devir:a,st.gun);
+  const [y,m,d]=st.gun.split('-').map(Number),kapali=new Set();
+  for(let i=1;i<=7;i++){const g=gunAnahtar(new Date(y,m-1,d-i));if(g<enEski)break;try{const sn=await db.doc('giris/'+g).get({source:'server'});const o=sn.exists?sn.data():null;(o&&Array.isArray(o.kayitlar)?o.kayitlar:[]).forEach(r=>{if(r&&r.cikis)kapali.add(r.id)})}catch(e){st.duzeltBakildi=false;return}}
   const sil=st.kayit.filter(r=>r.devir&&r.giris&&!r.cikis&&kapali.has(r.id));
   if(!sil.length)return;
   const ids=new Set(sil.map(r=>r.id));st.kayit=st.kayit.filter(r=>!ids.has(r.id));
@@ -2968,13 +2970,13 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  // Deneme: canlı verilerin bir kopyasını deneme alanına al (canlıdan sadece OKUR)
  if(DENEME&&$('denemeKopya'))$('denemeKopya').addEventListener('click',()=>{
   if(!yonetici){tost('Canlı verileri sadece yönetici kopyalayabilir.');return}
-  ac('<h3>Canlı Verileri Kopyala</h3><p class="not" style="margin:-6px 0 12px">Canlı uygulamadaki rehber, görevliler, plaka listesi, kart sayıları, anahtarlar, kapalı otopark ve dün-bugünün araç / taşeron listeleri deneme sürümüne kopyalanır. Canlı veriler değişmez. Deneme sürümündeki mevcut kayıtların üzerine yazılır.</p><div class="hata" id="dk-hata"></div><div class="dugmeler"><button class="btn" type="button" id="dk-iptal">Vazgeç</button><button class="btn ana" type="button" id="dk-tamam">Kopyala</button></div>');
+  ac('<h3>Canlı Verileri Kopyala</h3><p class="not" style="margin:-6px 0 12px">Canlı uygulamadaki rehber, görevliler, plaka listesi, kart sayıları, anahtarlar, kapalı otopark ve son 7 günün araç / taşeron listeleri deneme sürümüne kopyalanır. Canlı veriler değişmez. Deneme sürümündeki mevcut kayıtların üzerine yazılır.</p><div class="hata" id="dk-hata"></div><div class="dugmeler"><button class="btn" type="button" id="dk-iptal">Vazgeç</button><button class="btn ana" type="button" id="dk-tamam">Kopyala</button></div>');
   $('dk-iptal').addEventListener('click',kapat);
   $('dk-tamam').addEventListener('click',async()=>{
    if(!fdb){$('dk-hata').textContent='Sunucuya bağlanılamadı.';return}
    $('dk-tamam').disabled=true;$('dk-tamam').textContent='Kopyalanıyor…';
    const bug=new Date(),dun=new Date();dun.setDate(dun.getDate()-1);
-   const yollar=['rehber/veri','yonetim/gorevliler','yonetim/anahtarlar','vardiya/durum','otopark/durum','otopark/atama',...KAPILAR.map(K=>'kart-'+K.kod+'/guncel'),...[dun,bug].flatMap(d=>['arac/'+gunAnahtar(d),'giris/'+gunAnahtar(d)])];
+   const yollar=['rehber/veri','yonetim/gorevliler','yonetim/anahtarlar','vardiya/durum','otopark/durum','otopark/atama',...KAPILAR.map(K=>'kart-'+K.kod+'/guncel'),...Array.from({length:8},(_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return d}).flatMap(d=>['arac/'+gunAnahtar(d),'giris/'+gunAnahtar(d)])];
    try{
     let n=0;
     for(const y of yollar){const sn=await fdb.doc(y).get({source:'server'});if(sn.exists){await fdb.doc(DKOK+y).set(sn.data());n++}}
@@ -2984,6 +2986,33 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    }catch(e){$('dk-hata').textContent='Kopyalanamadı: '+(e&&e.code?e.code:'bağlantı hatası')+'. Firebase kuralları deneme alanına yazmaya izin vermiyor olabilir.';$('dk-tamam').disabled=false;$('dk-tamam').textContent='Tekrar Dene'}
   });
  });
+ // ---------- Sürüm kontrolü ----------
+ // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
+ // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
+ const SURUM='2026-12-13a';
+ let yeniSurum=false,surumBakiliyor=false;
+ const surumBant=()=>{
+  if($('surumBant'))return;
+  const b=document.createElement('div');b.id='surumBant';
+  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:2147482000;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#1e3a8a;color:#fff;font:600 14px "Red Hat Text",system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)';
+  b.innerHTML='<span style="flex:1">Uygulamanın yeni sürümü hazır.</span><button type="button" style="border:0;border-radius:10px;padding:9px 14px;background:#fff;color:#1e3a8a;font:800 14px \'Red Hat Text\',system-ui,sans-serif;cursor:pointer">Yenile</button>';
+  b.querySelector('button').addEventListener('click',()=>location.reload());
+  document.body.appendChild(b);
+ };
+ const surumKontrol=async oneGeldi=>{
+  if(!yeniSurum){
+   if(surumBakiliyor||!navigator.onLine)return;surumBakiliyor=true;
+   try{const r=await fetch(location.pathname+'?surum='+Date.now(),{cache:'no-store'});if(r.ok){const m=(await r.text()).match(/const SURUM='([^']+)'/);if(m&&m[1]!==SURUM)yeniSurum=true}}catch(e){}
+   finally{surumBakiliyor=false}
+  }
+  if(!yeniSurum)return;
+  const bos=!perde.classList.contains('acik')&&!document.querySelector('input:focus,textarea:focus,select:focus');
+  if(oneGeldi===true&&bos){location.reload();return}
+  surumBant();
+ };
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')surumKontrol(true)});
+ setInterval(()=>{if(document.visibilityState==='visible')surumKontrol(false)},10*60e3);
+ setTimeout(()=>surumKontrol(false),20000);
  goster();
  girisBaslat();
  baglan();
