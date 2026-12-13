@@ -851,6 +851,22 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  const esit=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  // Sunucu onayını en fazla birkaç saniye bekle; internet yoksa kayıt telefonda sıraya girer (çevrimdışı kalıcılık) ve sonra gönderilir
  const yazBekle=(p,ms=6000)=>{p.catch(()=>{});return navigator.onLine===false?Promise.resolve('kuyruk'):Promise.race([p.then(()=>'ok'),new Promise(r=>setTimeout(()=>r('kuyruk'),ms))])};
+ // Ortak belgeye yazma: sunucuda tek işlemde oku → birleştir → yaz. İki telefon aynı anda yazarsa biri diğerinin kaydını silmez.
+ // Çevrimdışıysa ya da işlem 10 sn'de bitmezse eski yönteme (oku, birleştir, yaz; bağlantı gelince gider) döner.
+ const ortakYaz=async(yol,yap,secenek)=>{
+  const d=await dbSoz;
+  if(fdb&&typeof fdb.runTransaction==='function'&&navigator.onLine!==false){
+   try{
+    const ref=fdb.doc((DENEME?DKOK:'')+yol);
+    const p=fdb.runTransaction(async tx=>{const sn=await tx.get(ref);const m=yap(sn.exists?kopya(sn.data()):null);if(secenek)tx.set(ref,m,secenek);else tx.set(ref,m);return m});
+    try{yazIzle(p)}catch(e){}
+    const m=await Promise.race([p,new Promise((_,rj)=>setTimeout(()=>rj({code:'zaman-asimi'}),10000))]);
+    return {m,kuyruk:false};
+   }catch(e){if(e&&(e.code==='permission-denied'||e.code==='invalid-argument'))throw e}
+  }
+  const ref=d.doc(yol);let sv=null;try{const sn=await ref.get();sv=sn.exists?kopya(sn.data()):null}catch(e){}
+  const m=yap(sv);const r=await yazBekle(secenek?ref.set(m,secenek):ref.set(m));return {m,kuyruk:r==='kuyruk'};
+ };
  const listeBirlestir=(tb,yr,sv,icFn)=>{
   tb=Array.isArray(tb)?tb:[];yr=Array.isArray(yr)?yr:[];let sn=Array.isArray(sv)?sv.slice():[];
   const tId=new Map(tb.map(x=>[x.id,x])),yId=new Set(yr.map(x=>x.id));
@@ -882,11 +898,8 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   if(!db)return;
   bekleyen++;
   rehberYazim=rehberYazim.then(async()=>{
-   const ref=db.doc('rehber/veri'),yerelAn=kopya(veri);
-   let sv=null;try{const sn=await ref.get();sv=sn.exists?kopya(sn.data()):null}catch(e){}
-   const m=sv&&Array.isArray(sv.depo)?birlestir(taban,yerelAn,sv):{depo:yerelAn.depo,firmalar:yerelAn.firmalar,personel:yerelAn.personel,gorevliler:yerelAn.gorevliler,plakalar:yerelAn.plakalar};
-   m.t=Date.now();
-   await yazBekle(ref.set(m));
+   const yerelAn=kopya(veri);
+   const {m}=await ortakYaz('rehber/veri',sv=>{const m=sv&&Array.isArray(sv.depo)?birlestir(taban,yerelAn,sv):{depo:yerelAn.depo,firmalar:yerelAn.firmalar,personel:yerelAn.personel,gorevliler:yerelAn.gorevliler,plakalar:yerelAn.plakalar};m.t=Date.now();return m});
    taban=kopya(m);
    if(esit(veri,yerelAn)&&!esit({...yerelAn,t:0,gorevliler:0},{...m,t:0,gorevliler:0})){veri=kopya(m);gorevliUygula();try{localStorage.setItem(KEY,JSON.stringify(veri))}catch(e){};if(!perde.classList.contains('acik'))goster()}
    else if(esit(veri,yerelAn))veri.t=m.t;
@@ -1210,15 +1223,17 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   const degisti=()=>{st.kirli=true;yaz({...durum(),t:Date.now(),kirli:true,taban:st.taban});hesapla();buton();if($(P+'kimAra').value)kimAra()};
   const kaydetK=async()=>{
    if(st.sunucu)sunucuyaKat(st.sunucu);
-   const once=JSON.parse(JSON.stringify(st.taban||{}));
-   const o={...durum(),t:Date.now()},not=$('kartNot');
+   let once=JSON.parse(JSON.stringify(st.taban||{}));
+   let o={...durum(),t:Date.now()};const not=$('kartNot');
    buton('bekle');
    let kuyruk=false;
    if(db){
-    try{kuyruk=(await yazBekle(db.doc(DOC).set(o)))==='kuyruk';st.sunucuT=o.t}
+    // Sunucudaki son hâli (başka telefonun az önce kaydettiği işaretler dahil) bu telefondakiyle birleştirip yaz
+    const yap=sv=>{if(sv)sunucuyaKat(sv);once=JSON.parse(JSON.stringify(st.taban||{}));return {...durum(),t:Date.now()}};
+    try{const r=await ortakYaz(DOC,yap);o=r.m;kuyruk=r.kuyruk;st.sunucuT=o.t}
     catch(e){
-     if(e&&e.code==='unavailable'){try{await new Promise(r=>setTimeout(r,600+Math.random()*600));kuyruk=(await yazBekle(db.doc(DOC).set(o)))==='kuyruk';st.sunucuT=o.t}catch(e2){buton('hata');not.textContent='Kaydedilemedi. İnternet bağlantını kontrol edip tekrar dene.';return}}
-     else if(e&&e.code==='invalid_argument'){not.textContent='Bu hesapla ortak kayda yazılamıyor; sayılar yalnızca bu cihaza kaydedildi.'}
+     if(e&&e.code==='unavailable'){try{await new Promise(r=>setTimeout(r,600+Math.random()*600));const r=await ortakYaz(DOC,yap);o=r.m;kuyruk=r.kuyruk;st.sunucuT=o.t}catch(e2){buton('hata');not.textContent='Kaydedilemedi. İnternet bağlantını kontrol edip tekrar dene.';return}}
+     else if(e&&(e.code==='invalid_argument'||e.code==='invalid-argument'||e.code==='permission-denied')){not.textContent='Bu hesapla ortak kayda yazılamıyor; sayılar yalnızca bu cihaza kaydedildi.'}
      else{buton('hata');not.textContent='Kaydedilemedi, tekrar dene.';return}
     }
    }
@@ -1307,10 +1322,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   aBekleyen++;
   const yerelAn=kopya(aKayit),tb=kopya(aTaban||[]);
   aYazim=aYazim.then(async()=>{
-   const ref=db.doc('arac/'+gun);
-   let sv=null;try{const sn=await ref.get();sv=sn.exists?kopya(sn.data()):null}catch(e){}
-   const m={kayitlar:sv&&Array.isArray(sv.kayitlar)?listeBirlestir(tb,yerelAn,sv.kayitlar):yerelAn,t:Date.now()};
-   await yazBekle(ref.set(m));
+   const {m}=await ortakYaz('arac/'+gun,sv=>({kayitlar:sv&&Array.isArray(sv.kayitlar)?listeBirlestir(tb,yerelAn,sv.kayitlar):yerelAn,t:Date.now()}));
    if(gun===aGun){
     aTaban=kopya(m.kayitlar);
     if(esit(aKayit,yerelAn)){aKayit=kopya(m.kayitlar);aT=m.t;try{localStorage.setItem(aKey(gun),JSON.stringify(m))}catch(e){};aCiz()}
@@ -2149,19 +2161,20 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
 
  // ---------- Hareketler (kim, ne zaman, ne yaptı) ----------
  const HKEY='gn-hareket-yerel',SONG='gn-son-gorulen';
- let hareketler=[],hrkTam=null; // hareketler: canlı dinlenen yeni kayıtlar; hrkTam: zile basınca yüklenen son 150
+ const HRK_ZIL=25; // zilde gösterilen (sunucudan okunan) en fazla bildirim sayısı
+ let hareketler=[],hrkTam=null; // hareketler: canlı dinlenen yeni kayıtlar; hrkTam: zile basınca yüklenen son HRK_ZIL bildirim
  const sonGorulen=()=>{try{return Number(localStorage.getItem(SONG))||0}catch(e){return 0}};
  const hareket=async metin=>{
   const o={kim:nobetci||'Bilinmiyor',kimPoz:(gBul(nobetci)||{}).poz||'',metin:String(metin).slice(0,300),t:Date.now()};
   const d=await dbSoz;
-  if(d){hareketler=[o,...hareketler].slice(0,150);if(hrkTam)hrkTam=[o,...hrkTam].slice(0,150);zilCiz();if($('hrkListe'))hrkCiz();try{d.collection('hareketler').add(o).catch(()=>{})}catch(e){}}
+  if(d){hareketler=[o,...hareketler].slice(0,150);if(hrkTam)hrkTam=[o,...hrkTam].slice(0,HRK_ZIL);zilCiz();if($('hrkListe'))hrkCiz();try{d.collection('hareketler').add(o).catch(()=>{})}catch(e){}}
   else{hareketler=[o,...hareketler].slice(0,200);try{localStorage.setItem(HKEY,JSON.stringify(hareketler))}catch(e){};zilCiz();if($('hrkListe'))hrkCiz()}
  };
  const zilCiz=()=>{const sg=sonGorulen(),n=hareketler.filter(h=>Number(h.t)>sg&&h.kim!==nobetci).length;$('zilSay').textContent=n?(n>99?'99+':String(n)):'';$('zilBtn').setAttribute('aria-label','Hareketler'+(n?' ('+n+' yeni)':''))};
  const hrkCiz=()=>{
   const ul=$('hrkListe');if(!ul)return;const sg=Number(ul.dataset.sg)||0;let son='';
   const sinir=Date.now()-864e5,q=trKucuk(($('hrkAra')&&$('hrkAra').value||'').trim());
-  const gor=new Set(),tum=[...hareketler,...(hrkTam||[])].filter(h=>{const k=h.t+'|'+h.kim+'|'+h.metin;if(gor.has(k)||Number(h.t)<=sinir)return false;gor.add(k);return true}).sort((a,b)=>Number(b.t)-Number(a.t)).slice(0,150);
+  const gor=new Set(),tum=[...hareketler,...(hrkTam||[])].filter(h=>{const k=h.t+'|'+h.kim+'|'+h.metin;if(gor.has(k)||Number(h.t)<=sinir)return false;gor.add(k);return true}).sort((a,b)=>Number(b.t)-Number(a.t)).slice(0,HRK_ZIL);
   const liste=q?tum.filter(h=>trKucuk((h.kim||'')+' '+(h.kimPoz||'')+' '+(h.metin||'')).includes(q)):tum;
   if($('hrkSay'))$('hrkSay').textContent=q?liste.length+' sonuç':'';
   ul.innerHTML=liste.length?liste.map(h=>{const d=new Date(Number(h.t));const g=gunYaz(gunAnahtar(d));const bas=g!==son?(son=g,'<h4>'+esc(g)+'</h4>'):'';
@@ -2171,8 +2184,8 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  const hrkYukle=async()=>{
   const d=await dbSoz;if(!d){hrkTam=hareketler.slice();return}
   try{
-   if(!hrkTam){const qs=await d.collection('hareketler').where('t','>',Date.now()-864e5).orderBy('t','desc').limit(150).get();hrkTam=qs.docs.map(x=>x.data())}
-   else{const en=hrkTam.reduce((m,h)=>Math.max(m,Number(h.t)||0),0);const qs=await d.collection('hareketler').where('t','>',en).orderBy('t','desc').limit(150).get();hrkTam=[...qs.docs.map(x=>x.data()),...hrkTam].slice(0,150)}
+   if(!hrkTam){const qs=await d.collection('hareketler').where('t','>',Date.now()-864e5).orderBy('t','desc').limit(HRK_ZIL).get();hrkTam=qs.docs.map(x=>x.data())}
+   else{const en=hrkTam.reduce((m,h)=>Math.max(m,Number(h.t)||0),0);const qs=await d.collection('hareketler').where('t','>',en).orderBy('t','desc').limit(HRK_ZIL).get();hrkTam=[...qs.docs.map(x=>x.data()),...hrkTam].slice(0,HRK_ZIL)}
   }catch(e){if(!hrkTam)hrkTam=hareketler.slice()}
  };
  $('zilBtn').addEventListener('click',()=>{
@@ -2220,10 +2233,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   st.bekleyen++;
   const yerelAn=kopya(st.kayit),tb=kopya(st.taban||[]);
   st.yazim=st.yazim.then(async()=>{
-   const ref=db.doc('giris/'+st.gun);
-   let sv=null;try{const sn=await ref.get();sv=sn.exists?kopya(sn.data()):null}catch(e){}
-   const m={kayitlar:sv&&Array.isArray(sv.kayitlar)?listeBirlestir(tb,yerelAn,sv.kayitlar):yerelAn,t:Date.now(),...(ek||{})};
-   await yazBekle(ref.set(m,{merge:true}));
+   const {m}=await ortakYaz('giris/'+st.gun,sv=>({kayitlar:sv&&Array.isArray(sv.kayitlar)?listeBirlestir(tb,yerelAn,sv.kayitlar):yerelAn,t:Date.now(),...(ek||{})}),{merge:true});
    st.taban=kopya(m.kayitlar);if(ek)Object.assign(st.bayrak,ek);
    if(esit(st.kayit,yerelAn)){st.kayit=kopya(m.kayitlar);st.t=m.t;try{localStorage.setItem(tgKey(st.gun),JSON.stringify({kayitlar:st.kayit,t:st.t}))}catch(e){}}
    tgSonra(st);
@@ -2742,9 +2752,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   if(!db)return;
   const yerel=kopya(anahtarAdlari),tb=kopya(anTaban||[]);
   anYazim=anYazim.then(async()=>{
-   const ref=db.doc('yonetim/anahtarlar');let sv=null;try{const sn=await ref.get();sv=sn.exists?kopya(sn.data()):null}catch(e){}
-   const m={liste:sv&&Array.isArray(sv.liste)?listeBirlestir(tb,yerel,sv.liste):yerel,t:Date.now()};
-   await yazBekle(ref.set(m));anTaban=kopya(m.liste);
+   const {m}=await ortakYaz('yonetim/anahtarlar',sv=>({liste:sv&&Array.isArray(sv.liste)?listeBirlestir(tb,yerel,sv.liste):yerel,t:Date.now()}));anTaban=kopya(m.liste);
   }).catch(()=>tost('Anahtar listesi kaydedilemedi.'));
  };
  const anListeDuz=()=>{
@@ -3048,9 +3056,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   if(!db)return;
   const yerel=kopya(veri.gorevliler),tb=kopya(gTaban||[]);
   gYazim=gYazim.then(async()=>{
-   const ref=db.doc('yonetim/gorevliler');let sv=null;try{const sn=await ref.get();sv=sn.exists?kopya(sn.data()):null}catch(e){}
-   const m={liste:sv&&Array.isArray(sv.liste)?listeBirlestir(tb,yerel,sv.liste):yerel,t:Date.now()};
-   await yazBekle(ref.set(m));gTaban=kopya(m.liste);yonListe=kopya(m.liste);
+   const {m}=await ortakYaz('yonetim/gorevliler',sv=>({liste:sv&&Array.isArray(sv.liste)?listeBirlestir(tb,yerel,sv.liste):yerel,t:Date.now()}));gTaban=kopya(m.liste);yonListe=kopya(m.liste);
   }).catch(()=>tost('Görevli listesi kaydedilemedi. İnternet bağlantını kontrol et.'));
  };
  // İlk yönetici girişinde eski görevli listesini yönetim belgesine taşı
@@ -3216,7 +3222,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-13e';
+ const SURUM='2026-12-13g';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
