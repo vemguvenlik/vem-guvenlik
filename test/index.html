@@ -199,6 +199,12 @@ a.bolum{text-decoration:none}
 .an-k .an-arac{display:inline-block;margin:3px 0 2px;padding:2px 8px;border-radius:8px;background:color-mix(in srgb,var(--c1) 18%,transparent);color:var(--ink);font-size:13px;font-weight:700}
 .an-k .an-gecmis{background:none;border:0;padding:0;min-height:0;color:var(--c1);font:700 13px "Red Hat Text",system-ui,sans-serif;text-decoration:underline;cursor:pointer;margin-top:4px}
 .an-km{font-size:13.5px;font-weight:700;margin:8px 0 0;color:var(--muted)}.an-km.uyar{color:var(--warn)}.an-km.iyi{color:var(--ok)}
+.an-tur{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:2px 0 4px}
+.an-t{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;text-align:left;padding:12px 10px;border-radius:14px;border:2px solid transparent;cursor:pointer;font:inherit;opacity:.55;transition:opacity .15s}
+.an-t .an-ti{display:block;font-size:22px;line-height:1}.an-t b{display:block;font:800 15px "Red Hat Display",system-ui,sans-serif;margin-top:6px}.an-t small{display:block;font-size:12px;font-weight:600;margin-top:2px}
+.an-t.or{background:light-dark(#fff1de,#3a2208);color:light-dark(#8a4b00,#ffd08a)}.an-t.bl{background:light-dark(#e3f0ff,#0b2a52);color:light-dark(#0b4a8f,#b8dcff)}
+.an-t.on{opacity:1}.an-t.or.on{border-color:#f59e0b}.an-t.bl.on{border-color:#3b8ff0}
+.an-k .an-gv{font-weight:600}
 .gl .gl-ad small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}.gl-duz{flex:none;min-height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font:700 13px "Red Hat Text",system-ui,sans-serif;cursor:pointer}
 .al-arac{display:grid;gap:0;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.al-arac[hidden]{display:none}
 .an-g{list-style:none;margin:0;padding:0;display:grid;gap:6px}.an-g li{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}.an-g small{display:block;color:var(--muted)}.an-g b.km{float:right;color:var(--c1)}
@@ -2552,6 +2558,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  const kmYaz=n=>n==null||n===''||isNaN(n)?'—':Number(n).toLocaleString('tr-TR')+' km';
  const anBul=ad=>anahtarAdlari.find(a=>trKucuk(a.ad)===trKucuk(ad));
  const anAracYaz=x=>[x.plaka,x.model].filter(Boolean).join(' · ');
+ const anGorevYaz=k=>{const g=[k.gorev,k.yer].filter(Boolean).join(' · ');return (g?'<span class="an-gv">Görev: '+esc(g)+'</span>':'')+(k.izinNo?'<small>İzin Belge No: '+esc(k.izinNo)+'</small>':'')};
  const anSonKm=async ad=>{if(!db)return null;try{const qs=await db.collection('anahtarKayit').where('anahtar','==',ad).get();let son=null;qs.docs.forEach(d=>{const x=d.data();const km=x.kmIade!=null?x.kmIade:x.kmVer;const t=x.kmIade!=null?Number(x.iadeT):Number(x.alisT);if(km!=null&&(!son||t>son.t))son={km:Number(km),t}});return son}catch(e){return null}};
  const anGecmis=async ad=>{
   ac('<div class="sayfa-bas"><h3>'+esc(ad)+'</h3><button class="kapatX" type="button" id="ag-kapat">✕ Kapat</button></div><p class="not" style="margin:8px 0 10px">Araç kullanım geçmişi (son 30)</p><ul class="an-g" id="ag-liste"><li>Yükleniyor…</li></ul>');
@@ -2559,7 +2566,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   let l=[];try{const qs=await db.collection('anahtarKayit').where('anahtar','==',ad).get();l=qs.docs.map(d=>d.data())}catch(e){}
   l.sort((a,b)=>Number(b.alisT)-Number(a.alisT));l=l.slice(0,30);
   const u=$('ag-liste');if(!u)return;
-  u.innerHTML=l.length?l.map(x=>{const fark=x.kmIade!=null&&x.kmVer!=null?x.kmIade-x.kmVer:null;return '<li>'+(fark!=null?'<b class="km">'+esc(kmYaz(fark))+'</b>':(x.iade?'':'<b class="km" style="color:var(--acc)">dışarıda</b>'))+'<b>'+esc(x.alan)+'</b>'+(x.birim?' · '+esc(x.birim):'')+'<small>'+esc(anZaman(x.alisT))+(x.iade?' → '+esc(anZaman(x.iadeT)):'')+'</small><small>'+esc(kmYaz(x.kmVer))+(x.kmIade!=null?' → '+esc(kmYaz(x.kmIade)):'')+'</small></li>'}).join(''):'<li>Bu araç için kayıt yok.</li>';
+  u.innerHTML=l.length?l.map(x=>{const fark=x.kmIade!=null&&x.kmVer!=null?x.kmIade-x.kmVer:null;return '<li>'+(fark!=null?'<b class="km">'+esc(kmYaz(fark))+'</b>':(x.iade?'':'<b class="km" style="color:var(--acc)">dışarıda</b>'))+'<b>'+esc(x.alan)+'</b>'+(x.birim?' · '+esc(x.birim):'')+([x.gorev,x.yer].filter(Boolean).length?'<small>'+esc([x.gorev,x.yer].filter(Boolean).join(' · '))+'</small>':'')+'<small>'+esc(anZaman(x.alisT))+(x.iade?' → '+esc(anZaman(x.iadeT)):'')+'</small><small>'+esc(kmYaz(x.kmVer))+(x.kmIade!=null?' → '+esc(kmYaz(x.kmIade)):'')+'</small></li>'}).join(''):'<li>Bu araç için kayıt yok.</li>';
  };
  const anCizEger=()=>{if(!$('v-anahtar').hidden)anCiz();ozetCiz()};
  const anAbone=()=>{
@@ -2576,9 +2583,9 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   const acik=anAcik.slice().sort((a,b)=>Number(a.alisT)-Number(b.alisT)),iade=anIade.slice().sort((a,b)=>Number(b.iadeT)-Number(a.iadeT));
   $('an-disSay').textContent=acik.length;$('an-iadeSay').textContent=iade.length;
   $('an-listeDuz').hidden=false;
-  $('an-acik').innerHTML=acik.length?acik.map(k=>'<li class="an-k acik'+(anGec(k)?' gec':'')+'"><div class="an-b"><b>'+(anGec(k)?'⚠️ ':'')+esc(k.anahtar)+'</b>'+(anGec(k)?'<small class="gecY">12 saatten uzun süredir dışarıda</small>':'')+'<span>Alan: '+esc(k.alan)+(k.birim?' · '+esc(k.birim):'')+'</span>'+(k.arac?'<span class="an-arac">🚗 '+esc(anAracYaz(k))+' · Veriliş '+esc(kmYaz(k.kmVer))+'</span>':'')+'<small>Alış '+esc(anZaman(k.alisT))+' · Veren: '+esc(k.veren||'—')+'</small>'+(k.arac?'<button type="button" class="an-gecmis" data-angecmis="'+esc(k.anahtar)+'">Araç geçmişi</button>':'')+'</div>'+(yonetici?'<button type="button" class="an-sil" data-ansil="'+esc(k.id)+'">Sil</button>':'')+'<button type="button" data-iade="'+esc(k.id)+'">İade Al</button></li>').join('')
+  $('an-acik').innerHTML=acik.length?acik.map(k=>'<li class="an-k acik'+(anGec(k)?' gec':'')+'"><div class="an-b"><b>'+(anGec(k)?'⚠️ ':'')+esc(k.anahtar)+'</b>'+(anGec(k)?'<small class="gecY">12 saatten uzun süredir dışarıda</small>':'')+'<span>'+(k.arac?'Görevli: ':'Alan: ')+esc(k.alan)+(k.birim?' · '+esc(k.birim):'')+'</span>'+anGorevYaz(k)+(k.arac?'<span class="an-arac">🚗 '+esc(anAracYaz(k))+' · Çıkış '+esc(kmYaz(k.kmVer))+'</span>':'')+'<small>Alış '+esc(anZaman(k.alisT))+' · Veren: '+esc(k.veren||'—')+'</small>'+(k.arac?'<button type="button" class="an-gecmis" data-angecmis="'+esc(k.anahtar)+'">Araç geçmişi</button>':'')+'</div>'+(yonetici?'<button type="button" class="an-sil" data-ansil="'+esc(k.id)+'">Sil</button>':'')+'<button type="button" data-iade="'+esc(k.id)+'">İade Al</button></li>').join('')
    :'<li class="bos">Dışarıda anahtar yok.</li>';
-  $('an-iade').innerHTML=iade.length?iade.map(k=>'<li class="an-k"><div class="an-b"><em>✓ İade</em><b>'+esc(k.anahtar)+'</b><span>'+esc(k.alan)+(k.birim?' · '+esc(k.birim):'')+'</span>'+(k.arac?'<span class="an-arac">🚗 '+esc(anAracYaz(k))+' · '+esc(kmYaz(k.kmVer))+' → '+esc(kmYaz(k.kmIade))+(k.kmIade!=null&&k.kmVer!=null?' = '+esc(kmYaz(k.kmIade-k.kmVer)):'')+'</span>':'')+'<small>'+esc(anZaman(k.alisT))+' → '+esc(saatYaz(k.iadeT))+' · Veren: '+esc(k.veren||'—')+' · İade Alan: '+esc(k.iadeAlan||'—')+'</small>'+(k.arac?'<button type="button" class="an-gecmis" data-angecmis="'+esc(k.anahtar)+'">Araç geçmişi</button>':'')+'</div>'+(yonetici?'<button type="button" class="an-sil" data-ansil="'+esc(k.id)+'">Sil</button>':'')+'</li>').join('')
+  $('an-iade').innerHTML=iade.length?iade.map(k=>'<li class="an-k"><div class="an-b"><em>✓ İade</em><b>'+esc(k.anahtar)+'</b><span>'+esc(k.alan)+(k.birim?' · '+esc(k.birim):'')+'</span>'+anGorevYaz(k)+(k.arac?'<span class="an-arac">🚗 '+esc(anAracYaz(k))+' · '+esc(kmYaz(k.kmVer))+' → '+esc(kmYaz(k.kmIade))+(k.kmIade!=null&&k.kmVer!=null?' = '+esc(kmYaz(k.kmIade-k.kmVer)):'')+'</span>':'')+'<small>'+esc(anZaman(k.alisT))+' → '+esc(saatYaz(k.iadeT))+' · Veren: '+esc(k.veren||'—')+' · İade Alan: '+esc(k.iadeAlan||'—')+'</small>'+(k.arac?'<button type="button" class="an-gecmis" data-angecmis="'+esc(k.anahtar)+'">Araç geçmişi</button>':'')+'</div>'+(yonetici?'<button type="button" class="an-sil" data-ansil="'+esc(k.id)+'">Sil</button>':'')+'</li>').join('')
    :'<li class="bos">Bugün iade alınan anahtar yok.</li>';
  };
  const ikiAdim=(b,fn,metin)=>{if(b.dataset.onay==='1'){fn();return}b.dataset.onay='1';const eski=b.textContent;b.textContent=metin;b.classList.add('onay');setTimeout(()=>{if(b.isConnected){b.dataset.onay='';b.textContent=eski;b.classList.remove('onay')}},4000)};
@@ -2600,19 +2607,20 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  });
  const anIadeKm=k=>{
   ac('<h3>İade Al · '+esc(k.anahtar)+'</h3><p class="not" style="margin:-6px 0 12px">🚗 '+esc(anAracYaz(k))+' · '+esc(k.alan)+'</p><form id="form" novalidate>'+
-   '<p class="not" style="margin:0 0 4px">Veriliş KM: <b>'+esc(kmYaz(k.kmVer))+'</b></p>'+
-   '<label for="an-kmi">İade KM</label><input id="an-kmi" inputmode="numeric" autocomplete="off" placeholder="Göstergedeki km">'+
+   ([k.gorev,k.yer].filter(Boolean).length?'<p class="not" style="margin:0 0 4px">Görev: <b>'+esc([k.gorev,k.yer].filter(Boolean).join(' · '))+'</b></p>':'')+
+   '<p class="not" style="margin:0 0 4px">Çıkış KM: <b>'+esc(kmYaz(k.kmVer))+'</b> · Dönüş saati: <b>'+esc(simdiSaat())+'</b></p>'+
+   '<label for="an-kmi">Dönüş KM</label><input id="an-kmi" inputmode="numeric" autocomplete="off" placeholder="Göstergedeki km">'+
    '<p class="an-km" id="an-kmf"></p><div class="hata" id="f-hata" role="alert"></div>'+
    '<div class="dugmeler"><button class="btn" type="button" id="f-iptal">İptal</button><button class="btn ana" type="submit">İade Al</button></div></form>');
   $('f-iptal').addEventListener('click',kapat);
   const ki=$('an-kmi'),kf=$('an-kmf');
   ki.addEventListener('input',()=>{const n=kmOku(ki.value);if(n!=null)ki.value=n.toLocaleString('tr-TR');$('f-hata').textContent='';
    if(n==null||k.kmVer==null){kf.textContent='';kf.className='an-km';return}
-   const f=n-k.kmVer;kf.textContent=f<0?'⚠ Veriliş km\'sinden düşük, kontrol et.':'Yapılan: '+kmYaz(f);kf.className='an-km '+(f<0?'uyar':'iyi')});
+   const f=n-k.kmVer;kf.textContent=f<0?'⚠ Çıkış km\'sinden düşük, kontrol et.':'Yapılan: '+kmYaz(f);kf.className='an-km '+(f<0?'uyar':'iyi')});
   setTimeout(()=>ki.focus(),60);
   $('form').addEventListener('submit',e=>{e.preventDefault();const n=kmOku(ki.value);
-   if(n==null){$('f-hata').textContent='İade km\'sini yaz.';return}
-   if(k.kmVer!=null&&n<k.kmVer){$('f-hata').textContent='İade km\'si veriliş km\'sinden ('+kmYaz(k.kmVer)+') düşük olamaz.';return}
+   if(n==null){$('f-hata').textContent='Dönüş km\'sini yaz.';return}
+   if(k.kmVer!=null&&n<k.kmVer){$('f-hata').textContent='Dönüş km\'si çıkış km\'sinden ('+kmYaz(k.kmVer)+') düşük olamaz.';return}
    const o={iade:true,iadeT:Date.now(),iadeAlan:nobetci||'Bilinmiyor',kmIade:n};
    anAcik=anAcik.filter(x=>x.id!==k.id);anIade=[{...k,...o},...anIade.filter(x=>x.id!==k.id)];kapat();anCiz();ozetCiz();
    if(db)db.collection('anahtarKayit').doc(k.id).update(o).catch(()=>tost('İade kaydı yapılamadı, internet bağlantını kontrol et.'));
@@ -2628,63 +2636,87 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   return m;
  };
  $('an-ver').addEventListener('click',()=>{
-  const adlar=anahtarAdlari.slice().sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr'));
+  const tumu=anahtarAdlari.slice().sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr'));
   const disarida=new Map(anAcik.map(k=>[trKucuk(k.anahtar),k]));
   const oneri=kisiOneri();
+  let tur='normal';
   ac('<h3>Anahtar Ver</h3><form id="form" novalidate>'+
-   '<label for="an-anahtar">Anahtar</label><select id="an-anahtar"><option value="">'+(adlar.length?'Anahtar seç…':'Liste boş, aşağıdan yeni anahtar ekle')+'</option>'+adlar.map(a=>{const d=disarida.get(trKucuk(a.ad));return '<option value="'+esc(a.ad)+'"'+(d?' disabled':'')+'>'+(a.arac?'🚗 ':'')+esc(a.ad)+(d?' — dışarıda ('+esc(d.alan)+')':'')+'</option>'}).join('')+'<option value="__yeni__">+ Listede yok, yeni anahtar ekle</option></select>'+
-   '<div class="al-arac" id="an-yeniAlan" hidden><label for="an-yAd" style="margin-top:0">Yeni Anahtarın Adı</label><input id="an-yAd" autocomplete="off" placeholder="Ör. Kazan Dairesi ya da Servis Aracı">'+
-    '<label class="tg-onay" style="margin-top:8px!important"><input type="checkbox" id="an-yArac"> Araç anahtarı (km takibi yapılır)</label>'+
+   '<div class="an-tur" role="radiogroup" aria-label="Anahtar türü"><button type="button" class="an-t or on" data-tur="normal" role="radio" aria-checked="true"><span class="an-ti">🔑</span><b>Anahtar Teslim</b><small>Kazan dairesi, oda vb.</small></button><button type="button" class="an-t bl" data-tur="arac" role="radio" aria-checked="false"><span class="an-ti">🚗</span><b>Araç Anahtarı</b><small>Görev emri + km</small></button></div>'+
+   '<label for="an-anahtar" id="an-aEt">Anahtar</label><select id="an-anahtar"></select>'+
+   '<div class="al-arac" id="an-yeniAlan" hidden><label for="an-yAd" style="margin-top:0" id="an-yAdEt">Yeni Anahtarın Adı</label><input id="an-yAd" autocomplete="off" placeholder="Ör. Kazan Dairesi">'+
     '<div id="an-yAracAlan" hidden><label for="an-yPlaka" style="margin-top:4px">Plaka</label><input id="an-yPlaka" autocomplete="off" autocapitalize="characters" placeholder="Ör. 34 ABC 123"><label for="an-yModel">Araç</label><input id="an-yModel" autocomplete="off" placeholder="Ör. Fiat Doblo"></div>'+
-    '<p class="not" style="margin:8px 0 0">Kaydedince anahtar listeye de eklenir, bir dahakine listeden seçersin.</p></div>'+
-   '<div id="an-kmAlan" hidden><p class="an-arac" id="an-aracBilgi" style="margin:10px 0 0;font-weight:700"></p><label for="an-kmv">Veriliş KM</label><input id="an-kmv" inputmode="numeric" autocomplete="off" placeholder="Göstergedeki km"><p class="an-km" id="an-kmn"></p></div>'+
-   '<label for="an-alan">Alan Kişi</label><input id="an-alan" list="an-kisiler" autocomplete="off" placeholder="Ad Soyad"><datalist id="an-kisiler">'+[...oneri.values()].map(o=>'<option value="'+esc(o.ad)+'">'+esc(o.birim)+'</option>').join('')+'</datalist>'+
-   '<label for="an-birim">Birim / Firma</label><input id="an-birim" autocomplete="off" placeholder="Kişi listede varsa otomatik gelir">'+
-   '<label for="an-saat">Alış Saati</label><div class="f-saat"><input id="an-saat" inputmode="numeric" autocomplete="off" maxlength="5" value="'+simdiSaat()+'"><button type="button" id="an-simdi">Şimdi</button></div>'+
+    '<p class="not" style="margin:8px 0 0">Kaydedince listeye de eklenir, bir dahakine listeden seçersin.</p></div>'+
+   '<p class="an-arac" id="an-aracBilgi" style="margin:10px 0 0;font-weight:700" hidden></p>'+
+   '<label for="an-alan" id="an-alanEt">Alan Kişi</label><input id="an-alan" list="an-kisiler" autocomplete="off" placeholder="Ad Soyad"><datalist id="an-kisiler">'+[...oneri.values()].map(o=>'<option value="'+esc(o.ad)+'">'+esc(o.birim)+'</option>').join('')+'</datalist>'+
+   '<div id="an-birimAlan"><label for="an-birim">Birim / Firma</label><input id="an-birim" autocomplete="off" placeholder="Kişi listede varsa otomatik gelir"></div>'+
+   '<div id="an-gorevAlan" hidden><label for="an-gorev">Görevin Türü</label><input id="an-gorev" autocomplete="off" placeholder="Ör. Malzeme alımı"><label for="an-yer">Gidilecek Yer</label><input id="an-yer" autocomplete="off" placeholder="Ör. Çorlu"></div>'+
+   '<label for="an-saat" id="an-saatEt">Alış Saati</label><div class="f-saat"><input id="an-saat" inputmode="numeric" autocomplete="off" maxlength="5" value="'+simdiSaat()+'"><button type="button" id="an-simdi">Şimdi</button></div>'+
+   '<div id="an-kmAlan" hidden><label for="an-kmv">Çıkış KM</label><input id="an-kmv" inputmode="numeric" autocomplete="off" placeholder="Göstergedeki km"><p class="an-km" id="an-kmn"></p>'+
+    '<label for="an-izin">İzin Belge No (varsa)</label><input id="an-izin" autocomplete="off" placeholder="Boş bırakılabilir"></div>'+
    '<p class="not" style="margin:12px 0 0">Veren: <b>'+esc(nobetci||'—')+'</b> (nöbetçi, otomatik)</p>'+
    '<div class="hata" id="f-hata" role="alert"></div><div class="dugmeler"><button class="btn" type="button" id="f-iptal">İptal</button><button class="btn ana" type="submit">Kaydet</button></div></form>');
   $('f-iptal').addEventListener('click',kapat);
   $('an-simdi').addEventListener('click',()=>{$('an-saat').value=simdiSaat()});
   let sonKm=null,kmOnay=false;
-  const kmNot=()=>{const n=kmOku($('an-kmv').value),e=$('an-kmn');kmOnay=false;if(!sonKm){e.textContent='Bu araç için önceki km kaydı yok.';e.className='an-km';return}
+  const kmNot=()=>{const n=kmOku($('an-kmv').value),e=$('an-kmn'),sv=$('an-anahtar').value;kmOnay=false;if(!sv){e.textContent='';e.className='an-km';return}
+   if(!sonKm){e.textContent='Bu araç için önceki km kaydı yok.';e.className='an-km';return}
    const f=n==null?null:n-sonKm.km;e.textContent='Son kayıt: '+kmYaz(sonKm.km)+' ('+anZaman(sonKm.t)+')'+(f==null||f===0?'':f>0?' · ⚠ Arada '+kmYaz(f)+' fark var':' · ⚠ Son kayıttan '+kmYaz(-f)+' düşük');e.className='an-km'+(f?' uyar':'')};
-  const yeniAracCiz=()=>{const ar=$('an-yArac').checked;$('an-yAracAlan').hidden=!ar;$('an-kmAlan').hidden=!ar;if(ar){sonKm=null;$('an-aracBilgi').textContent='🚗 '+([plakaDuzen($('an-yPlaka').value),buyut($('an-yModel').value)].filter(Boolean).join(' · ')||'Yeni araç');kmNot()}};
-  const anSecildi=async()=>{const sel=$('an-anahtar'),yeni=sel&&sel.value==='__yeni__',a=sel&&sel.value&&!yeni?anBul(sel.value):null,al=$('an-kmAlan');$('an-yeniAlan').hidden=!yeni;
-   if(yeni){yeniAracCiz();setTimeout(()=>$('an-yAd').focus(),30);return}
-   al.hidden=!(a&&a.arac);if(!a||!a.arac)return;
-   $('an-aracBilgi').textContent='🚗 '+anAracYaz(a);$('an-kmv').value='';$('an-kmn').textContent='Son km aranıyor…';$('an-kmn').className='an-km';
-   const ad=a.ad;sonKm=await anSonKm(ad);if(!$('an-anahtar')||$('an-anahtar').value!==ad)return;if(sonKm)$('an-kmv').value=sonKm.km.toLocaleString('tr-TR');kmNot()};
-  $('an-anahtar').addEventListener('change',anSecildi);
-  $('an-yArac').addEventListener('change',yeniAracCiz);['an-yPlaka','an-yModel'].forEach(id=>$(id).addEventListener('input',()=>{if($('an-yArac').checked)$('an-aracBilgi').textContent='🚗 '+([plakaDuzen($('an-yPlaka').value),buyut($('an-yModel').value)].filter(Boolean).join(' · ')||'Yeni araç')}));
-  if(!adlar.length){$('an-anahtar').value='__yeni__';anSecildi()}
+  const yeniAracYaz=()=>{const b=$('an-aracBilgi');b.hidden=false;b.textContent='🚗 '+([plakaDuzen($('an-yPlaka').value),buyut($('an-yModel').value)].filter(Boolean).join(' · ')||'Yeni araç')};
+  const secDoldur=()=>{const ar=tur==='arac',l=tumu.filter(a=>!!a.arac===ar),sel=$('an-anahtar');
+   sel.innerHTML='<option value="">'+(l.length?(ar?'Araç seç…':'Anahtar seç…'):(ar?'Liste boş, aşağıdan yeni araç ekle':'Liste boş, aşağıdan yeni anahtar ekle'))+'</option>'+
+    l.map(a=>{const d=disarida.get(trKucuk(a.ad));return '<option value="'+esc(a.ad)+'"'+(d?' disabled':'')+'>'+esc(a.ad)+(ar&&a.plaka?' · '+esc(a.plaka):'')+(d?' — dışarıda ('+esc(d.alan)+')':'')+'</option>'}).join('')+
+    '<option value="__yeni__">'+(ar?'+ Listede yok, yeni araç ekle':'+ Listede yok, yeni anahtar ekle')+'</option>';
+   sel.value=l.length?'':'__yeni__'};
+  const anSecildi=async()=>{const sel=$('an-anahtar'),yeni=sel.value==='__yeni__',ar=tur==='arac',a=sel.value&&!yeni?anBul(sel.value):null,b=$('an-aracBilgi');
+   $('an-yeniAlan').hidden=!yeni;sonKm=null;kmOnay=false;$('an-kmv').value='';$('an-kmn').textContent='';$('an-kmn').className='an-km';
+   if(!ar){b.hidden=true;return}
+   if(yeni){yeniAracYaz();kmNot();return}
+   if(!a){b.hidden=true;return}
+   b.hidden=false;b.textContent='🚗 '+anAracYaz(a);$('an-kmn').textContent='Son km aranıyor…';
+   const ad=a.ad;const sk=await anSonKm(ad);if(!$('an-anahtar')||$('an-anahtar').value!==ad||tur!=='arac')return;sonKm=sk;if(sonKm)$('an-kmv').value=sonKm.km.toLocaleString('tr-TR');kmNot()};
+  const turSec=t=>{tur=t;const ar=t==='arac';
+   document.querySelectorAll('.an-t').forEach(x=>{const on=x.dataset.tur===t;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false')});
+   $('an-aEt').textContent=ar?'Araç':'Anahtar';$('an-alanEt').textContent=ar?'Görevli Personel (Adı Soyadı)':'Alan Kişi';$('an-saatEt').textContent=ar?'Çıkış Saati':'Alış Saati';
+   $('an-birimAlan').hidden=ar;$('an-gorevAlan').hidden=!ar;$('an-kmAlan').hidden=!ar;$('an-yAracAlan').hidden=!ar;
+   $('an-yAdEt').textContent=ar?'Aracın Adı':'Yeni Anahtarın Adı';$('an-yAd').placeholder=ar?'Ör. Servis Aracı':'Ör. Kazan Dairesi';
+   $('f-hata').textContent='';secDoldur();anSecildi()};
+  document.querySelectorAll('.an-t').forEach(x=>x.addEventListener('click',()=>{if(x.dataset.tur!==tur)turSec(x.dataset.tur)}));
+  $('an-anahtar').addEventListener('change',()=>{anSecildi();if($('an-anahtar').value==='__yeni__')setTimeout(()=>$('an-yAd').focus(),30)});
+  ['an-yPlaka','an-yModel'].forEach(id=>$(id).addEventListener('input',()=>{if(tur==='arac'&&$('an-anahtar').value==='__yeni__')yeniAracYaz()}));
   $('an-kmv').addEventListener('input',()=>{$('f-hata').textContent='';const n=kmOku($('an-kmv').value);if(n!=null)$('an-kmv').value=n.toLocaleString('tr-TR');kmNot()});
   const birim=$('an-birim');birim.dataset.oto='1';
   birim.addEventListener('input',()=>{birim.dataset.oto=birim.value?'0':'1'});
   $('an-alan').addEventListener('input',()=>{const o=oneri.get(trKucuk($('an-alan').value.trim()));if(o&&(birim.dataset.oto==='1'||!birim.value)){birim.value=o.birim;birim.dataset.oto='1'}else if(!o&&birim.dataset.oto==='1')birim.value=''});
+  turSec('normal');
   $('form').addEventListener('submit',e=>{
    e.preventDefault();const h=m=>{$('f-hata').textContent=m;$('f-hata').scrollIntoView({block:'center',behavior:'smooth'})};
-   const sel=$('an-anahtar');let anahtar=sel?sel.value:'',yeniA=null;
-   if(!anahtar)return h('Anahtarı seç ya da "+ Listede yok, yeni anahtar ekle"yi seç.');
-   if(anahtar==='__yeni__'){const ad=buyut($('an-yAd').value);if(!ad)return h('Yeni anahtarın adını yaz.');
-    if(anBul(ad))return h('"'+anBul(ad).ad+'" listede zaten var, yukarıdan seç.');
-    const ar=$('an-yArac').checked,pl=ar?plakaDuzen($('an-yPlaka').value):'';if(ar&&!pl)return h('Araç anahtarı için plakayı yaz.');
+   const ar=tur==='arac',sel=$('an-anahtar');let anahtar=sel?sel.value:'',yeniA=null;
+   if(!anahtar)return h(ar?'Aracı seç ya da "+ Listede yok, yeni araç ekle"yi seç.':'Anahtarı seç ya da "+ Listede yok, yeni anahtar ekle"yi seç.');
+   if(anahtar==='__yeni__'){const ad=buyut($('an-yAd').value);if(!ad)return h(ar?'Aracın adını yaz (ör. Servis Aracı).':'Yeni anahtarın adını yaz.');
+    if(anBul(ad))return h('"'+anBul(ad).ad+'" listede zaten var'+(!!anBul(ad).arac!==ar?' ('+(anBul(ad).arac?'Araç Anahtarı':'Anahtar Teslim')+' bölümünde)':', yukarıdan seç')+'.');
+    const pl=ar?plakaDuzen($('an-yPlaka').value):'';if(ar&&!pl)return h('Aracın plakasını yaz.');
     yeniA=ar?{id:yeniId('n'),ad,arac:true,plaka:pl,model:buyut($('an-yModel').value)}:{id:yeniId('n'),ad};anahtar=ad}
    const d=anAcik.find(k=>trKucuk(k.anahtar)===trKucuk(anahtar));if(d)return h('Bu anahtar şu an dışarıda ('+d.alan+'). Önce iade alınmalı.');
-   const alan=buyut($('an-alan').value);if(!alan)return h('Alan kişinin adını yaz.');
-   const sa=saatDuzen($('an-saat').value);if(!saatGecerli(sa))return h('Alış saatini kontrol et (ör. 08:30).');
+   const alan=buyut($('an-alan').value);if(!alan)return h(ar?'Görevli personelin adını yaz.':'Alan kişinin adını yaz.');
+   const temiz=v=>String(v||'').trim().replace(/\s+/g,' ');
+   const gorev=ar?temiz($('an-gorev').value):'',yer=ar?buyut($('an-yer').value):'';
+   if(ar&&!gorev)return h('Görevin türünü yaz (ör. Malzeme alımı).');
+   if(ar&&!yer)return h('Gidilecek yeri yaz.');
+   const sa=saatDuzen($('an-saat').value);if(!saatGecerli(sa))return h((ar?'Çıkış':'Alış')+' saatini kontrol et (ör. 08:30).');
    const [hh,mm]=sa.split(':').map(Number),z=new Date();z.setHours(hh,mm,0,0);
-   const o={anahtar,alan,birim:birim.value.trim().replace(/\s+/g,' '),veren:nobetci||'Bilinmiyor',alisT:z.getTime(),iade:false,iadeT:null,iadeAlan:''};
+   const o={anahtar,alan,birim:ar?'':temiz(birim.value),veren:nobetci||'Bilinmiyor',alisT:z.getTime(),iade:false,iadeT:null,iadeAlan:''};
    const aa=yeniA||anBul(anahtar);
-   if(aa&&aa.arac){const n=kmOku($('an-kmv').value);if(n==null)return h('Veriliş km\'sini yaz.');
+   if(aa&&aa.arac){const n=kmOku($('an-kmv').value);if(n==null)return h('Çıkış km\'sini yaz.');
     if(sonKm&&n<sonKm.km&&!kmOnay){kmOnay=true;return h('Yazdığın km son kayıttan ('+kmYaz(sonKm.km)+') düşük. Doğruysa tekrar Kaydet\'e bas.')}
-    Object.assign(o,{arac:true,plaka:aa.plaka||'',model:aa.model||'',kmVer:n})}
+    const izin=temiz($('an-izin').value);
+    Object.assign(o,{arac:true,plaka:aa.plaka||'',model:aa.model||'',kmVer:n,gorev,yer},izin?{izinNo:izin}:{})}
    if(!db)return h('Sunucuya bağlanılamadı.');
    if(yeniA){if(anTaban===null)anTaban=kopya(anahtarAdlari);anahtarAdlari.push(yeniA);anListeKaydet();hareket('Anahtar listesine eklendi: '+yeniA.ad+(yeniA.arac?' (araç: '+yeniA.plaka+')':''))}
    const ref=db.collection('anahtarKayit').doc();
    anAcik=[...anAcik,{...o,id:ref.id}];
    ref.set(o).catch(()=>tost('Anahtar kaydı yapılamadı, internet bağlantını kontrol et.'));
    kapat();anCiz();ozetCiz();
-   hareket('Anahtar Teslim: '+anahtar+' → '+alan+(o.birim?' ('+o.birim+')':'')+' verildi'+(o.arac?' · '+kmYaz(o.kmVer):''));
+   hareket('Anahtar Teslim: '+anahtar+' → '+alan+(o.birim?' ('+o.birim+')':'')+' verildi'+(o.arac?' · '+o.gorev+' / '+o.yer+' · '+kmYaz(o.kmVer):''));
   });
  });
  const anListeKaydet=()=>{
