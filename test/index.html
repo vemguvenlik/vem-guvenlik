@@ -475,6 +475,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
 input{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;font:500 16px "Red Hat Text",system-ui,sans-serif;padding:0 14px}
 input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transparent}
 .hata{color:var(--acc);font-size:14px;min-height:20px;margin-top:6px}
+.kd-zaman input#kd-tarih{flex:1;min-width:0}.kd-zaman input#kd-saat{flex:0 0 96px;min-width:0;text-align:center}
 .dugmeler{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .btn{flex:1;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--cell);color:var(--ink);font:700 16px "Red Hat Text",system-ui,sans-serif;cursor:pointer;padding:0 16px}
 .btn.ana{background:var(--band);color:#fff;border-color:var(--band)}
@@ -1178,16 +1179,23 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    geriBarGoster(no+' numaralı kart '+ne,()=>kartDegis(gk,no,once,true));
   };
   const kartPencere=(g,no)=>{
-   const x=(kno[g.k]||{})[no]||{},iadeMi=x.d==='i';
+   const x=(kno[g.k]||{})[no]||{},iadeMi=x.d==='i',t0=iadeMi&&x.t?new Date(Number(x.t)):new Date();
    const kisiler=[...veri.personel.map(k=>({ad:k.ad,f:''})),...veri.firmalar.flatMap(f=>f.kisiler.map(k=>({ad:k.ad,f:f.ad}))),...(veri.gorevliler||[]).map(k=>({ad:k.ad,f:''}))];
    ac('<h3>'+no+' Numaralı Kart</h3><p class="not" style="margin:-6px 0 12px">'+(iadeMi?'İade edilmedi olarak işaretli. Bilgiyi düzenleyebilir ya da kart geri geldiyse normale döndürebilirsin.':'Şu an kayıp. Kart çıkışta verilmediyse kimde kaldığını yaz.')+'</p>'+
     '<label class="an-bas" for="kd-kim">Kimde Kaldı <small>(isteğe bağlı)</small></label><input id="kd-kim" list="kd-kimler" autocomplete="off" placeholder="Ör. Ahmet Sağlam" value="'+esc(x.kim||'')+'"><datalist id="kd-kimler">'+[...new Set(kisiler.map(k=>k.ad))].map(a=>'<option value="'+esc(a)+'"></option>').join('')+'</datalist>'+
     '<label class="an-bas" for="kd-firma" style="margin-top:10px">Firma <small>(isteğe bağlı)</small></label><input id="kd-firma" list="kd-firmalar" autocomplete="off" placeholder="Ör. 4R Çevre" value="'+esc(x.firma||'')+'"><datalist id="kd-firmalar">'+[...new Set(veri.firmalar.map(f=>f.ad))].map(a=>'<option value="'+esc(a)+'"></option>').join('')+'</datalist>'+
+    '<label class="an-bas" for="kd-tarih" style="margin-top:10px">Teslim Edilmediği Tarih ve Saat</label><div class="f-saat kd-zaman"><input id="kd-tarih" type="date" value="'+gunAnahtar(t0)+'" max="'+gunAnahtar(new Date())+'"><input id="kd-saat" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="SS:DD" value="'+iki(t0.getHours())+':'+iki(t0.getMinutes())+'" aria-label="Saat"></div>'+
+    '<div class="hata" id="kd-hata" role="alert"></div>'+
     '<div class="kd-dug"><button class="btn tur" type="button" id="kd-iade">'+(iadeMi?'Kaydet':'İade Edilmedi Olarak İşaretle')+'</button><button class="btn" type="button" id="kd-normal">'+(iadeMi?'Kart Geri Geldi – Normale Döndür':'Kart Bulundu – Normale Döndür')+'</button><button class="btn" type="button" id="kd-vazgec">Vazgeç</button></div>');
    $('kd-kim').addEventListener('change',()=>{const v=trKucuk($('kd-kim').value.trim());const k=kisiler.find(k=>trKucuk(k.ad)===v&&k.f);if(k&&!$('kd-firma').value.trim())$('kd-firma').value=k.f});
    $('kd-vazgec').addEventListener('click',kapat);
    $('kd-normal').addEventListener('click',()=>{kapat();kartDegis(g.k,no,null)});
-   $('kd-iade').addEventListener('click',()=>{const es=(v,l)=>{v=String(v||'').trim().replace(/\s+/g,' ');if(!v)return '';const b=l.find(z=>trKucuk(z)===trKucuk(v));return b||buyut(v)};const kim=es($('kd-kim').value,kisiler.map(k=>k.ad)),firma=es($('kd-firma').value,veri.firmalar.map(f=>f.ad));kapat();kartDegis(g.k,no,{d:'i',kim,firma,t:x.d==='i'&&x.t?x.t:Date.now()})});
+   $('kd-iade').addEventListener('click',()=>{const es=(v,l)=>{v=String(v||'').trim().replace(/\s+/g,' ');if(!v)return '';const b=l.find(z=>trKucuk(z)===trKucuk(v));return b||buyut(v)};const h=m=>{$('kd-hata').textContent=m};
+    const tv=$('kd-tarih').value,sa=saatDuzen($('kd-saat').value);if(!/^\d{4}-\d{2}-\d{2}$/.test(tv))return h('Tarihi seç.');if(!saatGecerli(sa))return h('Saati kontrol et (ör. 17:30).');
+    const [Y,M,D]=tv.split('-').map(Number),[hh,mm]=sa.split(':').map(Number),z=new Date(Y,M-1,D,hh,mm,0,0);if(isNaN(z))return h('Tarihi kontrol et.');if(z.getTime()>Date.now()+60e3)return h('İleri bir tarih ya da saat seçilemez.');
+    const kim=es($('kd-kim').value,kisiler.map(k=>k.ad)),firma=es($('kd-firma').value,veri.firmalar.map(f=>f.ad));kapat();kartDegis(g.k,no,{d:'i',kim,firma,t:z.getTime()})});
+   ['kd-tarih','kd-saat'].forEach(i=>$(i).addEventListener('input',()=>{$('kd-hata').textContent=''}));
+   $('kd-saat').addEventListener('blur',()=>{const v=saatDuzen($('kd-saat').value);if(saatGecerli(v))$('kd-saat').value=v});
   };
   $('kapi-'+KP.kod).addEventListener('click',e=>{const b=e.target.closest('[data-no]');if(!b)return;const gk=b.dataset.grup||b.closest('[data-grup]')?.dataset.grup;const g=KP.gruplar.find(z=>z.k===gk);if(!g)return;const no=b.dataset.no,x=(kno[gk]||{})[no];
    if(!x&&b.classList.contains('v')&&typeof window.gKartBilgi==='function'){window.gKartBilgi(KP.kod,gk,no);return}
