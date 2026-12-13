@@ -1340,20 +1340,21 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  let aDuzeltGun='';
  // Taşınan kayıt, girdiği günden itibaren herhangi bir günün listesinde (aynı plaka + aynı giriş saati) çıkış yapmış mı?
  const aPk=t=>String(t||'').toLocaleUpperCase('tr-TR').replace(/[^0-9A-ZÇĞİÖŞÜ]/g,'');
+ const aOncedeAcik=(r,liste)=>liste.some(x=>x&&x.giris&&!x.cikis&&aPk(x.plaka)===aPk(r.plaka));
  const aDevirCikmis=(r,gunler)=>Object.entries(gunler).some(([g,l])=>g>=r.devir&&Array.isArray(l)&&l.some(x=>x&&x.cikis&&x.giris===r.giris&&aPk(x.plaka)===aPk(r.plaka)));
  const aDevirDuzelt=async gun=>{
   if(!db||aDuzeltGun===gun||gun!==gunAnahtar(new Date()))return;
   aDuzeltGun=gun;
   const acik=aKayit.filter(r=>r.devir&&r.giris&&!r.cikis);
   if(!acik.length)return;
-  // Aracın girdiği günden düne kadar her güne bak (çıkış, taşınan kopyaya değil girdiği günün listesine yazılmış olabilir)
-  const enEski=acik.reduce((a,r)=>r.devir<a?r.devir:a,gun);
-  const [y,m,d]=gun.split('-').map(Number),gunler={};
-  for(let i=1;i<=14;i++){const g=gunAnahtar(new Date(y,m-1,d-i));if(g<enEski)break;
-   try{const sn=await db.doc('arac/'+g).get({source:'server'});const o=sn.exists?sn.data():null;if(o&&Array.isArray(o.kayitlar))gunler[g]=o.kayitlar}catch(e){aDuzeltGun='';return}}
-  if(gun!==aGun)return;
+  // Bir araç ancak bir önceki günün (kaydı olan en son günün) listesinde hâlâ AÇIK kaydı varsa içeride taşınabilir.
+  // Orada açık kaydı yoksa (çıkış yapmış, saati düzeltilmiş ya da hiç yok) bugünkü "dünden içeride" işareti yanlıştır.
+  const [y,m,d]=gun.split('-').map(Number);let onceki=null;
+  for(let i=1;i<=14;i++){const g=gunAnahtar(new Date(y,m-1,d-i));
+   try{const sn=await db.doc('arac/'+g).get({source:'server'});const o=sn.exists?sn.data():null;if(o&&Array.isArray(o.kayitlar)&&o.kayitlar.length){onceki=o.kayitlar;break}}catch(e){aDuzeltGun='';return}}
+  if(!onceki||gun!==aGun)return;
   const duz=[];
-  aKayit.forEach(r=>{if(r.devir&&r.giris&&!r.cikis&&aDevirCikmis(r,gunler)){r.giris='';r.devir='';duz.push(r.plaka)}});
+  aKayit.forEach(r=>{if(r.devir&&r.giris&&!r.cikis&&!aOncedeAcik(r,onceki)){r.giris='';r.devir='';duz.push(r.plaka)}});
   if(duz.length){aKaydet();aCiz();hareket('Personel Araçları: önceki gün çıkış yaptığı hâlde içeride taşınan '+duz.length+' araç düzeltildi ('+duz.join(', ')+')')}
  };
  let aBugunTakip=true;
@@ -2920,7 +2921,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    ekran('v-giris','Vem İlaç Güvenlik','Taşeron Firmalar','Giriş - Çıkış Takibi');tgGirisGoster();
   }else if(h==='arac'){
    aktif=null;geriHedef='';
-   ekran('v-arac','Vem İlaç Güvenlik','Personel Araçları','Gözcü-1');aGunKontrol();aCiz();
+   ekran('v-arac','Vem İlaç Güvenlik','Personel Araçları','Gözcü-1');aGunKontrol();aCiz();if(aTaban!==null)aDevirDuzelt(aGun);
   }else if(h==='otopark'){
    aktif=null;geriHedef='';opTasi=null;
    ekran('v-otopark','Vem İlaç Güvenlik','Kapalı Otopark','Park Yeri Takibi');opBoyut();opCiz();
@@ -2989,7 +2990,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-13a';
+ const SURUM='2026-12-13b';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
