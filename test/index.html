@@ -1410,7 +1410,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
     $('f-oneri').textContent='Bu plaka daha önce kaydedilmiş'+(dolu?'; bilgiler dolduruldu.':'.');
    }else $('f-oneri').textContent='';
   });
-  if(!yeni&&$('f-sil'))silButonu($('f-sil'),()=>{aKayit=aKayit.filter(x=>x.id!==r.id);aKaydet();aCiz();kapat();hareket('Personel Araçları: '+r.plaka+' kaydı silindi')});
+  if(!yeni&&$('f-sil'))silButonu($('f-sil'),()=>{const acikti=r.giris&&!r.cikis;aKayit=aKayit.filter(x=>x.id!==r.id);aKaydet();const ek=acikti?opAcikBitti(r.plaka):'';aCiz();kapat();hareket('Personel Araçları: '+r.plaka+' kaydı silindi'+ek)});
   $('form').addEventListener('submit',e=>{
    e.preventDefault();
    const plaka=plakaDuzen($('f-plaka').value),ad=buyut($('f-ad').value),poz=buyut($('f-poz').value),marka=buyut($('f-marka').value),giris=saatDuzen($('f-giris').value),cikis=saatDuzen($('f-cikis').value);
@@ -1418,11 +1418,13 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    if(plaka.length<5)return hata('Araç plakasını yaz (ör. 34 ABC 123).','f-plaka');
    if(giris&&!saatGecerli(giris))return hata('Giriş saati geçersiz (ör. 08:30).','f-giris');
    if(cikis&&!saatGecerli(cikis))return hata('Çıkış saati geçersiz (ör. 17:45).','f-cikis');
+   const once=r?{...r}:null; // düzenlemeden önceki hâli (r aşağıda yerinde değişiyor)
    const kayit={plaka,ad,poz,marka,giris,cikis:cikis||'',devir:(r&&r.devir&&giris===r.giris)?r.devir:''};
    if(yeni)aKayit.push({id:yeniId('a'),...kayit});else Object.assign(aKayit.find(x=>x.id===r.id)||{},kayit);
    aKaydet();
    veri.plakalar[plaka]={ad,poz,marka};kaydet();
-   let ek='';if(cikis&&!(r&&r.cikis)){if(opSenkGun())ek=opAracCikis(plaka)}else if(aGun===gunAnahtar(new Date())&&giris&&!cikis&&!(r&&r.giris))ek=opAracGiris({plaka,ad,poz,marka},giris);
+   let ek='';if(once&&once.giris&&!once.cikis&&!cikis&&(!giris||!opAyni(once.plaka,plaka)))ek=opAcikBitti(once.plaka);
+   if(cikis&&!(once&&once.cikis)){if(opSenkGun())ek=opAracCikis(plaka)}else if(aGun===gunAnahtar(new Date())&&giris&&!cikis&&!(once&&once.giris))ek=opAracGiris({plaka,ad,poz,marka},giris);
    aCiz();kapat();
    hareket('Personel Araçları: '+plaka+(yeni?' eklendi':' kaydı güncellendi')+ek);
   });
@@ -1500,6 +1502,8 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  };
  // Personel Araçları'nda çıkış: araç kapalı otoparktaysa yeri otomatik boşalt
  const opAracCikis=pk=>{const y=opNerede(pk);if(!y)return '';opYaz({[y]:null});return ' · Kapalı Otopark '+y+' boşaldı'};
+ // Açık kayıt silindi ya da giriş saati temizlendi: araç başka açık kayıtta yoksa otoparktan da düşer
+ const opAcikBitti=pk=>{if(!opSenkGun()||aKayit.some(x=>x.giris&&!x.cikis&&opAyni(x.plaka,pk)))return '';return opAracCikis(pk)};
  // Kapalı Otopark'ta giriş/çıkış: bugünkü Personel Araçları tablosuna da yaz
  const opPaIs=(fn,n)=>{
   n=n||0;const b=opBugun();
@@ -1535,6 +1539,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    if(o.yoksay===anahtar)return;
    if(o.gun&&o.gun<b)l.push({y,o,anahtar,neden:'Personel Araçları\'nda bugün içeride görünmüyor'+(sonCik?' (çıkış saati '+sonCik+')':'')+'.'});
    else if(sonCik&&sonCik>=(o.giris||''))l.push({y,o,anahtar,neden:'Personel Araçları\'nda çıkış yapmış (çıkış saati '+sonCik+').'});
+   else if(!kay.some(x=>x.giris)&&o.t&&Date.now()-o.t>120000)l.push({y,o,anahtar,neden:'Personel Araçları\'nda bugün giriş kaydı yok.'});
   });
   return l;
  };
@@ -3074,7 +3079,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-13c';
+ const SURUM='2026-12-13d';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
