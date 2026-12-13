@@ -1200,6 +1200,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   const degisti=()=>{st.kirli=true;yaz({...durum(),t:Date.now(),kirli:true,taban:st.taban});hesapla();buton();if($(P+'kimAra').value)kimAra()};
   const kaydetK=async()=>{
    if(st.sunucu)sunucuyaKat(st.sunucu);
+   const once=JSON.parse(JSON.stringify(st.taban||{}));
    const o={...durum(),t:Date.now()},not=$('kartNot');
    buton('bekle');
    let kuyruk=false;
@@ -1218,7 +1219,11 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    else if(db&&!not.textContent.startsWith('Bu hesapla'))not.textContent='Kayıt güvende; uygulamayı kapatıp açsan da sayılar yerinde.';
    else if(!db)not.textContent='Sayılar bu cihaza kaydedildi.';
    buton('ok');setTimeout(()=>{if(!st.kirli)buton()},2500);
-   hareket('Kart Takip '+KP.ad+': '+KP.gruplar.map(g=>{const v=o[g.k]||{};return (KP.gruplar.length>1?(g.k==='ziyaretci'?'Ziyaretçi':'Taşeron')+' – ':'')+'verilen '+(v.verilen||0)+', kayıp '+(v.kayip||0)+(v.iade?', iade edilmeyen '+v.iade:'')+', mevcut '+(g.toplam-(v.verilen||0)-(v.kayip||0)-(v.iade||0))}).join(' · '));
+   const degisen=KP.gruplar.map(g=>{const a=once[g.k]||{},b=((o[g.k]||{}).kartlar)||{},l=[];
+    [...new Set([...Object.keys(a),...Object.keys(b)])].map(Number).filter(n=>!isNaN(n)).sort((x,y)=>x-y).forEach(n=>{const p=a[n]&&a[n].d,c=b[n]&&b[n].d;if(p===c)return;
+     l.push(n+' '+(c==='k'?'kayıp':c==='i'?'iade edilmedi'+(kKimYaz(b[n])?' ('+kKimYaz(b[n])+')':''):'normale döndü'))});
+    return l.length?(KP.gruplar.length>1?(g.k==='ziyaretci'?'Ziyaretçi':'Taşeron')+' kart ':'Kart ')+l.join(', '):''}).filter(Boolean).join(' · ');
+   hareket('Kart Takip '+KP.ad+': '+(degisen?degisen+' — ':'')+KP.gruplar.map(g=>{const v=o[g.k]||{};return (KP.gruplar.length>1?(g.k==='ziyaretci'?'Ziyaretçi':'Taşeron')+' – ':'')+'verilen '+(v.verilen||0)+', kayıp '+(v.kayip||0)+(v.iade?', iade edilmeyen '+v.iade:'')+', mevcut '+(g.toplam-(v.verilen||0)-(v.kayip||0)-(v.iade||0))}).join(' · '));
   };
   const snap=sn=>{
    if(!sn.exists)return;
@@ -1351,7 +1356,11 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('gn-arac-'))continue;const g=k.slice(8);if(g<gun&&(!kGun||g>kGun)){const o=aOku(g);if(o&&o.kayitlar.length){kGun=g;kaynak=o}}}}catch(e){}
   }
   if(!kaynak||gun!==aGun||aKayit.length||aT)return;
-  aKayit=kaynak.kayitlar.map((r,i)=>{const ic=!!(r.giris&&!r.cikis);return {id:'d'+gun.replace(/-/g,'')+'-'+String(r.id||i).replace(/[^a-z0-9]/gi,'').slice(-12),plaka:r.plaka||'',ad:r.ad||'',poz:r.poz||'',marka:r.marka||'',giris:ic?r.giris:'',cikis:'',devir:ic?(r.devir||kGun):''}});
+  const tekil=[],plY=new Map();
+  kaynak.kayitlar.forEach(r=>{const k=aPk(r.plaka);if(!k){tekil.push(r);return}const ic=!!(r.giris&&!r.cikis);
+   if(!plY.has(k)){plY.set(k,tekil.length);tekil.push(r);return}
+   const j=plY.get(k),e=tekil[j];if(ic&&!(e.giris&&!e.cikis))tekil[j]=r}); // aynı plaka bir kez; içerideyse içerideki satır kalır
+  aKayit=tekil.map((r,i)=>{const ic=!!(r.giris&&!r.cikis);return {id:'d'+gun.replace(/-/g,'')+'-'+String(r.id||i).replace(/[^a-z0-9]/gi,'').slice(-12),plaka:r.plaka||'',ad:r.ad||'',poz:r.poz||'',marka:r.marka||'',giris:ic?r.giris:'',cikis:'',devir:ic?(r.devir||kGun):''}});
   aKaydet();aCiz();
   const icK=aKayit.filter(r=>r.devir).length;
   $('a-not').textContent=gunYaz(kGun)+' tarihindeki '+aKayit.length+' araç bugüne aktarıldı; saatler temizlendi.'+(icK?' '+icK+' araç çıkış yapmadığı için içeride olarak taşındı (giriş saatinin altında tarihi yazıyor).':'');
