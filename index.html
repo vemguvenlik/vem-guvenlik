@@ -3067,7 +3067,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  const hrkTemizle=async()=>{
   const d=await dbSoz;if(!d)return;
   try{const son=Number(localStorage.getItem('gn-hrkTemiz'))||0;if(Date.now()-son<6*36e5)return;localStorage.setItem('gn-hrkTemiz',String(Date.now()))}catch(e){}
-  try{for(let tur=0;tur<5;tur++){const qs=await d.collection('hareketler').where('t','<',Date.now()-864e5).orderBy('t','asc').limit(100).get();if(!qs.docs.length)break;await Promise.all(qs.docs.map(x=>d.collection('hareketler').doc(x.id).delete().catch(()=>{})));if(qs.docs.length<100)break}}catch(e){}
+  try{for(let tur=0;tur<5;tur++){const qs=await d.collection('hareketler').where('t','<',Date.now()-864e5-15*60e3).orderBy('t','asc').limit(100).get();if(!qs.docs.length)break;await Promise.all(qs.docs.map(x=>d.collection('hareketler').doc(x.id).delete().catch(()=>{})));if(qs.docs.length<100)break}}catch(e){}
  };
 
  // ---------- ortak kayıt bağlantısı ----------
@@ -3222,7 +3222,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-13g';
+ const SURUM='2026-12-13h';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
