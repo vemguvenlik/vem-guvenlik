@@ -475,6 +475,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
 input{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;font:500 16px "Red Hat Text",system-ui,sans-serif;padding:0 14px}
 input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transparent}
 .hata{color:var(--acc);font-size:14px;min-height:20px;margin-top:6px}
+.kd-zaman input#kd-tarih{flex:1;min-width:0}.kd-zaman input#kd-saat{flex:0 0 96px;min-width:0;text-align:center}
 .dugmeler{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .btn{flex:1;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--cell);color:var(--ink);font:700 16px "Red Hat Text",system-ui,sans-serif;cursor:pointer;padding:0 16px}
 .btn.ana{background:var(--band);color:#fff;border-color:var(--band)}
@@ -510,6 +511,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
 <main>
  <section class="view" id="v-ana">
   <div class="yedekUyari" id="yedekUyari" hidden><span id="yedekUyariMetin"></span><button type="button" id="yedekUyariBtn">Yedek Al</button></div>
+  <div class="yedekUyari" id="kartRaporUyari" hidden><span>📋 Pazar akşamı: haftalık kart raporu amirlere henüz gönderilmedi.</span><button type="button" id="kartRaporUyariBtn">Gönder</button></div>
   <div class="bolumler">
    <button class="bolum" type="button" data-git="kart">
     <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
@@ -603,6 +605,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    <p class="not" id="oz-not" style="margin-top:8px"></p>
   </section>
   <button class="sifre-link" id="gorevliDuzenle" type="button" style="margin-top:22px">Görevliler ve Vardiya Durumu</button>
+ <button class="sifre-link" id="kartRaporBtn" type="button" style="margin-top:0">Haftalık Kart Raporu</button>
  <button class="sifre-link" id="sifreDegis" type="button" style="margin-top:0" hidden>Şifre Değiştir</button>
  <button class="sifre-link" id="yedekBtn" type="button" style="margin-top:0">Yedekleme</button>
  </section>
@@ -1176,16 +1179,23 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    geriBarGoster(no+' numaralı kart '+ne,()=>kartDegis(gk,no,once,true));
   };
   const kartPencere=(g,no)=>{
-   const x=(kno[g.k]||{})[no]||{},iadeMi=x.d==='i';
+   const x=(kno[g.k]||{})[no]||{},iadeMi=x.d==='i',t0=iadeMi&&x.t?new Date(Number(x.t)):new Date();
    const kisiler=[...veri.personel.map(k=>({ad:k.ad,f:''})),...veri.firmalar.flatMap(f=>f.kisiler.map(k=>({ad:k.ad,f:f.ad}))),...(veri.gorevliler||[]).map(k=>({ad:k.ad,f:''}))];
    ac('<h3>'+no+' Numaralı Kart</h3><p class="not" style="margin:-6px 0 12px">'+(iadeMi?'İade edilmedi olarak işaretli. Bilgiyi düzenleyebilir ya da kart geri geldiyse normale döndürebilirsin.':'Şu an kayıp. Kart çıkışta verilmediyse kimde kaldığını yaz.')+'</p>'+
     '<label class="an-bas" for="kd-kim">Kimde Kaldı <small>(isteğe bağlı)</small></label><input id="kd-kim" list="kd-kimler" autocomplete="off" placeholder="Ör. Ahmet Sağlam" value="'+esc(x.kim||'')+'"><datalist id="kd-kimler">'+[...new Set(kisiler.map(k=>k.ad))].map(a=>'<option value="'+esc(a)+'"></option>').join('')+'</datalist>'+
     '<label class="an-bas" for="kd-firma" style="margin-top:10px">Firma <small>(isteğe bağlı)</small></label><input id="kd-firma" list="kd-firmalar" autocomplete="off" placeholder="Ör. 4R Çevre" value="'+esc(x.firma||'')+'"><datalist id="kd-firmalar">'+[...new Set(veri.firmalar.map(f=>f.ad))].map(a=>'<option value="'+esc(a)+'"></option>').join('')+'</datalist>'+
+    '<label class="an-bas" for="kd-tarih" style="margin-top:10px">Teslim Edilmediği Tarih ve Saat</label><div class="f-saat kd-zaman"><input id="kd-tarih" type="date" value="'+gunAnahtar(t0)+'" max="'+gunAnahtar(new Date())+'"><input id="kd-saat" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="SS:DD" value="'+iki(t0.getHours())+':'+iki(t0.getMinutes())+'" aria-label="Saat"></div>'+
+    '<div class="hata" id="kd-hata" role="alert"></div>'+
     '<div class="kd-dug"><button class="btn tur" type="button" id="kd-iade">'+(iadeMi?'Kaydet':'İade Edilmedi Olarak İşaretle')+'</button><button class="btn" type="button" id="kd-normal">'+(iadeMi?'Kart Geri Geldi – Normale Döndür':'Kart Bulundu – Normale Döndür')+'</button><button class="btn" type="button" id="kd-vazgec">Vazgeç</button></div>');
    $('kd-kim').addEventListener('change',()=>{const v=trKucuk($('kd-kim').value.trim());const k=kisiler.find(k=>trKucuk(k.ad)===v&&k.f);if(k&&!$('kd-firma').value.trim())$('kd-firma').value=k.f});
    $('kd-vazgec').addEventListener('click',kapat);
    $('kd-normal').addEventListener('click',()=>{kapat();kartDegis(g.k,no,null)});
-   $('kd-iade').addEventListener('click',()=>{const es=(v,l)=>{v=String(v||'').trim().replace(/\s+/g,' ');if(!v)return '';const b=l.find(z=>trKucuk(z)===trKucuk(v));return b||buyut(v)};const kim=es($('kd-kim').value,kisiler.map(k=>k.ad)),firma=es($('kd-firma').value,veri.firmalar.map(f=>f.ad));kapat();kartDegis(g.k,no,{d:'i',kim,firma,t:x.d==='i'&&x.t?x.t:Date.now()})});
+   $('kd-iade').addEventListener('click',()=>{const es=(v,l)=>{v=String(v||'').trim().replace(/\s+/g,' ');if(!v)return '';const b=l.find(z=>trKucuk(z)===trKucuk(v));return b||buyut(v)};const h=m=>{$('kd-hata').textContent=m};
+    const tv=$('kd-tarih').value,sa=saatDuzen($('kd-saat').value);if(!/^\d{4}-\d{2}-\d{2}$/.test(tv))return h('Tarihi seç.');if(!saatGecerli(sa))return h('Saati kontrol et (ör. 17:30).');
+    const [Y,M,D]=tv.split('-').map(Number),[hh,mm]=sa.split(':').map(Number),z=new Date(Y,M-1,D,hh,mm,0,0);if(isNaN(z))return h('Tarihi kontrol et.');if(z.getTime()>Date.now()+60e3)return h('İleri bir tarih ya da saat seçilemez.');
+    const kim=es($('kd-kim').value,kisiler.map(k=>k.ad)),firma=es($('kd-firma').value,veri.firmalar.map(f=>f.ad));kapat();kartDegis(g.k,no,{d:'i',kim,firma,t:z.getTime()})});
+   ['kd-tarih','kd-saat'].forEach(i=>$(i).addEventListener('input',()=>{$('kd-hata').textContent=''}));
+   $('kd-saat').addEventListener('blur',()=>{const v=saatDuzen($('kd-saat').value);if(saatGecerli(v))$('kd-saat').value=v});
   };
   $('kapi-'+KP.kod).addEventListener('click',e=>{const b=e.target.closest('[data-no]');if(!b)return;const gk=b.dataset.grup||b.closest('[data-grup]')?.dataset.grup;const g=KP.gruplar.find(z=>z.k===gk);if(!g)return;const no=b.dataset.no,x=(kno[gk]||{})[no];
    if(!x&&b.classList.contains('v')&&typeof window.gKartBilgi==='function'){window.gKartBilgi(KP.kod,gk,no);return}
@@ -2939,6 +2949,92 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    hareket('Anlık özet resim olarak paylaşıldı');if(r==='indirildi')$('oz-not').textContent='Resim indirildi; WhatsApp\'tan dosya olarak gönderebilirsin.'}
   catch(e){if(!(e&&e.name==='AbortError'))$('oz-not').textContent='Resim hazırlanamadı, tekrar dene.'}
  });
+ // ---------- Haftalık kart raporu (Pazar 18:00, amirlere WhatsApp) ----------
+ const KR_SAAT=18;
+ const krGun=()=>gunAnahtar(new Date());
+ const krZamani=()=>{const n=new Date();return n.getDay()===0&&n.getHours()>=KR_SAAT};
+ const krVeri=()=>{const gr=[];let kirli=false;
+  KAPILAR.forEach(KP=>{const K=kapilar[KP.kod];if(!K)return;if(K.kirli&&K.kirli())kirli=true;const d=K.durumAl();
+   KP.gruplar.forEach(g=>{const x=d[g.k]||{},kt=x.kartlar||{},v=x.verilen||0,k=x.kayip||0,ia=x.iade||0,z=g.k==='ziyaretci';
+    const kayipNo=Object.keys(kt).filter(n=>kt[n]&&kt[n].d==='k').map(Number).filter(n=>!isNaN(n)).sort((a,b)=>a-b);
+    let ic=[];try{ic=tgAcik(tgD(tgBugun()),KP.kod,g.k).map(r=>Number(r.kart)).filter(n=>!isNaN(n)).sort((a,b)=>a-b)}catch(e){}
+    gr.push({ad:KP.ad+' · '+(z?'Ziyaretçi':'Taşeron'),aralik:String(g.aralik||'').replace('/','–'),t:g.toplam,m:g.toplam-v-k-ia,k,ia,kayipNo,eskiKayip:Math.max(0,k-kayipNo.length),iadeL:kIadeler(kt),ic,
+     icEt:'Şu An İçeride Olup '+(z?'Ziyaretçi':'Taşeron')+' Kişi Üzerindeki Kartlar'})})});
+  return {gr,kirli}};
+ const krResim=o=>{
+  const S=2,W=560,P=24,F='"Red Hat Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',FD='"Red Hat Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+  const sar=(x,t,w)=>{const s=[];let l='';String(t).split(' ').forEach(k=>{const d=l?l+' '+k:k;if(l&&x.measureText(d).width>w){s.push(l);l=k}else l=d});if(l)s.push(l);return s.length?s:['']};
+  const yuv=(x,X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  const bw=W-2*P,ic=P+16,iw=bw-32,bh=[];
+  const ciz=(x,H)=>{const d=!!H;x.textBaseline='alphabetic';x.textAlign='left';
+   if(d){x.fillStyle='#f2f4fa';x.fillRect(0,0,W,H);const gr=x.createLinearGradient(0,0,W,112);gr.addColorStop(0,'#0b1f4b');gr.addColorStop(1,'#24408f');x.fillStyle=gr;x.fillRect(0,0,W,112);x.fillStyle='#e0115f';x.fillRect(0,112,W,4);
+    x.fillStyle='#fff';x.font='800 24px '+FD;x.fillText('Vem İlaç Güvenlik',P,42);x.font='700 17px '+F;x.fillText('Haftalık Kart Raporu',P,70);
+    x.font='500 12.5px '+F;x.globalAlpha=.85;x.fillText(new Date().toLocaleString('tr-TR',{day:'2-digit',month:'long',year:'numeric',weekday:'long',hour:'2-digit',minute:'2-digit'}),P,96);x.globalAlpha=1}
+   let y=136;
+   o.gr.forEach((g,i)=>{const y0=y;
+    if(d){x.fillStyle='#fff';yuv(x,P,y0,bw,bh[i],14);x.fill();x.strokeStyle='#d3d9e8';x.lineWidth=1;x.stroke()}
+    y+=30;if(d){x.fillStyle='#0b1f4b';x.font='800 16px '+FD;x.fillText(g.ad,ic,y);x.textAlign='right';x.fillStyle='#56637f';x.font='600 12px '+F;x.fillText((g.aralik?g.aralik+' · ':'')+g.t+' kart',P+bw-16,y);x.textAlign='left'}
+    y+=14;const kw=(iw-16)/3;
+    [['Elimizde',g.m,g.m<0?'#e0115f':'#11895f'],['Kayıp',g.k,g.k?'#e0115f':'#56637f'],['İade Edilmeyen',g.ia,g.ia?'#b45309':'#56637f']].forEach(([e,n,r],j)=>{if(!d)return;const X=ic+j*(kw+8);x.fillStyle='#f2f4fa';yuv(x,X,y,kw,58,10);x.fill();x.fillStyle='#56637f';x.font='700 11.5px '+F;x.fillText(e,X+10,y+19);x.fillStyle=r;x.font='800 24px '+FD;x.fillText(String(n),X+10,y+47)});
+    y+=58;
+    const bolum=(et,satirlar,renk)=>{y+=24;if(d){x.fillStyle='#56637f';x.font='700 12.5px '+F;x.fillText(et,ic,y)}
+     x.font='600 13.5px '+F;satirlar.forEach(s=>sar(x,s,iw).forEach(l=>{y+=20;if(d){x.fillStyle=renk;x.fillText(l,ic,y)}}))};
+    const yok='Yok';
+    bolum('Kayıp Kartlar',g.kayipNo.length||g.eskiKayip?[(g.kayipNo.join(', '))+(g.eskiKayip?(g.kayipNo.length?' · ':'')+g.eskiKayip+' kartın numarası girilmemiş':'')]:[yok],g.k?'#e0115f':'#11895f');
+    bolum('İade Edilmeyen Kartlar',g.iadeL.length?g.iadeL.map(z=>(z.gun!=null&&z.gun>=K_GEC?'⚠ ':'• ')+z.no+' – '+(kKimYaz(z)||'kimde kaldığı yazılmadı')+(z.gun!=null?' · '+kGunMetin(z.gun):'')):[yok],g.iadeL.length?'#b45309':'#11895f');
+    bolum(g.icEt,g.ic.length?[g.ic.length+' kart: '+g.ic.join(', ')]:[yok],g.ic.length?'#3b6fe0':'#11895f');
+    y+=18;bh[i]=y-y0;y+=14});
+   y+=6;if(d){x.fillStyle='#56637f';x.font='600 12px '+F;x.fillText('Gönderen: '+(nobetci||'—'),P,y)}
+   return Math.ceil(y+22)};
+  const m=document.createElement('canvas').getContext('2d');const H=ciz(m,0);
+  const c=document.createElement('canvas');c.width=W*S;c.height=H*S;const x=c.getContext('2d');x.scale(S,S);ciz(x,H);
+  const u=c.toDataURL('image/png'),b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+  return new Blob([a],{type:'image/png'});
+ };
+ let krGonderildi='',krSorgu=0;
+ const krDurumAl=async()=>{const g=krGun();if(krGonderildi===g)return true;
+  try{if(localStorage.getItem('gn-kr-gonderildi')===g){krGonderildi=g;return true}}catch(e){}
+  if(Date.now()-krSorgu<5*60e3)return false;krSorgu=Date.now();
+  const d=await dbSoz;if(!d)return false;
+  try{const sn=await d.doc('vardiya/kartRapor').get();const v=sn.exists?(sn.data()||{}):{};if(v.gun===g){krGonderildi=g;return true}}catch(e){}
+  return false};
+ const krGonderildiYaz=async()=>{const g=krGun();krGonderildi=g;try{localStorage.setItem('gn-kr-gonderildi',g)}catch(e){}if($('kartRaporUyari'))$('kartRaporUyari').hidden=true;
+  const d=await dbSoz;if(d)try{d.doc('vardiya/kartRapor').set({gun:g,t:Date.now(),kim:nobetci||''}).catch(()=>{})}catch(e){}};
+ const krAc=()=>{
+  const o=krVeri();let blob=null;try{blob=krResim(o)}catch(e){}
+  const u=blob?URL.createObjectURL(blob):'';
+  ac('<div class="sayfa-bas"><h3>Haftalık Kart Raporu</h3><button class="kapatX" type="button" id="kr-kapat">✕ Kapat</button></div>'+
+   (o.kirli?'<p class="not" style="margin:10px 0 0;color:var(--warn);font-weight:700">⚠ Kart Takip\'te kaydedilmemiş değişiklik var. Rapor bu telefondaki hâli gösterir; doğru olsun diye önce Kart Takip\'te Kaydet\'e bas.</p>':'')+
+   (u?'<img src="'+u+'" alt="Haftalık kart raporu" style="display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:12px 0">':'<p class="hata">Rapor resmi hazırlanamadı, tekrar dene.</p>')+
+   '<button class="btn paylasBtn" type="button" id="kr-gonder" style="width:100%">📷 WhatsApp ile Gönder</button><p class="not" id="kr-not" style="margin-top:8px">Paylaşım menüsünden WhatsApp\'ı ve amirlerin grubunu seç.</p>');
+  $('kr-kapat').addEventListener('click',()=>{kapat();if(u)setTimeout(()=>URL.revokeObjectURL(u),1000)});
+  $('kr-gonder').addEventListener('click',async()=>{if(!blob)return;
+   try{const r=await dosyaPaylas(blob,'Haftalik_Kart_Raporu_'+gunYaz(krGun()).replace(/\//g,'-')+'.png','image/png');
+    krGonderildiYaz();hareket('Haftalık kart raporu '+(r==='indirildi'?'resim olarak indirildi':'paylaşıldı'));
+    $('kr-not').textContent=r==='indirildi'?'Resim indirildi; WhatsApp\'tan dosya olarak gönderebilirsin.':'Rapor paylaşıldı.'}
+   catch(e){if(!(e&&e.name==='AbortError'))$('kr-not').textContent='Paylaşılamadı, tekrar dene.'}});
+ };
+ const krUyariAc=()=>{
+  ac('<h3>📋 Haftalık Kart Raporu</h3><p class="not" style="margin:-4px 0 12px">Pazar akşamı amirlere haftalık kart raporunu WhatsApp\'tan gönderme zamanı. Rapor A Kapı ve B Kapı kartlarının son durumunu tek resimde toplar.</p>'+
+   '<div class="dugmeler"><button class="btn" type="button" id="kru-sonra">Sonra</button><button class="btn ana" type="button" id="kru-ac">Raporu Hazırla</button></div>');
+  $('kru-sonra').addEventListener('click',kapat);$('kru-ac').addEventListener('click',()=>{kapat();krAc()});
+ };
+ let krKontrolde=false;
+ const krKontrol=async()=>{const u=$('kartRaporUyari');if(!u||krKontrolde)return;
+  if(!krZamani()||!nobetci){u.hidden=true;return}
+  krKontrolde=true;let g=false;try{g=await krDurumAl()}finally{krKontrolde=false}
+  if(g||!krZamani()){u.hidden=true;return}
+  u.hidden=false;
+  if(perde.classList.contains('acik')||document.hidden)return;
+  let s='';try{s=localStorage.getItem('gn-kr-uyari')||''}catch(e){}
+  if(s===krGun())return;
+  try{localStorage.setItem('gn-kr-uyari',krGun())}catch(e){}
+  krUyariAc();
+ };
+ $('kartRaporBtn').addEventListener('click',krAc);
+ $('kartRaporUyariBtn').addEventListener('click',krAc);
+ setInterval(krKontrol,60000);setTimeout(krKontrol,4000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)krKontrol()});
  setInterval(()=>{anGunKontrol();ozetCiz()},60000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){anGunKontrol();ozetCiz()}});
 
