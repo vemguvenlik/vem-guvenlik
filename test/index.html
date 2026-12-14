@@ -1480,7 +1480,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  const OP_YERLER=[...Array.from({length:28},(_,i)=>'A'+(i+1)),...Array.from({length:6},(_,i)=>'EA'+(i+1)),...Array.from({length:10},(_,i)=>'B'+(i+1))];
  const opEv=y=>y.startsWith('EA');
  const opBugun=()=>gunAnahtar(new Date());
- let opYer={},opAtama={},opTasi=null,opAra='',opVurgu='',opVurguZ=null,opGeceBayrak='';
+ let opYer={},opAtama={},opTasi=null,opAra='',opVurgu='',opVurguZ=null,opGeceBayrak='',opYerSunucu=false,opAtamaSunucu=false;
  const opOku=k=>{try{const o=JSON.parse(localStorage.getItem(k)||'null');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return {}}};
  opYer=opOku('gn-otopark');opAtama=opOku('gn-otopark-atama');
  const opSakla=()=>{try{localStorage.setItem('gn-otopark',JSON.stringify(opYer))}catch(e){}};
@@ -1517,6 +1517,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   const d=sn.exists?(sn.data()||{}):{};
   opYer=d.yerler&&typeof d.yerler==='object'?kopya(d.yerler):{};
   opGeceBayrak=String(d.gece||'');
+  if(!sn.metadata.fromCache)opYerSunucu=true;
   opSakla();
   if(opTasi&&!opYer[opTasi])opTasi=null;
   opIcerdeCiz();
@@ -1526,6 +1527,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   if(!sn.exists&&sn.metadata.fromCache)return;
   const d=sn.exists?(sn.data()||{}):{};
   opAtama=d.yerler&&typeof d.yerler==='object'?kopya(d.yerler):{};
+  if(!sn.metadata.fromCache)opAtamaSunucu=true;
   opAtamaSakla();opIcerdeCiz();
  };
  // ---- Personel Araçları ile bağlantı ----
@@ -1541,6 +1543,50 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  const opAracCikis=pk=>{const y=opNerede(pk);if(!y)return '';opYaz({[y]:null});return ' · Kapalı Otopark '+y+' boşaldı'};
  // Açık kayıt silindi ya da giriş saati temizlendi: araç başka açık kayıtta yoksa otoparktan da düşer
  const opAcikBitti=pk=>{if(!opSenkGun()||aKayit.some(x=>x.giris&&!x.cikis&&opAyni(x.plaka,pk)))return '';return opAracCikis(pk)};
+
+ // Güvenlik ağı: Personel Araçları'nda içeride görünen, Kapalı Otopark'ta sabit yeri olan araç
+ // otoparkta yoksa (yer boş, araç başka yerde de değil) 90 sn sonra kendi yerine yerleştirilir.
+ // Sunucuda tek işlemde kontrol edilip yazılır: aynı anda birkaç telefon denese de yalnızca biri yapar.
+ const opOtoGorulen=new Map();let opOtoKilit=false;
+ const opOtoAdaylar=()=>{
+  const b=opBugun(),l=[];
+  if(aGun!==b||aTaban===null||!opYerSunucu||!opAtamaSunucu)return l;
+  aKayit.forEach(r=>{
+   if(!r||!r.giris||r.cikis||!opPk(r.plaka))return;
+   if(opNerede(r.plaka))return;
+   const y=opSahipYer(r.plaka);if(!y||opYer[y]||l.some(a=>a.y===y))return;
+   l.push({y,r});
+  });
+  return l;
+ };
+ const opOtoYerlestir=async()=>{
+  if(opOtoKilit||!db||!fdb||typeof fdb.runTransaction!=='function'||navigator.onLine===false)return;
+  const simdi=Date.now(),aday=opOtoAdaylar(),anahtar=a=>a.y+'|'+opPk(a.r.plaka);
+  const gecerli=new Set(aday.map(anahtar));
+  [...opOtoGorulen.keys()].forEach(k=>{if(!gecerli.has(k))opOtoGorulen.delete(k)});
+  aday.forEach(a=>{if(!opOtoGorulen.has(anahtar(a)))opOtoGorulen.set(anahtar(a),simdi)});
+  const hazir=aday.filter(a=>simdi-opOtoGorulen.get(anahtar(a))>=90000);
+  if(!hazir.length)return;
+  opOtoKilit=true;
+  try{
+   const b=opBugun(),ref=fdb.doc((DENEME?DKOK:'')+'otopark/durum');
+   const yapilan=await fdb.runTransaction(async tx=>{
+    const sn=await tx.get(ref);const yer=(sn.exists&&(sn.data()||{}).yerler)||{};
+    const m={},l=[];
+    hazir.forEach(({y,r})=>{
+     if(yer[y]||m[y])return;
+     if(Object.values(yer).some(o=>o&&opAyni(o.plaka,r.plaka)))return;
+     const a=opAtama[y]||{};
+     m[y]={plaka:r.plaka,ad:r.ad||a.ad||'',poz:r.poz||a.poz||'',marka:r.marka||a.marka||'',giris:r.giris,gun:b,kim:nobetci||'',t:Date.now(),ev:opEv(y),oto:true};
+     l.push(y+' '+r.plaka+' (giriş '+r.giris+')');
+    });
+    if(l.length)tx.set(ref,{yerler:m,t:Date.now()},{merge:true});
+    return l;
+   });
+   hazir.forEach(a=>opOtoGorulen.delete(anahtar(a)));
+   if(yapilan&&yapilan.length)hareket('Kapalı Otopark: Personel Araçları\'nda içeride olan araç sabit yerine yerleştirildi – '+yapilan.join(', '));
+  }catch(e){}finally{opOtoKilit=false}
+ };
  // Kapalı Otopark'ta giriş/çıkış: bugünkü Personel Araçları tablosuna da yaz
  const opPaIs=(fn,n)=>{
   n=n||0;const b=opBugun();
@@ -3044,6 +3090,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  setInterval(krKontrol,60000);setTimeout(krKontrol,4000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)krKontrol()});
  setInterval(()=>{anGunKontrol();ozetCiz()},60000);
+ setInterval(()=>{try{opOtoYerlestir()}catch(e){}},30000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){anGunKontrol();ozetCiz()}});
 
  // ---------- Yönetim belgeleri (yalnızca yönetici yazabilir) ----------
@@ -3222,7 +3269,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-13h';
+ const SURUM='2026-12-14a';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
