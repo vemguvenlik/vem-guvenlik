@@ -1197,7 +1197,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    ac('<h3>'+no+' Numaralı Kart</h3><p class="not" style="margin:-6px 0 12px">'+(iadeMi?'İade edilmedi olarak işaretli. Bilgiyi düzenleyebilir ya da kart geri geldiyse normale döndürebilirsin.':'Şu an kayıp. Kart çıkışta verilmediyse kimde kaldığını yaz.')+'</p>'+
     '<label class="an-bas" for="kd-kim">Kimde Kaldı <small>(isteğe bağlı)</small></label><input id="kd-kim" list="kd-kimler" autocomplete="off" placeholder="Ör. Ahmet Sağlam" value="'+esc(x.kim||'')+'"><datalist id="kd-kimler">'+[...new Set(kisiler.map(k=>k.ad))].map(a=>'<option value="'+esc(a)+'"></option>').join('')+'</datalist>'+
     '<label class="an-bas" for="kd-firma" style="margin-top:10px">Firma <small>(isteğe bağlı)</small></label><input id="kd-firma" list="kd-firmalar" autocomplete="off" placeholder="Ör. 4R Çevre" value="'+esc(x.firma||'')+'"><datalist id="kd-firmalar">'+[...new Set(veri.firmalar.map(f=>f.ad))].map(a=>'<option value="'+esc(a)+'"></option>').join('')+'</datalist>'+
-    '<label class="an-bas" for="kd-tarih" style="margin-top:10px">Teslim Edilmediği Tarih ve Saat</label><div class="f-saat kd-zaman"><input id="kd-tarih" type="date" value="'+gunAnahtar(t0)+'" max="'+gunAnahtar(new Date())+'"><input id="kd-saat" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="SS:DD" value="'+iki(t0.getHours())+':'+iki(t0.getMinutes())+'" aria-label="Saat"></div>'+
+    '<label class="an-bas" for="kd-tarih" style="margin-top:10px">Teslim Edilmediği Tarih ve Saat</label><div class="f-saat kd-zaman"><input id="kd-tarih" type="date" value="'+gunAnahtar(t0)+'" max="'+gunAnahtar(new Date())+'"><input id="kd-saat" data-saat inputmode="numeric" autocomplete="off" maxlength="5" placeholder="SS:DD" value="'+iki(t0.getHours())+':'+iki(t0.getMinutes())+'" aria-label="Saat"></div>'+
     '<div class="hata" id="kd-hata" role="alert"></div>'+
     '<div class="kd-dug"><button class="btn tur" type="button" id="kd-iade">'+(iadeMi?'Kaydet':'İade Edilmedi Olarak İşaretle')+'</button><button class="btn" type="button" id="kd-normal">'+(iadeMi?'Kart Geri Geldi – Normale Döndür':'Kart Bulundu – Normale Döndür')+'</button><button class="btn" type="button" id="kd-vazgec">Vazgeç</button></div>');
    $('kd-kim').addEventListener('change',()=>{const v=trKucuk($('kd-kim').value.trim());const k=kisiler.find(k=>trKucuk(k.ad)===v&&k.f);if(k&&!$('kd-firma').value.trim())$('kd-firma').value=k.f});
@@ -1426,8 +1426,8 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    '<label for="f-ad">Adı Soyadı</label><input id="f-ad" autocomplete="off" value="'+esc(r?.ad)+'">'+
    '<label for="f-poz">Pozisyonu</label><input id="f-poz" autocomplete="off" placeholder="Ör. Ziyaretçi, Tedarikçi" value="'+esc(r?.poz)+'">'+
    '<label for="f-marka">Araç Marka ve Modeli</label><input id="f-marka" autocomplete="off" placeholder="Ör. Ford Transit" value="'+esc(r?.marka)+'">'+
-   '<div class="f-iki"><div><label for="f-giris">Giriş Saati</label><div class="f-saat"><input id="f-giris" inputmode="numeric" autocomplete="off" placeholder="SS:DD" maxlength="5" value="'+esc(r?.giris||'')+'"><button type="button" data-simdi="f-giris">Şimdi</button><button type="button" class="tem" data-temizle="f-giris" aria-label="Giriş saatini temizle">×</button></div></div>'+
-   '<div><label for="f-cikis">Çıkış Saati</label><div class="f-saat"><input id="f-cikis" inputmode="numeric" autocomplete="off" placeholder="SS:DD" maxlength="5" value="'+esc(r?.cikis||'')+'"><button type="button" data-simdi="f-cikis">Şimdi</button><button type="button" class="tem" data-temizle="f-cikis" aria-label="Çıkış saatini temizle">×</button></div></div></div>'+
+   '<div class="f-iki"><div><label for="f-giris">Giriş Saati</label><div class="f-saat"><input id="f-giris" data-saat inputmode="numeric" autocomplete="off" placeholder="SS:DD" maxlength="5" value="'+esc(r?.giris||'')+'"><button type="button" data-simdi="f-giris">Şimdi</button><button type="button" class="tem" data-temizle="f-giris" aria-label="Giriş saatini temizle">×</button></div></div>'+
+   '<div><label for="f-cikis">Çıkış Saati</label><div class="f-saat"><input id="f-cikis" data-saat inputmode="numeric" autocomplete="off" placeholder="SS:DD" maxlength="5" value="'+esc(r?.cikis||'')+'"><button type="button" data-simdi="f-cikis">Şimdi</button><button type="button" class="tem" data-temizle="f-cikis" aria-label="Çıkış saatini temizle">×</button></div></div></div>'+
    '<div class="hata" id="f-hata" role="alert"></div>'+
    '<div class="dugmeler">'+(yeni||!yonetici?'':'<button class="btn sil" type="button" id="f-sil">Sil</button>')+'<button class="btn" type="button" id="f-iptal">İptal</button><button class="btn ana" type="submit">Kaydet</button></div></form>');
   setTimeout(()=>$('f-plaka').focus(),50);
@@ -1680,7 +1680,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    '<label for="of-ad">Adı Soyadı</label><input id="of-ad" autocomplete="off" value="'+esc(v?.ad)+'">'+
    '<label for="of-poz">Pozisyonu</label><input id="of-poz" autocomplete="off" placeholder="Ör. Depo Sorumlusu" value="'+esc(v?.poz)+'">'+
    '<label for="of-marka">Araç Marka ve Modeli</label><input id="of-marka" autocomplete="off" placeholder="Ör. Renault Clio" value="'+esc(v?.marka)+'">'+
-   '<label for="of-giris">Giriş Saati</label><div class="f-saat"><input id="of-giris" inputmode="numeric" autocomplete="off" placeholder="SS:DD" maxlength="5" value="'+esc(r?r.giris:simdiSaat())+'"><button type="button" id="of-simdi">Şimdi</button></div>'+
+   '<label for="of-giris">Giriş Saati</label><div class="f-saat"><input id="of-giris" data-saat inputmode="numeric" autocomplete="off" placeholder="SS:DD" maxlength="5" value="'+esc(r?r.giris:simdiSaat())+'"><button type="button" id="of-simdi">Şimdi</button></div>'+
    (ev?'<label class="op-onay"><input type="checkbox" id="of-ev"'+(v&&v.ev?' checked':'')+'> Bu araç elektrikli</label>':'')+
    '<div class="hata" id="of-hata" role="alert"></div>'+
    '<div class="dugmeler"><button class="btn" type="button" id="of-iptal">Vazgeç</button><button class="btn ana" type="submit">'+(yeni?'Park Etti':'Kaydet')+'</button></div></form>');
@@ -2364,8 +2364,8 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    (z?'<label for="tg-f-ziyaret">Ziyaret Edilen Kişi</label><input id="tg-f-ziyaret" list="tg-f-personel" autocomplete="off" placeholder="Ör. Nilay Hanım" value="'+esc(r?.ziyaret||'')+'"><datalist id="tg-f-personel">'+tgOpt(L.personel)+'</datalist><div class="tg-ara1" id="tg-f-ara"></div>'
      :'<label for="tg-f-bolum">İlgili Bölüm</label><input id="tg-f-bolum" autocomplete="off" value="'+esc(r?r.bolum||'':(son.bolum||'Fabrika'))+'">')+
    '<div class="f-iki"><div><label for="tg-f-plaka">Plaka</label><input id="tg-f-plaka" autocomplete="off" autocapitalize="characters" value="'+esc(r?r.plaka||'':'Yaya')+'"></div>'+
-   '<div><label for="tg-f-giris">Giriş Saati</label><div class="f-saat"><input id="tg-f-giris" inputmode="numeric" autocomplete="off" placeholder="SS:DD" maxlength="5" value="'+esc(r?r.giris||'':simdiSaat())+'"><button type="button" data-simdi="tg-f-giris">Şimdi</button></div></div></div>'+
-   (yeni?'':'<div class="f-iki"><div><label for="tg-f-cikis">Çıkış Saati</label><div class="f-saat"><input id="tg-f-cikis" inputmode="numeric" autocomplete="off" placeholder="SS:DD" maxlength="5" value="'+esc(r.cikis||'')+'"><button type="button" data-simdi="tg-f-cikis">Şimdi</button></div></div>'+
+   '<div><label for="tg-f-giris">Giriş Saati</label><div class="f-saat"><input id="tg-f-giris" data-saat inputmode="numeric" autocomplete="off" placeholder="SS:DD" maxlength="5" value="'+esc(r?r.giris||'':simdiSaat())+'"><button type="button" data-simdi="tg-f-giris">Şimdi</button></div></div></div>'+
+   (yeni?'':'<div class="f-iki"><div><label for="tg-f-cikis">Çıkış Saati</label><div class="f-saat"><input id="tg-f-cikis" data-saat inputmode="numeric" autocomplete="off" placeholder="SS:DD" maxlength="5" value="'+esc(r.cikis||'')+'"><button type="button" data-simdi="tg-f-cikis">Şimdi</button></div></div>'+
      '<div><label class="tg-onay"><input type="checkbox" id="tg-f-yok"'+(r.kartYok?' checked':'')+'> Kartı vermedi</label></div></div><p class="not" style="margin:6px 0 0">Girişi yapan: '+esc(r.kontrol||'—')+(r.cikis?' · Çıkışı yapan: '+esc(r.cikisKontrol||'—'):'')+'</p>')+
    '<div class="hata" id="tg-f-hata" role="alert"></div>'+
    '<div class="dugmeler">'+(yeni||!yonetici?'':'<button class="btn sil" type="button" id="tg-f-sil">Sil</button>')+'<button class="btn" type="button" id="tg-f-iptal">İptal</button><button class="btn ana" type="submit">'+(yeni?'Girişi Kaydet':'Kaydet')+'</button></div></form>');
@@ -2402,7 +2402,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  // ---- Çıkış
  const tgCikis=(r,st=tgD(tgGun))=>{
   ac('<h3>Çıkış · '+esc(r.kart)+' numaralı kart</h3><p class="not" style="margin:-6px 0 12px"><b>'+esc(r.ad)+'</b>'+(r.firma?' · '+esc(r.firma):'')+' · giriş '+esc(r.giris)+'</p>'+
-   '<label for="tg-c-saat">Çıkış Saati</label><div class="f-saat"><input id="tg-c-saat" inputmode="numeric" autocomplete="off" maxlength="5" value="'+simdiSaat()+'"><button type="button" data-simdi="tg-c-saat">Şimdi</button></div>'+
+   '<label for="tg-c-saat">Çıkış Saati</label><div class="f-saat"><input id="tg-c-saat" data-saat inputmode="numeric" autocomplete="off" maxlength="5" value="'+simdiSaat()+'"><button type="button" data-simdi="tg-c-saat">Şimdi</button></div>'+
    '<div class="hata" id="tg-c-hata" role="alert"></div>'+
    '<div class="kd-dug"><button class="btn ana" type="button" id="tg-c-al">Kartı Aldım – Çıkış Yap</button><button class="btn tur" type="button" id="tg-c-yok">Kart Verilmedi – Çıkış Yap</button><button class="btn" type="button" id="tg-c-vaz">Vazgeç</button></div>');
   sayfa.querySelectorAll('[data-simdi]').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.simdi).value=simdiSaat()}));
@@ -2437,7 +2437,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   ac('<h3>Toplu Taşeron Girişi</h3><p class="not" style="margin:-6px 0 10px">'+esc(tgYer(k,g))+' · Aynı firmadan birden fazla kişi geldiğinde</p><form id="tg-tform" novalidate>'+
    '<label for="tg-t-firma">Çalıştığı Firma</label><input id="tg-t-firma" list="tg-t-firmalar" autocomplete="off"><datalist id="tg-t-firmalar">'+tgOpt(L.firmalar)+'</datalist>'+
    '<div class="f-iki"><div><label for="tg-t-bolum">İlgili Bölüm</label><input id="tg-t-bolum" autocomplete="off" value="'+esc(son.bolum||'Fabrika')+'"></div><div><label for="tg-t-plaka">Plaka</label><input id="tg-t-plaka" autocomplete="off" value="Yaya"></div></div>'+
-   '<label for="tg-t-giris">Giriş Saati</label><div class="f-saat"><input id="tg-t-giris" inputmode="numeric" autocomplete="off" maxlength="5" value="'+simdiSaat()+'"><button type="button" data-simdi="tg-t-giris">Şimdi</button></div>'+
+   '<label for="tg-t-giris">Giriş Saati</label><div class="f-saat"><input id="tg-t-giris" data-saat inputmode="numeric" autocomplete="off" maxlength="5" value="'+simdiSaat()+'"><button type="button" data-simdi="tg-t-giris">Şimdi</button></div>'+
    '<label>Kişiler ve Kartları</label><datalist id="tg-t-adlar">'+tgOpt(L.adlar)+'</datalist><div id="tg-t-satirlar">'+[0,1,2].map(sat).join('')+'</div>'+
    '<button type="button" class="btn" id="tg-t-ekle" style="width:100%;margin-top:8px">+ Kişi Ekle</button>'+
    '<div class="hata" id="tg-t-hata" role="alert"></div><div class="dugmeler"><button class="btn" type="button" id="tg-t-iptal">İptal</button><button class="btn ana" type="submit">Hepsini Kaydet</button></div></form>');
@@ -2725,7 +2725,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    '<label for="an-alan" id="an-alanEt">Alan Kişi</label><input id="an-alan" list="an-kisiler" autocomplete="off" placeholder="Ad Soyad"><datalist id="an-kisiler">'+[...oneri.values()].map(o=>'<option value="'+esc(o.ad)+'">'+esc(o.birim)+'</option>').join('')+'</datalist>'+
    '<div id="an-birimAlan"><label for="an-birim">Birim / Firma</label><input id="an-birim" autocomplete="off" placeholder="Kişi listede varsa otomatik gelir"></div>'+
    '<div id="an-gorevAlan" hidden><label for="an-gorev">Görevin Türü</label><input id="an-gorev" autocomplete="off" placeholder="Ör. Malzeme alımı"><label for="an-yer">Gidilecek Yer</label><input id="an-yer" autocomplete="off" placeholder="Ör. Çorlu"></div>'+
-   '<label for="an-saat" id="an-saatEt">Alış Saati</label><div class="f-saat"><input id="an-saat" inputmode="numeric" autocomplete="off" maxlength="5" value="'+simdiSaat()+'"><button type="button" id="an-simdi">Şimdi</button></div>'+
+   '<label for="an-saat" id="an-saatEt">Alış Saati</label><div class="f-saat"><input id="an-saat" data-saat inputmode="numeric" autocomplete="off" maxlength="5" value="'+simdiSaat()+'"><button type="button" id="an-simdi">Şimdi</button></div>'+
    '<div id="an-kmAlan" hidden><label for="an-kmv">Çıkış KM</label><input id="an-kmv" inputmode="numeric" autocomplete="off" placeholder="Göstergedeki km"><p class="an-km" id="an-kmn"></p>'+
     '<label for="an-izin">İzin Belge No (varsa)</label><input id="an-izin" autocomplete="off" placeholder="Boş bırakılabilir"></div>'+
    '<p class="not" style="margin:12px 0 0">Veren: <b>'+esc(nobetci||'—')+'</b> (nöbetçi, otomatik)</p>'+
@@ -3089,6 +3089,10 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  $('kartRaporUyariBtn').addEventListener('click',krAc);
  setInterval(krKontrol,60000);setTimeout(krKontrol,4000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)krKontrol()});
+ // Bütün saat alanları: rakam yazarken araya ":" kendiliğinden girer (0830 → 08:30), alandan çıkınca tamamlanır (8 → 08:00)
+ document.addEventListener('input',e=>{const f=e.target;if(!f||!f.matches||!f.matches('input[data-saat]'))return;const d=f.value.replace(/\D/g,'').slice(0,4),y=d.length>2?d.slice(0,2)+':'+d.slice(2):d;if(f.value!==y)f.value=y},true);
+ document.addEventListener('focusout',e=>{const f=e.target;if(!f||!f.matches||!f.matches('input[data-saat]')||!f.value)return;const v=saatDuzen(f.value);if(v&&v!==f.value)f.value=v},true);
+ document.addEventListener('focusin',e=>{const f=e.target;if(f&&f.matches&&f.matches('input[data-saat]'))try{f.select()}catch(x){}},true);
  setInterval(()=>{anGunKontrol();ozetCiz()},60000);
  setInterval(()=>{try{opOtoYerlestir()}catch(e){}},30000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){anGunKontrol();ozetCiz()}});
@@ -3269,7 +3273,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-14a';
+ const SURUM='2026-12-14b';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
