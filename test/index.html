@@ -605,7 +605,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    <p class="not" id="oz-not" style="margin-top:8px"></p>
   </section>
   <button class="sifre-link" id="gorevliDuzenle" type="button" style="margin-top:22px">Görevliler ve Vardiya Durumu</button>
- <button class="sifre-link" id="kartRaporBtn" type="button" style="margin-top:0">Haftalık Kart Raporu</button>
+ <button class="sifre-link" id="kartRaporBtn" type="button" style="margin-top:0">Haftalık Rapor</button>
  <button class="sifre-link" id="sifreDegis" type="button" style="margin-top:0" hidden>Şifre Değiştir</button>
  <button class="sifre-link" id="yedekBtn" type="button" style="margin-top:0">Yedekleme</button>
  </section>
@@ -3085,7 +3085,64 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   try{localStorage.setItem('gn-kr-uyari',krGun())}catch(e){}
   krUyariAc();
  };
- $('kartRaporBtn').addEventListener('click',krAc);
+ // ---------- Haftalık Rapor: Kart Raporu (resim) / Anahtar Raporu (Excel) ----------
+ const arTarih=t=>{const d=new Date(Number(t));return isNaN(d)?'':iki(d.getDate())+'/'+iki(d.getMonth()+1)+'/'+d.getFullYear()};
+ const arSaat=t=>{const d=new Date(Number(t));return isNaN(d)?'':iki(d.getHours())+':'+iki(d.getMinutes())};
+ const arGunBas=g=>{const [y,m,d]=String(g).split('-').map(Number);return new Date(y,m-1,d,0,0,0,0).getTime()};
+ const arKayitlar=async(bas,bit)=>{ // bas,bit: 'YYYY-MM-DD' (bit dahil)
+  const d=await dbSoz;if(!d)throw {code:'baglanti'};
+  const t0=arGunBas(bas),t1=arGunBas(bit)+864e5,m=new Map();
+  const ekle=qs=>qs.docs.forEach(x=>m.set(x.id,{...x.data(),id:x.id}));
+  ekle(await d.collection('anahtarKayit').where('alisT','>=',t0).where('alisT','<',t1).get());
+  ekle(await d.collection('anahtarKayit').where('iadeT','>=',t0).where('iadeT','<',t1).get());
+  anAcik.forEach(k=>{if(!m.has(k.id))m.set(k.id,{...k})}); // şu an dışarıda olanlar (daha önce verilmiş olsa da)
+  return [...m.values()].sort((a,b)=>Number(a.alisT||0)-Number(b.alisT||0));
+ };
+ const arDosya=(l,bas,bit)=>{
+  const C=(v,s2)=>({v,s:s2}),n=l.length,simdi=Date.now();
+  const bs=['Sayı','Veriliş Tarihi','Veriliş Saati','Anahtar / Araç','Tür','Alan Kişi / Görevli','Birim / Firma','Veren','İade Tarihi','İade Saati','İade Alan','Durum','Plaka','Görev','Gidilecek Yer','İzin Belge No','Çıkış KM','Dönüş KM','Yapılan KM'];
+  const sat=l.map((k,i)=>{const ar=!!k.arac,fark=ar&&k.kmVer!=null&&k.kmIade!=null?Number(k.kmIade)-Number(k.kmVer):'';
+   const durum=k.iade?'İade edildi':'Dışarıda'+(k.alisT?' ('+Math.floor((simdi-Number(k.alisT))/36e5)+' saattir)':'');
+   return [i+1,arTarih(k.alisT),arSaat(k.alisT),k.anahtar||'',ar?'Araç':'Anahtar',k.alan||'',k.birim||'',k.veren||'',k.iade?arTarih(k.iadeT):'',k.iade?arSaat(k.iadeT):'',k.iade?(k.iadeAlan||''):'',durum,
+    ar?(k.plaka||''):'',ar?(k.gorev||''):'',ar?(k.yer||''):'',ar?(k.izinNo||''):'',ar&&k.kmVer!=null?Number(k.kmVer):'',ar&&k.kmIade!=null?Number(k.kmIade):'',fark===''||isNaN(fark)?'':fark]});
+  const iade=l.filter(k=>k.iade).length,dis=n-iade,km=l.reduce((t,k)=>t+(k.arac&&k.kmVer!=null&&k.kmIade!=null&&!isNaN(k.kmIade-k.kmVer)?Number(k.kmIade)-Number(k.kmVer):0),0);
+  const alt='Tarih aralığı: '+gunYaz(bas)+' – '+gunYaz(bit)+'  ·  Hazırlanma: '+arTarih(simdi)+' '+arSaat(simdi)+'  ·  Hazırlayan: '+(nobetci||'—');
+  const satirlar=[{h:24,c:[C('Anahtar Teslim Defteri – Haftalık Rapor',1)]},{c:[C(alt,4)]},{c:[]},{h:32,c:bs.map(t=>C(t,2))},
+   ...sat.map(r=>({c:r.map((v,i)=>C(v,[0,1,2,8,9,16,17,18].includes(i)?5:3))})),{c:[]},
+   {c:[C('Toplam Hareket',4),null,null,C(n,4)]},{c:[C('İade Edilen',4),null,null,C(iade,4)]},{c:[C('Hâlâ Dışarıda',4),null,null,C(dis,4)]},{c:[C('Araçlarla Yapılan Toplam KM',4),null,null,C(km,4)]}];
+  return xlsxYap('Anahtar Raporu',satirlar,[6,12,9,22,9,22,18,18,12,9,18,20,12,18,16,13,11,11,11],['A1:S1','A2:S2',...[6,7,8,9].map(k=>'A'+(n+k)+':C'+(n+k))],4);
+ };
+ const arAc=()=>{
+  const bugun=gunAnahtar(new Date()),d6=new Date();d6.setDate(d6.getDate()-6);
+  ac('<div class="sayfa-bas"><h3>Anahtar Raporu</h3><button class="kapatX" type="button" id="ar-kapat">✕ Kapat</button></div>'+
+   '<p class="not" style="margin:10px 0 4px">Seçilen tarihlerde verilen ya da iade alınan bütün anahtar ve araç hareketleri, şu an dışarıda olanlarla birlikte Excel olarak hazırlanır.</p>'+
+   '<div class="f-iki"><div><label for="ar-bas">Başlangıç</label><input id="ar-bas" type="date" value="'+gunAnahtar(d6)+'" max="'+bugun+'"></div><div><label for="ar-bit">Bitiş</label><input id="ar-bit" type="date" value="'+bugun+'" max="'+bugun+'"></div></div>'+
+   '<p class="not" id="ar-say" role="status" style="margin:10px 0">Kayıtlar yükleniyor…</p>'+
+   '<div class="ex-sec"><button type="button" class="ex-b ana" id="ar-gonder"><span class="ex-i">📧</span><span><b>Mail / WhatsApp ile Gönder</b><small>Excel dosyası ek olarak gider</small></span></button>'+
+   '<button type="button" class="ex-b" id="ar-indir"><span class="ex-i">💾</span><span><b>İndir</b><small>Telefona (Dosyalar) ya da bilgisayara kaydet</small></span></button></div><p class="not" id="ar-not" role="status" style="margin-top:10px"></p>');
+  $('ar-kapat').addEventListener('click',kapat);
+  let liste=null,yuk=0;
+  const ara=()=>{const b=$('ar-bas').value,e=$('ar-bit').value;return b&&e&&b<=e?[b,e]:null};
+  const yukle=async()=>{const a=ara(),s=$('ar-say');liste=null;if(!a){s.textContent='Başlangıç tarihi bitişten sonra olamaz.';return}
+   const no=++yuk;s.textContent='Kayıtlar yükleniyor…';
+   try{const l=await arKayitlar(a[0],a[1]);if(no!==yuk||!$('ar-say'))return;liste=l;const dis=l.filter(k=>!k.iade).length;
+    s.textContent=l.length?l.length+' hareket bulundu ('+(l.length-dis)+' iade edildi, '+dis+' dışarıda).':'Bu tarihlerde anahtar hareketi yok.'}
+   catch(e){if(no===yuk&&$('ar-say'))s.textContent='Kayıtlar alınamadı. İnternet bağlantını kontrol edip tekrar dene.'}};
+  ['ar-bas','ar-bit'].forEach(i=>$(i).addEventListener('change',yukle));
+  const dosya=()=>{if(!liste){$('ar-not').textContent=$('ar-say').textContent;return null}if(!liste.length){$('ar-not').textContent='Raporlanacak hareket yok.';return null}const a=ara();return {blob:arDosya(liste,a[0],a[1]),ad:'Anahtar_Raporu_'+gunYaz(a[0]).replace(/\//g,'-')+'_'+gunYaz(a[1]).replace(/\//g,'-')+'.xlsx'}};
+  $('ar-gonder').addEventListener('click',async()=>{const f=dosya();if(!f)return;try{const r=await dosyaPaylas(f.blob,f.ad);$('ar-not').textContent=r==='paylasildi'?'Excel dosyası paylaşıldı.':'Bu cihaz doğrudan paylaşımı desteklemiyor; dosya indirildi.'}catch(e){$('ar-not').textContent=e&&e.name==='AbortError'?'Gönderme iptal edildi.':'Dosya paylaşılamadı, tekrar dene.'}});
+  $('ar-indir').addEventListener('click',()=>{const f=dosya();if(!f)return;const u=URL.createObjectURL(f.blob),a=document.createElement('a');a.href=u;a.download=f.ad;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);$('ar-not').textContent='Excel dosyası indirildi.'});
+  yukle();
+ };
+ const raporSec=()=>{
+  ac('<div class="sayfa-bas"><h3>Haftalık Rapor</h3><button class="kapatX" type="button" id="rs-kapat">✕ Kapat</button></div>'+
+   '<div class="ex-sec" style="margin-top:12px"><button type="button" class="ex-b ana" id="rs-kart"><span class="ex-i">📋</span><span><b>Kart Raporu</b><small>A Kapı ve B Kapı kartları · WhatsApp ile resim</small></span></button>'+
+   '<button type="button" class="ex-b" id="rs-anahtar"><span class="ex-i">🔑</span><span><b>Anahtar Raporu</b><small>Her anahtar ve araç hareketi · Excel</small></span></button></div>');
+  $('rs-kapat').addEventListener('click',kapat);
+  $('rs-kart').addEventListener('click',()=>{kapat();krAc()});
+  $('rs-anahtar').addEventListener('click',()=>{kapat();arAc()});
+ };
+ $('kartRaporBtn').addEventListener('click',raporSec);
  $('kartRaporUyariBtn').addEventListener('click',krAc);
  setInterval(krKontrol,60000);setTimeout(krKontrol,4000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)krKontrol()});
@@ -3273,7 +3330,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-14b';
+ const SURUM='2026-12-14c';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
