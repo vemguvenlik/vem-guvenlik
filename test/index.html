@@ -1310,7 +1310,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    const not=$('kartNot');
    if(st.kirli){not.textContent='Kaydedilmemiş değişiklik var. Önce sağ üstteki Kaydet\'e bas, sonra paylaş.';not.scrollIntoView({block:'center',behavior:'smooth'});return}
    try{
-    const r=await dosyaPaylas(kartResim(KP,durum(),st.son),'Kart_Takip_'+KP.ad.replace(/\s+/g,'_')+'_'+gunYaz(gunAnahtar(new Date())).replace(/\//g,'-')+'.png','image/png');
+    const yz='Kart Takip Tablosu · '+KP.ad+' · '+tarihUzun(new Date())+' · '+saatYaz(Date.now());const r=await dosyaPaylas(kartResim(KP,durum(),st.son),resimAdi(yz),'image/png',yz);
     hareket('Kart Takip '+KP.ad+': tablo resim olarak paylaşıldı');
     if(r==='indirildi')not.textContent='Resim indirildi; WhatsApp\'tan dosya olarak gönderebilirsin.';
    }catch(e){if(!(e&&e.name==='AbortError'))not.textContent='Resim hazırlanamadı, tekrar dene.'}
@@ -1958,9 +1958,11 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    ['xl/styles.xml',styles]
   ]);
  };
- const dosyaPaylas=async(blob,ad,tur)=>{
+ const tarihUzun=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'});
+ const resimAdi=yazi=>String(yazi).replace(/:/g,'.').replace(/\s*·\s*/g,' - ').replace(/[\/\\?%*|"<>]/g,'-').replace(/\s+/g,' ').trim()+'.png';
+ const dosyaPaylas=async(blob,ad,tur,yazi)=>{
   const f=new File([blob],ad,{type:tur||'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-  if(navigator.canShare&&navigator.share){try{if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:ad});return 'paylasildi'}}catch(e){if(e&&e.name==='AbortError')throw e}}
+  if(navigator.canShare&&navigator.share){try{if(navigator.canShare({files:[f]})){await navigator.share(yazi?{files:[f],title:yazi,text:yazi}:{files:[f],title:ad});return 'paylasildi'}}catch(e){if(e&&e.name==='AbortError')throw e}}
   const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=ad;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return 'indirildi';
  };
  const aExcelVeri=()=>{
@@ -2288,7 +2290,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   return new Blob([a],{type:'image/png'});
  };
  $('dv-gonder').addEventListener('click',async()=>{const t=DV[dvKod];
-  try{const r=await dosyaPaylas(dvResim(),'Devriye_Plani_'+gunAnahtar(dvTarih(dvKod)).split('-').reverse().join('-')+'_'+dvKod+'.png','image/png');
+  try{const yz='Devriye Planı · '+dvTarihYaz(dvTarih(dvKod),true)+' · '+t.kisa;const r=await dosyaPaylas(dvResim(),resimAdi(yz),'image/png',yz);
    hareket('Devriye planı resim olarak paylaşıldı ('+t.kisa+')');if(r==='indirildi')$('dv-not').textContent='Resim indirildi; WhatsApp\'tan dosya olarak gönderebilirsin.'}
   catch(e){if(!(e&&e.name==='AbortError'))$('dv-not').textContent='Resim hazırlanamadı, tekrar dene.'}
  });
@@ -3087,7 +3089,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   return new Blob([a],{type:'image/png'});
  };
  $('oz-paylas').addEventListener('click',async()=>{
-  try{const r=await dosyaPaylas(ozetResim(ozetVeri()),'Vem_Guvenlik_Ozet_'+gunYaz(gunAnahtar(new Date())).replace(/\//g,'-')+'_'+saatYaz(Date.now()).replace(':','-')+'.png','image/png');
+  try{const yz='Anlık Özet · '+tarihUzun(new Date())+' · '+saatYaz(Date.now());const r=await dosyaPaylas(ozetResim(ozetVeri()),resimAdi(yz),'image/png',yz);
    hareket('Anlık özet resim olarak paylaşıldı');if(r==='indirildi')$('oz-not').textContent='Resim indirildi; WhatsApp\'tan dosya olarak gönderebilirsin.'}
   catch(e){if(!(e&&e.name==='AbortError'))$('oz-not').textContent='Resim hazırlanamadı, tekrar dene.'}
  });
@@ -3151,7 +3153,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    '<button class="btn paylasBtn" type="button" id="kr-gonder" style="width:100%">📷 WhatsApp ile Gönder</button><p class="not" id="kr-not" style="margin-top:8px">Paylaşım menüsünden WhatsApp\'ı ve amirlerin grubunu seç.</p>');
   $('kr-kapat').addEventListener('click',()=>{kapat();if(u)setTimeout(()=>URL.revokeObjectURL(u),1000)});
   $('kr-gonder').addEventListener('click',async()=>{if(!blob)return;
-   try{const r=await dosyaPaylas(blob,'Haftalik_Kart_Raporu_'+gunYaz(krGun()).replace(/\//g,'-')+'.png','image/png');
+   try{const yz='Haftalık Kart Raporu · '+tarihUzun(new Date());const r=await dosyaPaylas(blob,resimAdi(yz),'image/png',yz);
     krGonderildiYaz();hareket('Haftalık kart raporu '+(r==='indirildi'?'resim olarak indirildi':'paylaşıldı'));
     $('kr-not').textContent=r==='indirildi'?'Resim indirildi; WhatsApp\'tan dosya olarak gönderebilirsin.':'Rapor paylaşıldı.'}
    catch(e){if(!(e&&e.name==='AbortError'))$('kr-not').textContent='Paylaşılamadı, tekrar dene.'}});
@@ -3427,7 +3429,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-15e';
+ const SURUM='2026-12-15f';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
