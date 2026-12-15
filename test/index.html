@@ -56,6 +56,8 @@ a.bolum{text-decoration:none}
 .bolum.pasif{box-shadow:none;cursor:default;opacity:.6}
 .bolum.bosk{box-shadow:none;cursor:default;background:transparent;border:2px dashed var(--line);color:var(--muted)}
 .bolum.bosk svg{width:34px;height:34px}
+.bolum[hidden]{display:none}
+.bolum.genis{aspect-ratio:auto;flex-direction:row;justify-content:flex-start;text-align:left;gap:14px;padding:14px 18px;margin-top:14px}.bolum.genis svg{width:44px;height:44px;flex:none}.bolum.genis div{flex:1;min-width:0}.bolum.genis b{font-size:20px}.bolum.genis i{font-style:normal;font-size:26px;color:var(--muted)}
 .etiket{display:inline-block!important;margin-top:6px!important;font-size:11px!important;font-weight:700;color:var(--muted);background:var(--soft);padding:3px 9px;border-radius:99px}
 @media(min-width:700px){.bolumler{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* firmalar */
@@ -596,6 +598,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
     <div><b>Personel Telefonları</b><span>Rehber</span></div>
    </button>
   </div>
+  <button class="bolum genis" id="vardiyaBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="16" r="7" fill="#3b6fe0"/><path d="M4 38c1-8 7-12 13-12s12 4 13 12z" fill="#3b6fe0"/><circle cx="33" cy="18" r="6" fill="#f0a92e"/><path d="M24 38c1-7 5-10 9-10s9 3 10 10z" fill="#f0a92e"/></svg><div><b>Vardiya İşlemleri</b><span>Görevliler · Haftalık Rapor · Yedekleme</span></div><i aria-hidden="true">›</i></button>
   <section class="ozetK" id="ozetKart" aria-label="Anlık özet">
    <div class="ozetK-bas"><h2>Anlık Özet</h2><small id="oz-saat"></small></div>
    <div class="oz-grid" id="oz-grid"></div>
@@ -604,10 +607,14 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    <button class="btn paylasBtn" id="oz-paylas" type="button">📷 WhatsApp ile Resim Gönder</button>
    <p class="not" id="oz-not" style="margin-top:8px"></p>
   </section>
-  <button class="sifre-link" id="gorevliDuzenle" type="button" style="margin-top:22px">Görevliler ve Vardiya Durumu</button>
- <button class="sifre-link" id="kartRaporBtn" type="button" style="margin-top:0">Haftalık Rapor</button>
- <button class="sifre-link" id="sifreDegis" type="button" style="margin-top:0" hidden>Şifre Değiştir</button>
- <button class="sifre-link" id="yedekBtn" type="button" style="margin-top:0">Yedekleme</button>
+ </section>
+ <section class="view" id="v-vardiya" hidden>
+  <div class="bolumler">
+   <button class="bolum" id="gorevliDuzenle" type="button"><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><circle cx="34" cy="24" r="11" fill="#3b6fe0"/><path d="M14 66c1-15 10-23 20-23s19 8 20 23z" fill="#3b6fe0"/><circle cx="62" cy="28" r="9" fill="#f0a92e"/><path d="M46 66c1-12 8-18 16-18s15 6 16 18z" fill="#f0a92e"/><circle cx="74" cy="56" r="12" fill="#0f8a5f"/><path d="M74 49v7l4 3" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><div><b>Görevliler</b><span>Vardiya Durumu</span></div></button>
+   <button class="bolum" id="kartRaporBtn" type="button"><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><rect x="22" y="8" width="52" height="64" rx="6" style="fill:var(--ev)"/><rect x="28" y="16" width="40" height="50" rx="3" fill="#fff"/><rect x="36" y="4" width="24" height="10" rx="3" fill="#5a6784"/><rect x="34" y="44" width="7" height="16" rx="1.5" fill="#3b6fe0"/><rect x="45" y="34" width="7" height="26" rx="1.5" fill="#e0115f"/><rect x="56" y="26" width="7" height="34" rx="1.5" fill="#f0a92e"/><rect x="34" y="22" width="16" height="3" rx="1.5" fill="#dfe5f3"/></svg><div><b>Haftalık Rapor</b><span>Kart · Anahtar</span></div></button>
+   <button class="bolum" id="sifreDegis" type="button" hidden><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><path d="M34 34V24a14 14 0 0 1 28 0v10" stroke="#5a6784" stroke-width="7" fill="none"/><rect x="24" y="32" width="48" height="38" rx="7" fill="#f0a92e"/><circle cx="48" cy="48" r="6" style="fill:var(--ev)"/><rect x="45.5" y="50" width="5" height="11" rx="2" style="fill:var(--ev)"/></svg><div><b>Şifre Değiştir</b><span>Ortak Giriş Şifresi</span></div></button>
+   <button class="bolum" id="yedekBtn" type="button"><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><ellipse cx="44" cy="16" rx="24" ry="8" fill="#3b6fe0"/><path d="M20 16v40c0 4 11 8 24 8s24-4 24-8V16c0 4-11 8-24 8s-24-4-24-8z" style="fill:var(--ev)"/><path d="M20 32c0 4 11 8 24 8s24-4 24-8M20 46c0 4 11 8 24 8s24-4 24-8" stroke="#3b6fe0" stroke-width="2.4" fill="none"/><circle cx="70" cy="56" r="13" fill="#0f8a5f"/><path d="M70 49v13M64 56l6 6 6-6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Yedekleme</b><span>Yedek Al · Geri Yükle</span></div></button>
+  </div>
  </section>
 
  <section class="view" id="v-firmalar" hidden>
@@ -2220,6 +2227,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   $('gl').querySelectorAll('[data-sil]').forEach(b=>silButonu(b,()=>{const g=veri.gorevliler.find(x=>x.id===b.dataset.sil);veri.gorevliler=veri.gorevliler.filter(x=>x.id!==b.dataset.sil);gKaydet();if(g)hareket('Görevli listesinden '+g.ad+' silindi');gorevliListe()}));
  };
  $('gorevliDuzenle').addEventListener('click',gorevliListe);
+ $('vardiyaBtn').addEventListener('click',()=>{location.hash='vardiya'});
 
  // ---------- Hareketler (kim, ne zaman, ne yaptı) ----------
  const HKEY='gn-hareket-yerel',SONG='gn-son-gorulen';
@@ -3251,7 +3259,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  };
 
  const ekran=(v,kicker,baslik,alt)=>{
-  ['v-ana','v-firmalar','v-giris','v-kisiler','v-kart','v-personel','v-arac','v-otopark','v-anahtar','v-bildirim'].forEach(i=>$(i).hidden=i!==v);
+  ['v-ana','v-firmalar','v-giris','v-kisiler','v-kart','v-personel','v-arac','v-otopark','v-anahtar','v-bildirim','v-vardiya'].forEach(i=>$(i).hidden=i!==v);
   $('bant').classList.toggle('kartta',v==='v-kart');if(v!=='v-kart')aktifKapi=null;
   $('bant').classList.toggle('alt',v!=='v-ana');
   $('kicker').textContent=kicker;$('baslik').textContent=baslik;$('alt').textContent=alt;
@@ -3287,6 +3295,9 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   }else if(h==='anahtar'){
    aktif=null;geriHedef='';
    ekran('v-anahtar','Vem İlaç Güvenlik','Anahtar Teslim Defteri','Verilen ve İade Alınan Anahtarlar');anGunKontrol();anCiz();
+  }else if(h==='vardiya'){
+   aktif=null;geriHedef='';
+   ekran('v-vardiya','Vem İlaç Güvenlik','Vardiya İşlemleri','Görevliler · Rapor · Yedekleme');
   }else if(h==='personel'){
    aktif={tur:'personel'};geriHedef='';
    ekran('v-personel','Vem İlaç Güvenlik','Personel Telefonları','Personel Rehberi');personelCiz();
@@ -3346,7 +3357,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-15a';
+ const SURUM='2026-12-15b';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
