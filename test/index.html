@@ -57,6 +57,7 @@ a.bolum{text-decoration:none}
 .bolum.bosk{box-shadow:none;cursor:default;background:transparent;border:2px dashed var(--line);color:var(--muted)}
 .bolum.bosk svg{width:34px;height:34px}
 .bolum[hidden]{display:none}
+.dv-k{padding:14px 16px 16px;margin-top:12px;overflow:visible}.dv-ust{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dv-saat{font:800 26px "Red Hat Display",system-ui,sans-serif;color:#3b6fe0}.dv-tip{font:700 12px "Red Hat Text",system-ui,sans-serif;color:var(--muted);background:var(--bg);border-radius:8px;padding:3px 8px;white-space:nowrap}.dv-s{display:grid;grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:10px;align-items:center;margin-top:10px}.dv-a{font:700 14px "Red Hat Text",system-ui,sans-serif;color:var(--muted)}.dv-a i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}.dv-s select{width:100%;min-width:0}.btn.dv-gonder{margin-top:18px;width:100%;background:#25d366;border-color:#25d366;color:#fff}
 .bolum.genis{aspect-ratio:auto;flex-direction:row;justify-content:flex-start;text-align:left;gap:14px;padding:14px 18px;margin-top:14px}.bolum.genis svg{width:44px;height:44px;flex:none}.bolum.genis div{flex:1;min-width:0}.bolum.genis b{font-size:20px}.bolum.genis i{font-style:normal;font-size:26px;color:var(--muted)}
 .etiket{display:inline-block!important;margin-top:6px!important;font-size:11px!important;font-weight:700;color:var(--muted);background:var(--soft);padding:3px 9px;border-radius:99px}
 @media(min-width:700px){.bolumler{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -607,6 +608,19 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
    <button class="btn paylasBtn" id="oz-paylas" type="button">📷 WhatsApp ile Resim Gönder</button>
    <p class="not" id="oz-not" style="margin-top:8px"></p>
   </section>
+ </section>
+ <section class="view" id="v-devriye" hidden>
+  <div class="bolumler" style="margin-top:64px">
+   <button class="bolum genis" type="button" data-dvsec="16" style="margin-top:0;grid-column:1/-1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#3b6fe0"/><path d="M24 12v12l8 5" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg><div><b>16:00 / 00:00 Vardiyası</b><span>21:00 · 23:00 devriyeleri</span></div><i aria-hidden="true">›</i></button>
+   <button class="bolum genis" type="button" data-dvsec="00" style="margin-top:0;grid-column:1/-1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#0b1f4b"/><path d="M24 12v12l8 5" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg><div><b>00:00 / 08:00 Vardiyası</b><span>01:00 · 03:00 · 05:00 · 07:00 devriyeleri</span></div><i aria-hidden="true">›</i></button>
+  </div>
+  <p class="not" style="margin-top:14px">08:00 / 16:00 vardiyasında devriye yoktur.</p>
+ </section>
+ <section class="view" id="v-dvplan" hidden>
+  <div style="margin-top:52px"></div>
+  <div id="dv-liste"></div>
+  <button class="btn dv-gonder" id="dv-gonder" type="button">📷 WhatsApp ile Resim Gönder</button>
+  <p class="not" id="dv-not" style="margin-top:8px"></p>
  </section>
  <section class="view" id="v-vardiya" hidden>
   <div class="bolumler">
@@ -2229,7 +2243,50 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  };
  $('gorevliDuzenle').addEventListener('click',gorevliListe);
  $('vardiyaBtn').addEventListener('click',()=>{location.hash='vardiya'});
- $('devriyeBtn').addEventListener('click',()=>tost('Devriye bölümü hazırlanıyor.'));
+ $('devriyeBtn').addEventListener('click',()=>{location.hash='devriye'});
+ // ---------- Devriye planı (sadece bu telefonda saklanır, sunucuya yazmaz) ----------
+ const DV={'16':{ad:'16:00 / 00:00 Vardiyası',kisa:'16:00 – 00:00 Vardiyası',sl:[['21:00',2],['23:00',1]]},'00':{ad:'00:00 / 08:00 Vardiyası',kisa:'00:00 – 08:00 Vardiyası',sl:[['01:00',2],['03:00',1],['05:00',2],['07:00',1]]}};
+ const DV_ALAN={2:[['Fabrika Alanı','#3b6fe0'],['Şantiye Alanı','#f0a92e']],1:[['Fabrika + Şantiye','#11895f']]};
+ let dvKod='16';
+ const dvGorevliler=()=>{const s=new Set();(veri.personel||[]).forEach(k=>{const p=trKucuk(k&&k.poz).replace(/\s+/g,' ');const a=String((k&&k.ad)||'').trim();if(a&&p.includes('güvenlik')&&p.includes('görevli')&&!/amir|müdür|şef/.test(p))s.add(a)});return [...s].sort((a,b)=>a.localeCompare(b,'tr',{sensitivity:'base'}))};
+ const dvTarih=k=>{const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate());if(k==='00'&&n.getHours()>=8)d.setDate(d.getDate()+1);return d};
+ const dvAnahtar=k=>'dv-plan-'+k;
+ const dvOku=k=>{try{const o=JSON.parse(localStorage.getItem(dvAnahtar(k))||'null');if(o&&o.gun===gunAnahtar(dvTarih(k))&&o.s&&typeof o.s==='object')return o.s}catch(e){}return {}};
+ const dvYaz=(k,s)=>{try{localStorage.setItem(dvAnahtar(k),JSON.stringify({gun:gunAnahtar(dvTarih(k)),s}))}catch(e){}};
+ const dvTarihYaz=(d,gunlu)=>d.toLocaleDateString('tr-TR',gunlu?{day:'numeric',month:'long',year:'numeric',weekday:'long'}:{day:'numeric',month:'long',year:'numeric'});
+ const dvCiz=()=>{const t=DV[dvKod],ad=dvGorevliler(),kay=dvOku(dvKod);
+  const opt=v=>'<option value="">Görevli seç</option>'+ad.map(a=>'<option value="'+esc(a)+'"'+(a===v?' selected':'')+'>'+esc(a)+'</option>').join('')+(v&&!ad.includes(v)?'<option value="'+esc(v)+'" selected>'+esc(v)+'</option>':'');
+  $('dv-liste').innerHTML=t.sl.map(([saat,n])=>'<div class="kutu dv-k"><div class="dv-ust"><span class="dv-saat">'+saat+'</span><span class="dv-tip">'+(n===2?'İki kişi · ayrı alan':'Tek kişi · iki alan')+'</span></div>'+
+   DV_ALAN[n].map(([a,r],i)=>'<div class="dv-s"><span class="dv-a"><i style="background:'+r+'"></i>'+a+'</span><select data-dv="'+saat+'|'+i+'" aria-label="'+saat+' '+a+'">'+opt(kay[saat+'|'+i]||'')+'</select></div>').join('')+'</div>').join('');
+  $('dv-not').textContent=ad.length?'Boş bırakılan satır resimde "—" olarak görünür.':'Personel Telefonları\'nda pozisyonu "Güvenlik Görevlisi" olan kimse bulunamadı.';
+ };
+ $('dv-liste').addEventListener('change',e=>{const sl=e.target.closest('select[data-dv]');if(!sl)return;const s=dvOku(dvKod);if(sl.value)s[sl.dataset.dv]=sl.value;else delete s[sl.dataset.dv];dvYaz(dvKod,s)});
+ document.querySelectorAll('[data-dvsec]').forEach(b=>b.addEventListener('click',()=>{location.hash='devriye-'+b.dataset.dvsec}));
+ const dvResim=()=>{const t=DV[dvKod],kay=dvOku(dvKod),tarih=dvTarih(dvKod);
+  const S=2,W=560,P=24,F='"Red Hat Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',FD='"Red Hat Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+  const yuv=(x,X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  const bw=W-2*P,ic=P+16;let H=136;t.sl.forEach(([s,n])=>{H+=54+n*40+12});H+=10;
+  const c=document.createElement('canvas');c.width=W*S;c.height=H*S;const x=c.getContext('2d');x.scale(S,S);x.textBaseline='alphabetic';
+  x.fillStyle='#f2f4fa';x.fillRect(0,0,W,H);const gr=x.createLinearGradient(0,0,W,112);gr.addColorStop(0,'#0b1f4b');gr.addColorStop(1,'#24408f');x.fillStyle=gr;x.fillRect(0,0,W,112);x.fillStyle='#e0115f';x.fillRect(0,112,W,4);
+  x.fillStyle='#fff';x.font='800 24px '+FD;x.fillText('Vem İlaç Güvenlik',P,42);x.font='700 17px '+F;x.fillText('Devriye Planı',P,70);
+  const sigdir=(m,boy,kal,mx)=>{let b=boy;x.font=kal+' '+b+'px '+(kal==='800'?FD:F);while(b>9&&x.measureText(m).width>mx){b-=.5;x.font=kal+' '+b+'px '+(kal==='800'?FD:F)}};
+  const alt=dvTarihYaz(tarih,true)+' · '+t.kisa+(nobetci?' · Hazırlayan: '+nobetci:'');sigdir(alt,12.5,'500',W-2*P);x.globalAlpha=.85;x.fillText(alt,P,96);x.globalAlpha=1;
+  let y=136;
+  t.sl.forEach(([saat,n])=>{const h=54+n*40;x.fillStyle='#fff';yuv(x,P,y,bw,h,14);x.fill();x.strokeStyle='#d3d9e8';x.lineWidth=1;x.stroke();
+   x.textAlign='left';x.fillStyle='#3b6fe0';x.font='800 26px '+FD;x.fillText(saat,ic,y+38);
+   const et=n===2?'İki kişi · ayrı alan':'Tek kişi · iki alan';x.font='700 11.5px '+F;const ew=x.measureText(et).width+16;x.fillStyle='#eef2fb';yuv(x,P+bw-16-ew,y+18,ew,22,8);x.fill();x.fillStyle='#56637f';x.textAlign='right';x.fillText(et,P+bw-24,y+33);
+   DV_ALAN[n].forEach(([a,r],i)=>{const ry=y+54+i*40;if(i){x.fillStyle='#e3e7f1';x.fillRect(ic,ry,bw-32,1)}
+    x.textAlign='left';x.fillStyle=r;yuv(x,ic,ry+15,10,10,3);x.fill();x.fillStyle='#56637f';x.font='700 13.5px '+F;x.fillText(a,ic+18,ry+25);
+    x.textAlign='right';x.fillStyle='#0b1f4b';const kisi=kay[saat+'|'+i]||'—';x.font='700 13.5px '+F;sigdir(kisi,16,'800',bw-32-x.measureText(a).width-18-24);x.fillText(kisi,P+bw-16,ry+26)});
+   y+=h+12});
+  const u=c.toDataURL('image/png'),b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+  return new Blob([a],{type:'image/png'});
+ };
+ $('dv-gonder').addEventListener('click',async()=>{const t=DV[dvKod];
+  try{const r=await dosyaPaylas(dvResim(),'Devriye_Plani_'+gunAnahtar(dvTarih(dvKod)).split('-').reverse().join('-')+'_'+dvKod+'.png','image/png');
+   hareket('Devriye planı resim olarak paylaşıldı ('+t.kisa+')');if(r==='indirildi')$('dv-not').textContent='Resim indirildi; WhatsApp\'tan dosya olarak gönderebilirsin.'}
+  catch(e){if(!(e&&e.name==='AbortError'))$('dv-not').textContent='Resim hazırlanamadı, tekrar dene.'}
+ });
 
  // ---------- Hareketler (kim, ne zaman, ne yaptı) ----------
  const HKEY='gn-hareket-yerel',SONG='gn-son-gorulen';
@@ -3261,7 +3318,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  };
 
  const ekran=(v,kicker,baslik,alt)=>{
-  ['v-ana','v-firmalar','v-giris','v-kisiler','v-kart','v-personel','v-arac','v-otopark','v-anahtar','v-bildirim','v-vardiya'].forEach(i=>$(i).hidden=i!==v);
+  ['v-ana','v-firmalar','v-giris','v-kisiler','v-kart','v-personel','v-arac','v-otopark','v-anahtar','v-bildirim','v-vardiya','v-devriye','v-dvplan'].forEach(i=>$(i).hidden=i!==v);
   $('bant').classList.toggle('kartta',v==='v-kart');if(v!=='v-kart')aktifKapi=null;
   $('bant').classList.toggle('alt',v!=='v-ana');
   $('kicker').textContent=kicker;$('baslik').textContent=baslik;$('alt').textContent=alt;
@@ -3297,6 +3354,12 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
   }else if(h==='anahtar'){
    aktif=null;geriHedef='';
    ekran('v-anahtar','Vem İlaç Güvenlik','Anahtar Teslim Defteri','Verilen ve İade Alınan Anahtarlar');anGunKontrol();anCiz();
+  }else if(h==='devriye'){
+   aktif=null;geriHedef='vardiya';
+   ekran('v-devriye','Vardiya İşlemleri','Devriye','Vardiyayı Seç');
+  }else if(h==='devriye-16'||h==='devriye-00'){
+   aktif=null;geriHedef='devriye';dvKod=h.slice(8);
+   ekran('v-dvplan','Devriye','Devriye Planı',DV[dvKod].ad+' · '+dvTarihYaz(dvTarih(dvKod)));dvCiz();
   }else if(h==='vardiya'){
    aktif=null;geriHedef='';
    ekran('v-vardiya','Vem İlaç Güvenlik','Vardiya İşlemleri','Devriye · Görevliler · Rapor · Yedekleme');
@@ -3359,7 +3422,7 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-15c';
+ const SURUM='2026-12-15d';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
