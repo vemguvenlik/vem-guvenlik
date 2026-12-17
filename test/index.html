@@ -58,6 +58,7 @@ a.bolum{text-decoration:none}
 .bolum.bosk svg{width:34px;height:34px}
 .bolum[hidden]{display:none}
 .dv-k{padding:14px 16px 16px;margin-top:12px;overflow:visible}.dv-ust{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dv-saat{font:800 26px "Red Hat Display",system-ui,sans-serif;color:#3b6fe0}.dv-tip{font:700 12px "Red Hat Text",system-ui,sans-serif;color:var(--muted);background:var(--bg);border-radius:8px;padding:3px 8px;white-space:nowrap}.dv-s{display:grid;grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:10px;align-items:center;margin-top:10px}.dv-a{font:700 14px "Red Hat Text",system-ui,sans-serif;color:var(--muted)}.dv-a i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}.dv-s select{width:100%;min-width:0}.btn.dv-gonder{margin-top:18px;width:100%;background:#25d366;border-color:#25d366;color:#fff}
+.ku-k{padding:12px 14px;margin-top:10px}.ku-k.kapali{opacity:.7}.ku-ust{display:flex;gap:11px;align-items:center}.ku-av{width:40px;height:40px;border-radius:50%;background:#e8eefc;color:#24408f;display:grid;place-items:center;font-weight:800;flex:none}.ku-ust b{display:block;font-size:16px}.ku-ust small{color:var(--muted);font-size:13px}.ku-dur{font-size:11.5px;font-weight:700;border-radius:8px;padding:3px 8px;white-space:nowrap}.ku-dur.ak{color:#11895f;background:#e3f5ec}.ku-dur.ilk{color:#b06a00;background:#fff1da}.ku-dur.kap{color:#6b7280;background:#eceef2}.ku-k .ku-dug{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.ku-k .ku-dug .btn{padding:7px 12px;font-size:13px;width:auto!important;flex:0 0 auto;margin:0;min-height:38px}.ku-bilgi{line-height:1.7}
 .bolum.genis{aspect-ratio:auto;flex-direction:row;justify-content:flex-start;text-align:left;gap:14px;padding:14px 18px;margin-top:14px}.bolum.genis svg{width:44px;height:44px;flex:none}.bolum.genis div{flex:1;min-width:0}.bolum.genis b{font-size:20px}.bolum.genis i{font-style:normal;font-size:26px;color:var(--muted)}
 .etiket{display:inline-block!important;margin-top:6px!important;font-size:11px!important;font-weight:700;color:var(--muted);background:var(--soft);padding:3px 9px;border-radius:99px}
 @media(min-width:700px){.bolumler{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -641,12 +642,19 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   <button class="btn dv-gonder" id="dv-gonder" type="button">📷 WhatsApp ile Resim Gönder</button>
   <p class="not" id="dv-not" style="margin-top:8px"></p>
  </section>
+ <section class="view" id="v-kullanicilar" hidden>
+  <div style="margin-top:52px"></div>
+  <button class="btn ana" id="ku-yeni" type="button" style="width:100%">+ Yeni Kullanıcı</button>
+  <p class="not" id="ku-not" style="margin-top:8px"></p>
+  <div id="ku-liste"></div>
+ </section>
  <section class="view" id="v-vardiya" hidden>
   <div class="bolumler">
    <button class="bolum" id="devriyeBtn" type="button"><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><path d="M12 14l22-6 28 8 22-6v56l-22 6-28-8-22 6z" style="fill:var(--ev)"/><path d="M16 17l18-5 28 8 18-5v48l-18 5-28-8-18 5z" fill="#fff"/><path d="M22 58c8-2 8-14 18-16s12 10 22 6 6-16 12-20" stroke="#3b6fe0" stroke-width="2.6" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/><circle cx="22" cy="58" r="4" fill="#0f8a5f"/><path d="M74 14a9 9 0 0 1 9 9c0 7-9 16-9 16s-9-9-9-16a9 9 0 0 1 9-9z" fill="#e0115f"/><circle cx="74" cy="23" r="3.5" fill="#fff"/></svg><div><b>Devriye</b><span>Devriye Durumu</span></div></button>
    <button class="bolum" id="gorevliDuzenle" type="button"><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><circle cx="34" cy="24" r="11" fill="#3b6fe0"/><path d="M14 66c1-15 10-23 20-23s19 8 20 23z" fill="#3b6fe0"/><circle cx="62" cy="28" r="9" fill="#f0a92e"/><path d="M46 66c1-12 8-18 16-18s15 6 16 18z" fill="#f0a92e"/><circle cx="74" cy="56" r="12" fill="#0f8a5f"/><path d="M74 49v7l4 3" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><div><b>Görevliler</b><span>Vardiya Durumu</span></div></button>
    <button class="bolum" id="kartRaporBtn" type="button"><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><rect x="22" y="8" width="52" height="64" rx="6" style="fill:var(--ev)"/><rect x="28" y="16" width="40" height="50" rx="3" fill="#fff"/><rect x="36" y="4" width="24" height="10" rx="3" fill="#5a6784"/><rect x="34" y="44" width="7" height="16" rx="1.5" fill="#3b6fe0"/><rect x="45" y="34" width="7" height="26" rx="1.5" fill="#e0115f"/><rect x="56" y="26" width="7" height="34" rx="1.5" fill="#f0a92e"/><rect x="34" y="22" width="16" height="3" rx="1.5" fill="#dfe5f3"/></svg><div><b>Haftalık Rapor</b><span>Kart · Anahtar</span></div></button>
-   <button class="bolum" id="sifreDegis" type="button" hidden><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><path d="M34 34V24a14 14 0 0 1 28 0v10" stroke="#5a6784" stroke-width="7" fill="none"/><rect x="24" y="32" width="48" height="38" rx="7" fill="#f0a92e"/><circle cx="48" cy="48" r="6" style="fill:var(--ev)"/><rect x="45.5" y="50" width="5" height="11" rx="2" style="fill:var(--ev)"/></svg><div><b>Şifre Değiştir</b><span>Ortak Giriş Şifresi</span></div></button>
+   <button class="bolum" id="kullanicilarBtn" type="button" hidden><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><circle cx="38" cy="24" r="12" fill="#3b6fe0"/><path d="M14 68c1-16 11-25 24-25s23 9 24 25z" fill="#3b6fe0"/><circle cx="68" cy="50" r="9" fill="none" stroke="#f0a92e" stroke-width="5"/><path d="M75 56l9 9M80 61l-4 4M84 65l-4 4" stroke="#f0a92e" stroke-width="5" stroke-linecap="round"/></svg><div><b>Kullanıcılar</b><span>Hesap Aç · Kapat</span></div></button>
+   <button class="bolum" id="sifreDegis" type="button" hidden><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><path d="M34 34V24a14 14 0 0 1 28 0v10" stroke="#5a6784" stroke-width="7" fill="none"/><rect x="24" y="32" width="48" height="38" rx="7" fill="#f0a92e"/><circle cx="48" cy="48" r="6" style="fill:var(--ev)"/><rect x="45.5" y="50" width="5" height="11" rx="2" style="fill:var(--ev)"/></svg><div><b>Şifre Değiştir</b><span>Kendi Şifren</span></div></button>
    <button class="bolum" id="yedekBtn" type="button"><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><ellipse cx="44" cy="16" rx="24" ry="8" fill="#3b6fe0"/><path d="M20 16v40c0 4 11 8 24 8s24-4 24-8V16c0 4-11 8-24 8s-24-4-24-8z" style="fill:var(--ev)"/><path d="M20 32c0 4 11 8 24 8s24-4 24-8M20 46c0 4 11 8 24 8s24-4 24-8" stroke="#3b6fe0" stroke-width="2.4" fill="none"/><circle cx="70" cy="56" r="13" fill="#0f8a5f"/><path d="M70 49v13M64 56l6 6 6-6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Yedekleme</b><span>Yedek Al · Geri Yükle</span></div></button>
   </div>
  </section>
@@ -2064,7 +2072,12 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // Hesaplar vemguvenlik.com'a taşındı; geçiş süresince eski .app yönetici hesabı da tanınır
  const KULLANICI_ALANI='vemguvenlik.com',YONETICI_EPOSTALAR=['berkan@vemguvenlik.com','berkan@vemguvenlik.app'],YONETICI_AD='Berkan AY';
  let yonetici=false;
- const epostaYap=k=>{k=String(k).trim().toLocaleLowerCase('tr-TR');if(k.includes('@'))return k;k=k.replace(/[çğıöşü]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'}[c])).replace(/[^a-z0-9._-]/g,'');return k+'@'+KULLANICI_ALANI};
+ // Kişisel hesaplar: kullanıcı adı "ahmet.yilmaz" → vemguvenlik.yonetim+ahmet.yilmaz@gmail.com (şifre sıfırlama e-postaları yöneticinin Gmail'ine düşer)
+ const KISISEL_KUTU='vemguvenlik.yonetim',KISISEL_ALAN='gmail.com',ORTAK_KAD=['vem','berkan'];
+ const kadTemiz=k=>String(k||'').trim().toLocaleLowerCase('tr-TR').replace(/[çğıöşü]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'}[c])).replace(/\s+/g,'.').replace(/[^a-z0-9.]/g,'').replace(/\.{2,}/g,'.').replace(/^\.+|\.+$/g,'');
+ const epostaYap=k=>{k=String(k).trim().toLocaleLowerCase('tr-TR');if(k.includes('@'))return k;const t=kadTemiz(k);return ORTAK_KAD.includes(t)?t+'@'+KULLANICI_ALANI:KISISEL_KUTU+'+'+t+'@'+KISISEL_ALAN};
+ const kisiselMi=e=>String(e||'').toLowerCase().startsWith(KISISEL_KUTU+'+');
+ let kisisel=false,hesapDinle=null,hesapGirdi=false,bekleyenMesaj='',sonGirisSifre='';
  let fbAuth=null,fdb=null,dbCoz;
  const dbSoz=new Promise(r=>{dbCoz=r});
  // Deneme sürümünde tüm okuma/yazmalar deneme/veri/ altına yönlenir
@@ -2092,13 +2105,14 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  const gAyar=(mod,alt)=>{
   gMod=mod;$('g-hata').textContent='';
   $('g-alt').textContent=alt;
-  const d=mod==='degis';
-  $('g-ekAlan').hidden=!d;$('g-eskiAlan').hidden=!d;$('g-iptal').hidden=!d;
-  $('lbl-kad').hidden=d;$('g-kad').hidden=d;
+  const ilk=mod==='ilk',d=mod==='degis'||ilk;
+  $('g-ekAlan').hidden=!d;$('g-eskiAlan').hidden=mod!=='degis';$('g-iptal').hidden=!d;$('g-iptal').textContent=ilk?'Çıkış Yap':'Vazgeç';
+  if(!ilk)$('g-baslik').textContent='Vem İlaç Güvenlik';
+  $('lbl-kad').hidden=d;$('g-kad').hidden=d;$('lbl-kad').style.display=$('g-kad').style.display=d?'none':'';
   $('g-form').hidden=mod==='bekle'||mod==='erisim'||mod==='isim';
   $('g-isimAlan').hidden=mod!=='isim';$('g-isimHata').textContent='';
   $('g-btn').disabled=mod==='bekle';
-  $('g-btn').textContent=d?'Şifreyi Değiştir':'Giriş Yap';
+  $('g-btn').textContent=ilk?'Şifremi Kaydet':d?'Şifreyi Değiştir':'Giriş Yap';
   $('g-sifre').autocomplete=d?'new-password':'current-password';
   $('lbl-sifre').textContent=d?'Yeni Şifre':'Şifre';$('lbl-sifre2').textContent='Yeni Şifre (Tekrar)';
   $('g-bilgi').hidden=true;
@@ -2111,20 +2125,43 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
   fbAuth.onAuthStateChanged(u=>{
    if(u){
-    yonetici=YONETICI_EPOSTALAR.includes(String(u.email||'').toLowerCase());yetkiUygula();setTimeout(()=>{try{yedekKontrol()}catch(e){}},3000);
+    yonetici=YONETICI_EPOSTALAR.includes(String(u.email||'').toLowerCase());kisisel=!yonetici&&kisiselMi(u.email);yetkiUygula();setTimeout(()=>{try{yedekKontrol()}catch(e){}},3000);
     dbCoz(dbIzle(DENEME?dbSar(fdb):fdb));
     try{if(fdb.waitForPendingWrites)yazIzle(fdb.waitForPendingWrites())}catch(e){}
     if(!navigator.onLine)bekGuncelle();
     if(gMod==='degis')return;
+    if(kisisel){kisiselBasla(u);return}
     let n='';try{n=localStorage.getItem(NOB)||sessionStorage.getItem(NOB)||''}catch(e){}
     if(yonetici){if(n===YONETICI_AD){nobetciAyarla(n);ac2()}else{isimGir(YONETICI_AD);location.hash=''}return}
     if(n){nobetciAyarla(n);ac2()}else isimSec();
-   }else{kilitle();gAyar('giris','Devam etmek için giriş yap.')}
+   }else{if(hesapDinle){hesapDinle();hesapDinle=null}hesapGirdi=false;kisisel=false;kilitle();gAyar('giris',bekleyenMesaj||'Devam etmek için giriş yap.');bekleyenMesaj=''}
   });
+ };
+ // ---------- Kişisel hesap: hesap kaydını dinle, ilk girişte kendi şifresini belirlet ----------
+ const ilkAd=ad=>String(ad||'').trim().split(/\s+/)[0]||'';
+ const hesapKapali=async m=>{if(hesapDinle){hesapDinle();hesapDinle=null}hesapGirdi=false;nobetci='';try{localStorage.removeItem(NOB);sessionStorage.removeItem(NOB)}catch(e){}bekleyenMesaj=m;try{await fbAuth.signOut()}catch(e){}};
+ const kisiselGir=h=>{
+  if(hesapGirdi)return;hesapGirdi=true;
+  let n='';try{n=localStorage.getItem(NOB)||sessionStorage.getItem(NOB)||''}catch(e){}
+  if(n===h.ad){nobetciAyarla(h.ad);ac2()}else isimGir(h.ad);
+ };
+ const kisiselBasla=u=>{
+  if(hesapDinle){hesapDinle();hesapDinle=null}hesapGirdi=false;
+  hesapDinle=fdb.doc('kullanicilar/'+u.uid).onSnapshot(s=>{
+   const h=s.exists?s.data():null;
+   if(!h)return hesapKapali('Bu kullanıcı adına ait hesap bulunamadı. Yöneticiyle görüş.');
+   if(h.aktif!==true)return hesapKapali('Hesabın yönetici tarafından kapatıldı. Yöneticiyle görüş.');
+   if(hesapGirdi)return;
+   if(h.sifreDegismeli){
+    if(gMod!=='ilk'){kilitle();gAyar('ilk','Devam etmek için kendi şifreni belirle. Bu şifreyi sadece sen bileceksin.');$('g-baslik').textContent='Hoş geldin '+ilkAd(h.ad);setTimeout(()=>{try{$('g-sifre').focus()}catch(e){}},50)}
+    return;
+   }
+   kisiselGir(h);
+  },err=>{hesapKapali('Hesap bilgisi okunamadı'+((err&&err.code)==='permission-denied'?' (yetki yok)':'')+'. İnternetini kontrol edip tekrar gir; sorun sürerse yöneticiyle görüş.')});
  };
  const authHata=err=>{const c=(err&&err.code)||'';return c.includes('network')?'İnternet bağlantısı yok, tekrar dene.':c==='auth/too-many-requests'?'Çok fazla hatalı deneme yapıldı, biraz bekleyip tekrar dene.':c==='auth/weak-password'?'Şifre en az 6 karakter olmalı.':'Kullanıcı adı veya şifre hatalı.'};
  $('g-goster').addEventListener('click',()=>{const f=$('g-sifre');f.type=f.type==='password'?'text':'password'});
- $('g-iptal').addEventListener('click',()=>{ac2();gAyar('giris','Devam etmek için giriş yap.')});
+ $('g-iptal').addEventListener('click',()=>{if(gMod==='ilk'){hesapKapali('');return}ac2();gAyar('giris','Devam etmek için giriş yap.')});
  $('g-form').addEventListener('submit',async e=>{
   e.preventDefault();
   const kad=$('g-kad').value.trim(),sifre=$('g-sifre').value,h=m=>{$('g-hata').textContent=m};
@@ -2132,8 +2169,23 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    if(!kad)return h('Kullanıcı adını yaz.');
    if(!sifre)return h('Şifreni yaz.');
    $('g-btn').disabled=true;
-   try{await fbAuth.signInWithEmailAndPassword(epostaYap(kad),sifre)}
-   catch(err){h(authHata(err));$('g-sifre').value='';$('g-sifre').focus()}
+   try{sonGirisSifre=sifre;await fbAuth.signInWithEmailAndPassword(epostaYap(kad),sifre)}
+   catch(err){sonGirisSifre='';h(authHata(err));$('g-sifre').value='';$('g-sifre').focus()}
+   finally{$('g-btn').disabled=false}
+  }else if(gMod==='ilk'){
+   if(sifre.length<6)return h('Şifre en az 6 karakter olmalı.');
+   if(sifre!==$('g-sifre2').value)return h('Şifreler birbirini tutmuyor.');
+   if(sonGirisSifre&&sifre===sonGirisSifre)return h('Sana verilen geçici şifreden farklı bir şifre belirle.');
+   $('g-btn').disabled=true;
+   try{
+    const u=fbAuth.currentUser;
+    try{await u.updatePassword(sifre)}
+    catch(err){if(err&&err.code==='auth/requires-recent-login'){if(!sonGirisSifre)throw err;await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,sonGirisSifre));await u.updatePassword(sifre)}else throw err}
+    sonGirisSifre='';
+    await fdb.doc('kullanicilar/'+u.uid).update({sifreDegismeli:false});
+    tost('Şifren kaydedildi. Bundan sonra bu şifreyle gireceksin.');
+    setTimeout(()=>{if(nobetci)hareket('Kendi şifresini belirledi')},800);
+   }catch(err){h((err&&err.code)==='auth/requires-recent-login'?'Güvenlik için çıkış yapıp geçici şifrenle tekrar gir.':authHata(err))}
    finally{$('g-btn').disabled=false}
   }else if(gMod==='degis'){
    const eski=$('g-eski').value;
@@ -2145,7 +2197,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
     const u=fbAuth.currentUser;
     await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,eski));
     await u.updatePassword(sifre);
-    tost('Yönetici şifren değiştirildi.');ac2();gAyar('giris','Devam etmek için giriş yap.');hareket('Yönetici şifresi değiştirildi');
+    tost(yonetici?'Yönetici şifren değiştirildi.':'Şifren değiştirildi.');ac2();gAyar('giris','Devam etmek için giriş yap.');hareket(yonetici?'Yönetici şifresi değiştirildi':'Kendi şifresini değiştirdi');
    }catch(err){h((err&&(err.code==='auth/wrong-password'||err.code==='auth/invalid-credential'||err.code==='auth/invalid-login-credentials'))?'Mevcut şifre hatalı.':authHata(err))}
    finally{$('g-btn').disabled=false}
   }
@@ -2160,15 +2212,15 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  $('sifreDegis').addEventListener('click',()=>{
   gEl.hidden=false;document.body.classList.add('kilitli');
   ['g-sifre','g-sifre2','g-eski'].forEach(i=>$(i).value='');
-  if(!yonetici)return;
-  gAyar('degis','Yönetici şifreni değiştir. Ortak (vem) şifresi Firebase konsolundan değiştirilir.');
+  if(!yonetici&&!kisisel){ac2();return}
+  gAyar('degis',yonetici?'Yönetici şifreni değiştir. Ortak (vem) şifresi Firebase konsolundan değiştirilir.':'Kendi şifreni değiştir.');
  });
 
  // ---------- Nöbetçi seçimi ----------
  const NOB='gn-nobetci';
  const gBul=ad=>(veri.gorevliler||[]).find(g=>g.ad===ad);
  const nobetciAyarla=ad=>{nobetci=ad;try{localStorage.setItem(NOB,ad)}catch(e){};const g=gBul(ad);$('nobetciAd').textContent='Nöbetçi: '+ad+(g&&g.poz?' · '+g.poz:'')+(yonetici?' · Yönetici':'');zilCiz()};
- const yetkiUygula=()=>{$('sifreDegis').hidden=!yonetici;$('nobetciDegis').hidden=yonetici;$('a-plakaListe').hidden=!yonetici;$('op-sahipBtn').hidden=!yonetici;$('g-ekleAlan').hidden=!yonetici;document.body.classList.toggle('yonetici',yonetici)};
+ const yetkiUygula=()=>{$('sifreDegis').hidden=!(yonetici||kisisel);$('kullanicilarBtn').hidden=!yonetici;$('nobetciDegis').hidden=yonetici||kisisel;$('a-plakaListe').hidden=!yonetici;$('op-sahipBtn').hidden=!yonetici;$('g-ekleAlan').hidden=!yonetici;document.body.classList.toggle('yonetici',yonetici)};
  const siraliG=()=>(veri.gorevliler||[]).slice().sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr'));
  // vardiya durumu: bugünkü son giriş/çıkış hareketine göre
  let vardiya={};
@@ -3252,6 +3304,87 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   $('rs-anahtar').addEventListener('click',()=>{kapat();arAc()});
  };
  $('kartRaporBtn').addEventListener('click',raporSec);
+ // ---------- Kullanıcılar (kişisel giriş hesapları; yalnız yönetici) ----------
+ // Hesap kaydı: kullanicilar/{uid} = {ad, poz, kad, aktif, sifreDegismeli, t}. Deneme sürümünde de gerçek liste kullanılır (hesaplar ortak).
+ let kuListe=[];
+ const KU_DUR={ak:'Aktif',ilk:'İlk giriş bekleniyor',kap:'Kapalı'};
+ const kuDurum=h=>h.aktif!==true?'kap':h.sifreDegismeli?'ilk':'ak';
+ const kuCiz=()=>{
+  const l=kuListe.slice().sort((a,b)=>((a.aktif===true?0:1)-(b.aktif===true?0:1))||String(a.ad).localeCompare(String(b.ad),'tr'));
+  const ak=l.filter(h=>kuDurum(h)==='ak').length,ilk=l.filter(h=>kuDurum(h)==='ilk').length;
+  if(location.hash==='#kullanicilar')$('alt').textContent=l.length?ak+' aktif'+(ilk?' · '+ilk+' ilk giriş bekliyor':''):'Henüz hesap açılmadı';
+  $('ku-liste').innerHTML=l.length?l.map(h=>{const d=kuDurum(h);return '<div class="kutu ku-k'+(d==='kap'?' kapali':'')+'"><div class="ku-ust"><span class="ku-av">'+esc(basHarf(h.ad))+'</span><div style="flex:1;min-width:0"><b>'+esc(h.ad)+'</b><small>'+esc(h.kad)+(h.poz?' · '+esc(h.poz):'')+'</small></div><span class="ku-dur '+d+'">'+KU_DUR[d]+'</span></div><div class="ku-dug">'+
+   (d==='kap'?'<button class="btn" type="button" data-ku-ac="'+esc(h.id)+'" style="color:#11895f">Yeniden Aç</button>':'<button class="btn" type="button" data-ku-sifirla="'+esc(h.id)+'">Şifre Sıfırla</button><button class="btn" type="button" data-ku-kapat="'+esc(h.id)+'" style="color:#e0115f">Kapat</button>')+'</div></div>'}).join('')
+   :'<p class="not" style="margin-top:12px">Henüz kişisel hesap açılmadı. "+ Yeni Kullanıcı" ile başla.</p>';
+ };
+ const kuYukle=async()=>{
+  if(!yonetici||!fdb)return;$('ku-not').textContent='';
+  try{const q=await fdb.collection('kullanicilar').get();kuListe=q.docs.map(d=>({id:d.id,...d.data()}));kuCiz()}
+  catch(e){$('ku-not').textContent='Liste okunamadı'+((e&&e.code)==='permission-denied'?' (Firebase kuralları güncel değil)':'')+'.'}
+ };
+ const kuBul=id=>kuListe.find(h=>h.id===id);
+ const kuGuncelle=async(id,veri_,mesaj,hrk)=>{try{await fdb.doc('kullanicilar/'+id).update(veri_);const h=kuBul(id);if(h)Object.assign(h,veri_);kuCiz();if(mesaj)tost(mesaj);if(hrk)hareket(hrk)}catch(e){tost('Kaydedilemedi'+((e&&e.code)==='permission-denied'?' (yetki yok)':'')+', tekrar dene.')}};
+ $('ku-liste').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!yonetici)return;
+  if(b.dataset.kuKapat){const h=kuBul(b.dataset.kuKapat);if(h)ikiAdim(b,()=>kuGuncelle(h.id,{aktif:false},h.ad+' hesabı kapatıldı.','Kullanıcı hesabı kapatıldı: '+h.ad),'Emin Misin?')}
+  else if(b.dataset.kuAc){const h=kuBul(b.dataset.kuAc);if(h)kuGuncelle(h.id,{aktif:true},h.ad+' hesabı yeniden açıldı.','Kullanıcı hesabı yeniden açıldı: '+h.ad)}
+  else if(b.dataset.kuSifirla){const h=kuBul(b.dataset.kuSifirla);if(h)ikiAdim(b,async()=>{
+   b.disabled=true;
+   try{fbAuth.languageCode='tr';await fbAuth.sendPasswordResetEmail(epostaYap(h.kad));await fdb.doc('kullanicilar/'+h.id).update({sifreDegismeli:true});h.sifreDegismeli=true;kuCiz();hareket('Şifre sıfırlama bağlantısı gönderildi: '+h.ad);
+    ac('<h3>Sıfırlama Bağlantısı Gönderildi</h3><div class="kutu ku-bilgi" style="padding:14px 16px;margin-top:10px"><b>'+esc(h.ad)+'</b><br>Bağlantı <b>'+KISISEL_KUTU+'@'+KISISEL_ALAN+'</b> adresine gönderildi.</div><p class="not" style="margin-top:8px">1) Gmail\'deki "Vem İlaç Güvenlik" e-postasını aç (Spam\'e de bak).<br>2) Bağlantıdan <b>geçici bir şifre</b> belirle.<br>3) Bu geçici şifreyi '+esc(ilkAd(h.ad))+'\'e ilet. Girince kendi şifresini belirleyecek.</p><div class="dugmeler"><button class="btn ana" type="button" id="ku-tamam">Tamam</button></div>');
+    $('ku-tamam').addEventListener('click',kapat);
+   }catch(err){tost('Gönderilemedi, tekrar dene.');b.disabled=false}
+  },'Gönderilsin Mi?')}
+ });
+ const kuGeciciSifre=()=>{const a=new Uint32Array(1);try{crypto.getRandomValues(a)}catch(e){a[0]=Math.floor(Math.random()*1e9)}return 'vem'+String(1000+a[0]%9000)};
+ let ikinciAuth=null;
+ const hesapAcici=()=>{if(!ikinciAuth){const a=(firebase.apps||[]).find(x=>x&&x.name==='hesapAcici')||firebase.initializeApp(FIREBASE_CONFIG,'hesapAcici');ikinciAuth=a.auth();try{const pr=ikinciAuth.setPersistence(firebase.auth.Auth.Persistence.NONE);if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}return ikinciAuth};
+ const kuYeni=()=>{
+  if(!yonetici)return;
+  const pozlar=[...new Set(['Güvenlik Görevlisi','Güvenlik Vardiya Amiri',...(veri.gorevliler||[]).map(g=>g.poz).filter(Boolean)])];
+  ac('<h3>Yeni Kullanıcı</h3>'+
+   '<label for="ku-ad">Ad Soyad</label><input id="ku-ad" list="ku-adlar" autocomplete="off" placeholder="Ad Soyad"><datalist id="ku-adlar">'+siraliG().filter(g=>!kuListe.some(h=>trKucuk(h.ad)===trKucuk(g.ad))).map(g=>'<option value="'+esc(g.ad)+'">').join('')+'</datalist>'+
+   '<label for="ku-poz">Pozisyon</label><input id="ku-poz" list="ku-pozlar" autocomplete="off" value="Güvenlik Görevlisi"><datalist id="ku-pozlar">'+pozlar.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist>'+
+   '<label for="ku-kad">Kullanıcı Adı</label><input id="ku-kad" autocomplete="off" autocapitalize="none" spellcheck="false"><p class="not" style="margin-top:4px">Ad soyaddan otomatik oluşur, istersen değiştirebilirsin.</p>'+
+   '<label for="ku-sifre">Geçici Şifre</label><input id="ku-sifre" autocomplete="off" autocapitalize="none" spellcheck="false" style="font-weight:800;letter-spacing:1px" value="'+kuGeciciSifre()+'"><p class="not" style="margin-top:4px">Kişi ilk girişte kendi şifresini belirleyecek.</p>'+
+   '<div class="hata" id="ku-hata"></div><div class="dugmeler"><button class="btn" type="button" id="ku-vazgec">Vazgeç</button><button class="btn ana" type="button" id="ku-kaydet">Hesabı Aç</button></div>');
+  let kadElle=false;
+  $('ku-ad').addEventListener('input',()=>{const g=(veri.gorevliler||[]).find(x=>trKucuk(x.ad)===trKucuk($('ku-ad').value.trim()));if(g&&g.poz)$('ku-poz').value=g.poz;if(!kadElle)$('ku-kad').value=kadTemiz($('ku-ad').value)});
+  $('ku-kad').addEventListener('input',()=>{kadElle=true});
+  $('ku-vazgec').addEventListener('click',kapat);
+  $('ku-kaydet').addEventListener('click',async()=>{
+   const h=m=>{$('ku-hata').textContent=m},ad=buyut($('ku-ad').value),poz=buyut($('ku-poz').value),kad=kadTemiz($('ku-kad').value),sifre=$('ku-sifre').value.trim();
+   if(!ad)return h('Ad soyad yaz.');
+   if(!kad||kad.length<3)return h('Kullanıcı adı en az 3 harf olmalı.');
+   if(ORTAK_KAD.includes(kad))return h('Bu kullanıcı adı kullanılamaz.');
+   if(kuListe.some(x=>x.kad===kad))return h('Bu kullanıcı adı zaten var, başka bir tane seç.');
+   if(sifre.length<6)return h('Geçici şifre en az 6 karakter olmalı.');
+   const b=$('ku-kaydet');b.disabled=true;b.textContent='Açılıyor…';
+   let uid='';
+   try{const au=hesapAcici();const c=await au.createUserWithEmailAndPassword(epostaYap(kad),sifre);uid=c.user.uid;try{await au.signOut()}catch(e){}}
+   catch(err){b.disabled=false;b.textContent='Hesabı Aç';const c=(err&&err.code)||'';return h(c==='auth/email-already-in-use'?'Bu kullanıcı adı zaten kullanılıyor, başka bir tane seç.':c==='auth/weak-password'?'Geçici şifre en az 6 karakter olmalı.':c.includes('network')?'İnternet bağlantısı yok, tekrar dene.':'Hesap açılamadı ('+(c||'bilinmeyen hata')+').')}
+   const kayit={ad,poz,kad,aktif:true,sifreDegismeli:true,t:Date.now()};
+   try{await fdb.doc('kullanicilar/'+uid).set(kayit)}
+   catch(err){b.disabled=false;b.textContent='Hesabı Aç';return h('Hesap açıldı ama listeye kaydedilemedi'+((err&&err.code)==='permission-denied'?' (Firebase kuralları güncel değil)':'')+'. Bu kullanıcı adını tekrar kullanmak için Firebase\'den silinmesi gerekir.')}
+   kuListe.push({id:uid,...kayit});kuCiz();
+   if(!(veri.gorevliler||[]).some(g=>trKucuk(g.ad)===trKucuk(ad)))gorevliEkle(ad,poz);
+   hareket('Kullanıcı hesabı açıldı: '+ad+' ('+kad+')');
+   const adres=location.origin+location.pathname,metin='Vem İlaç Güvenlik uygulaman hazır.\nAdres: '+adres+'\nKullanıcı adı: '+kad+'\nGeçici şifre: '+sifre+'\nİlk girişte kendi şifreni belirleyeceksin.';
+   ac('<h3>Hesap Açıldı ✓</h3><div class="kutu ku-bilgi" style="padding:14px 16px;margin-top:10px"><b>'+esc(ad)+'</b><br>Kullanıcı adı: <b>'+esc(kad)+'</b><br>Geçici şifre: <b>'+esc(sifre)+'</b></div>'+
+    '<p class="not" style="margin-top:8px">Bu bilgileri kişiye ilet. İlk girişte kendi şifresini belirleyecek, geçici şifre geçersiz olacak.</p>'+
+    '<button class="btn" type="button" id="ku-wa" style="width:100%;margin-top:14px;background:#25d366;border-color:#25d366;color:#fff;font-weight:800">WhatsApp ile Gönder</button><p class="not" id="ku-wanot" style="margin-top:6px"></p>'+
+    '<div class="dugmeler"><button class="btn" type="button" id="ku-tamam">Kapat</button></div>');
+   $('ku-tamam').addEventListener('click',kapat);
+   $('ku-wa').addEventListener('click',async()=>{
+    if(navigator.share){try{await navigator.share({text:metin});return}catch(e){if(e&&e.name==='AbortError')return}}
+    const ok=await panoyaKopyala(esc(metin).replace(/\n/g,'<br>'),metin);$('ku-wanot').textContent=ok?'Bilgiler kopyalandı; WhatsApp\'ta kişiye yapıştır.':'Paylaşım açılamadı; bilgileri elle ilet.';
+   });
+  });
+  setTimeout(()=>{try{$('ku-ad').focus()}catch(e){}},50);
+ };
+ $('ku-yeni').addEventListener('click',kuYeni);
+ $('kullanicilarBtn').addEventListener('click',()=>{location.hash='kullanicilar'});
+
  $('kartRaporUyariBtn').addEventListener('click',krAc);
  setInterval(krKontrol,60000);setTimeout(krKontrol,4000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)krKontrol()});
@@ -3318,7 +3451,8 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   dinle('vardiya/durum',sn=>{vardiya=sn.exists?kopya(sn.data())||{}:{};ozetCiz();
    // Yönetici bu cihazdaki nöbetçinin vardiyasını bitirdiyse nöbetçi seçme ekranına dön
    if(!yonetici&&nobetci){const v=vardiya[nobetci];let gt=0;try{gt=Number(localStorage.getItem('gn-girisT')||sessionStorage.getItem('gn-girisT'))||0}catch(e){}
-    if(v&&v.on===false&&v.zorla&&Number(v.t)>gt){try{localStorage.removeItem(NOB);sessionStorage.removeItem(NOB)}catch(e){}nobetci='';kapat();isimSec();tost('Vardiyan yönetici tarafından sonlandırıldı. Devam etmek için adını seç.')}}
+    if(v&&v.on===false&&v.zorla&&Number(v.t)>gt&&kisisel){kapat();hesapKapali('Vardiyan yönetici tarafından sonlandırıldı. Devam etmek için tekrar giriş yap.')}
+    else if(v&&v.on===false&&v.zorla&&Number(v.t)>gt){try{localStorage.removeItem(NOB);sessionStorage.removeItem(NOB)}catch(e){}nobetci='';kapat();isimSec();tost('Vardiyan yönetici tarafından sonlandırıldı. Devam etmek için adını seç.')}}
   });
   dinle('yonetim/anahtarlar',sn=>{anahtarAdlari=sn.exists&&Array.isArray((sn.data()||{}).liste)?kopya(sn.data().liste):[];anTaban=kopya(anahtarAdlari);anCizEger()});
   anAbone();
@@ -3344,7 +3478,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  };
 
  const ekran=(v,kicker,baslik,alt)=>{
-  ['v-ana','v-firmalar','v-giris','v-kisiler','v-kart','v-personel','v-arac','v-otopark','v-anahtar','v-bildirim','v-vardiya','v-devriye','v-dvplan'].forEach(i=>$(i).hidden=i!==v);
+  ['v-ana','v-firmalar','v-giris','v-kisiler','v-kart','v-personel','v-arac','v-otopark','v-anahtar','v-bildirim','v-vardiya','v-devriye','v-dvplan','v-kullanicilar'].forEach(i=>$(i).hidden=i!==v);
   $('bant').classList.toggle('kartta',v==='v-kart');if(v!=='v-kart')aktifKapi=null;
   $('bant').classList.toggle('alt',v!=='v-ana');
   $('kicker').textContent=kicker;$('baslik').textContent=baslik;$('alt').textContent=alt;
@@ -3380,6 +3514,9 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   }else if(h==='anahtar'){
    aktif=null;geriHedef='';
    ekran('v-anahtar','Vem İlaç Güvenlik','Anahtar Teslim Defteri','Verilen ve İade Alınan Anahtarlar');anGunKontrol();anCiz();
+  }else if(h==='kullanicilar'&&yonetici){
+   aktif=null;geriHedef='vardiya';
+   ekran('v-kullanicilar','Vardiya İşlemleri','Kullanıcılar','Kişisel giriş hesapları');kuYukle();
   }else if(h==='devriye'){
    aktif=null;geriHedef='vardiya';
    ekran('v-devriye','Vardiya İşlemleri','Devriye','Vardiyayı Seç');
@@ -3448,7 +3585,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-16a';
+ const SURUM='2026-12-17a';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
