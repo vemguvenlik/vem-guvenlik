@@ -21,6 +21,10 @@ on:
         description: 'Bu günün maili gönderildiyse yine de gönder'
         type: boolean
         default: false
+      ornek:
+        description: 'Malzeme formlarına uydurma örnek kayıt koy (görünüm denemesi)'
+        type: boolean
+        default: false
       kaynak:
         description: 'Kayıtlar'
         type: choice
@@ -57,4 +61,5 @@ jobs:
           KOPYA: ${{ inputs.kopya }}
           ZORLA: ${{ inputs.zorla }}
           KAYNAK: ${{ inputs.kaynak }}
+          ORNEK: ${{ inputs.ornek }}
         run: node .github/rapor/gonder.mjs

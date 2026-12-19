@@ -17,6 +17,13 @@ const bugunAnahtar=()=>{const d=new Date();return d.getFullYear()+'-'+iki(d.getM
 const GUN=/^\d{4}-\d{2}-\d{2}$/.test(E.GUN||'')?E.GUN:bugunAnahtar();
 const BUGUN=bugunAnahtar();
 const ZORLA=E.ZORLA==='true';
+const ORNEK=E.ORNEK==='true'; // elle deneme: malzeme kısmına uydurma örnek kayıtlar koyar (sadece görünüm için)
+const ornekMalzeme=()=>{
+ const F=['Özgür Lojistik','ABC Kimya San.','Mavi Ambalaj Ltd.','Ege Nakliyat','Kuzey Etiket A.Ş.','Trakya Palet'],M=['Karton koli','Etanol (IBC tank)','Etiket rulosu','Boş palet','Ambalaj filmi','Hammadde çuvalı'];
+ const l=[];let n=0;const ek=(kapi,tur,adet,bas)=>{for(let i=0;i<adet;i++){n++;const g=bas+i*37,c=g+25+(i%4)*20;l.push({id:'o'+n,kapi,tur,plaka:'59 '+['AB','KC','TR','EG'][i%4]+' '+(100+n*7),dorse:i%3===0?'59 DR '+(200+n):'',firma:F[(n+i)%F.length],malzeme:M[(n*2+i)%M.length],irsaliye:'IRS-'+(24000+n*13),giris:String(Math.floor(g/60)).padStart(2,'0')+':'+String(g%60).padStart(2,'0'),cikis:i%5===4?'':String(Math.floor(c/60)).padStart(2,'0')+':'+String(c%60).padStart(2,'0')})}};
+ ek('b','giris',12,7*60+40);ek('a','giris',3,9*60+5);ek('b','cikis',5,8*60+15);ek('a','cikis',2,13*60+10);
+ return l;
+};
 const ALICI=(E.ALICI||'').trim()||'bosbguvenlik.amir@vemilac.com';
 const KOPYA=E.KOPYA===undefined||E.KOPYA===''?'vemguvenlik.yonetim@gmail.com':E.KOPYA.trim();
 const GONDEREN=E.MAIL_KULLANICI||'vemguvenlik.yonetim@gmail.com';
@@ -119,17 +126,18 @@ const main=async()=>{
   const dm=await belgeOku(tok,PRE+'malzeme/'+GUN);
   mal=dm&&Array.isArray(dm.kayitlar)?dm.kayitlar:[];
  }
+ if(ORNEK){mal=ornekMalzeme();log('ÖRNEK: malzeme kısmına uydurma kayıtlar konuldu')}
  const pdf=await pdfUret(kay,mal,src);
  const ek=Object.values(pdf);
  log('Hazırlanan formlar:',ek.length?ek.map(x=>x.ad.replace(/^Taseron_Giris_Cikis_/,'Taseron_')+' ('+x.kisi+' kayıt, '+x.sayfa+' sayfa)').join(', '):'yok (bugün kayıt yok)');
  const T=uzunTarih(GUN),N=noktali(GUN);
  const KP=k=>k==='a'?'A':'B';
  const satir=(an,k,birim,bos)=>pdf[an]?'• '+KP(k)+' Kapı: '+pdf[an].kisi+' '+birim+' ('+pdf[an].sayfa+' sayfa)'+(pdf[an].ic&&GUN===BUGUN?' – '+pdf[an].ic+' '+(birim==='kişi'?'kişinin':'aracın')+' çıkış saati henüz yok':''):'• '+KP(k)+' Kapı: '+bos;
- const govde=(DENEME?'[DENEME KAYITLARI – gerçek değil]\n\n':'')+'Merhaba,\n\n'+T+' tarihli takip formları ektedir.\n\n'+
+ const govde=(DENEME?'[DENEME KAYITLARI – gerçek değil]\n\n':'')+(ORNEK?'[ÖRNEK – Malzeme Giriş ve Çıkış formlarındaki kayıtlar görünüm için uydurulmuştur, gerçek değildir.]\n\n':'')+'Merhaba,\n\n'+T+' tarihli takip formları ektedir.\n\n'+
   'Taşeron Giriş-Çıkış Takip Formu (FORM.01496)\n'+satir('tb','b','kişi','bugün taşeron girişi olmadı')+'\n'+satir('ta','a','kişi','bugün taşeron girişi olmadı')+'\n\n'+
   'Malzeme Giriş Takip Formu (FORM.01495)\n'+satir('gb','b','araç','bugün malzeme girişi olmadı')+'\n'+satir('ga','a','araç','bugün malzeme girişi olmadı')+'\n\n'+
   'Malzeme Çıkış Takip Formu (FORM.01494)\n'+satir('cb','b','araç','bugün malzeme çıkışı olmadı')+'\n'+satir('ca','a','araç','bugün malzeme çıkışı olmadı')+'\n\nFormlar, saat '+new Date().toTimeString().slice(0,5)+' itibarıyla uygulamadaki kayıtlarla doldurulmuştur. Daha sonra yapılan düzeltmeler uygulamadaki "Çıktı Al" bölümünden güncel olarak alınabilir.\n\nVem İlaç Güvenlik uygulamasından otomatik gönderilmiştir.';
- const konu=(DENEME?'[DENEME] ':'')+'Taşeron ve Malzeme Giriş-Çıkış Takip Formları – '+N;
+ const konu=(DENEME?'[DENEME] ':'')+(ORNEK?'[ÖRNEK] ':'')+'Taşeron ve Malzeme Giriş-Çıkış Takip Formları – '+N;
  if(KURU){
   const k=E.CIKTI||'cikti';fs.mkdirSync(k,{recursive:true});
   ek.forEach(x=>fs.writeFileSync(path.join(k,x.ad),Buffer.from(x.b64,'base64')));
