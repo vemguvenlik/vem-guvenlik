@@ -1191,7 +1191,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
     </tbody>
    </table></div>
    <div class="uyari" id="${I}uyari" role="alert">${uyariIkon}<span id="${I}uyariMetin"></span></div>
-   <div class="ozet" aria-live="polite">
+   <div class="ozet" aria-live="polite" hidden>
     <div class="top"><div><div class="k">Elimizde Bulunan Mevcut Kart</div><div class="big ok" id="${I}big">${g.toplam}</div></div><span class="pill ok" id="${I}durum">Tüm Kartlar Elimizde</span></div>
     <div class="serit" id="${I}serit"></div>
     <ul class="leg" id="${I}leg"></ul>
@@ -3957,7 +3957,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-19f';
+ const SURUM='2026-12-19g';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
