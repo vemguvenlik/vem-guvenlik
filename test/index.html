@@ -551,7 +551,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
     </svg>
     <div><b>Kart Takip Tablosu</b><span>A Kapı · B Kapı</span></div>
    </button>
-   <button class="bolum" type="button" data-git="anahtar">
+   <button class="bolum" type="button" data-git="anahtar" hidden>
     <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
      <ellipse cx="48" cy="75" rx="36" ry="4" fill="#0b1f4b" opacity=".12"/>
      <rect x="14" y="8" width="68" height="14" rx="4" style="fill:var(--ev)"/>
@@ -879,6 +879,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // Aynı uygulama, ama kayıtlar Firebase'de ayrı bir yerde (deneme/veri/...) ve telefon hafızasında
  // ayrı anahtarlarla tutulur; canlı uygulamanın verisine hiçbir şekilde yazmaz.
  const DENEME=/\/test\//.test(location.pathname);
+ const ANAHTAR_ACIK=false; // 2026-12-19: Anahtar Teslim Defteri kaldırıldı. Kayıtlar Firebase'de duruyor; true yapılırsa geri gelir.
  if(DENEME){
   try{const P='deneme:',S=Storage.prototype,g=S.getItem,st=S.setItem,r=S.removeItem,k=S.key;
    S.getItem=function(x){return g.call(this,P+x)};
@@ -3172,6 +3173,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  };
  const anCizEger=()=>{if(!$('v-anahtar').hidden)anCiz();ozetCiz()};
  const anAbone=()=>{
+  if(!ANAHTAR_ACIK)return;
   anIptal.forEach(f=>{try{f()}catch(e){}});anIptal=[];
   if(!db)return;anGun=gunAnahtar(new Date());
   const yeniden=()=>setTimeout(()=>{if(anIptal.length)anAbone()},5000);
@@ -3485,14 +3487,14 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   KAPILAR.forEach(KP=>{const K=kapilar[KP.kod];if(!K)return;const d=K.durumAl();KP.gruplar.forEach(g=>{const x=d[g.k]||{},v=x.verilen||0,k=x.kayip||0,ia=x.iade||0,kt=x.kartlar||{};kartlar.push({ad:KP.ad+' · '+(g.k==='ziyaretci'?'Ziyaretçi':'Taşeron'),v,k,ia,m:g.toplam-v-k-ia,t:g.toplam,iadeL:kIadeler(kt).map(z=>(z.gun!=null&&z.gun>=K_GEC?'⚠ ':'')+z.no+' – '+(kKimYaz(z)||'?')+(z.gun!=null?' · '+kGunMetin(z.gun):''))})})});
   const vard=(veri.gorevliler||[]).filter(g=>vardiyaDurum(g.ad)?.on).map(g=>g.ad);
   Object.keys(vardiya||{}).forEach(ad=>{if(!vard.includes(ad)&&vardiyaDurum(ad)?.on)vard.push(ad)});
-  return {arac:{top:ak.length,giris:ak.filter(r=>r.giris).length,ic:ak.filter(r=>r.giris&&!r.cikis).length,cik:ak.filter(r=>r.cikis).length},kartlar,vard,anahtar:anAcik.slice().sort((a,b)=>Number(a.alisT)-Number(b.alisT)),gec:anAcik.filter(anGec).length};
+  return {arac:{top:ak.length,giris:ak.filter(r=>r.giris).length,ic:ak.filter(r=>r.giris&&!r.cikis).length,cik:ak.filter(r=>r.cikis).length},kartlar,vard,anahtar:ANAHTAR_ACIK?anAcik.slice().sort((a,b)=>Number(a.alisT)-Number(b.alisT)):[],gec:ANAHTAR_ACIK?anAcik.filter(anGec).length:0};
  };
  const ozetCiz=()=>{
   if(!$('ozetKart')||$('v-ana').hidden)return;
   const o=ozetVeri();
   $('oz-saat').textContent=saatYaz(Date.now())+' itibarıyla';
-  $('oz-grid').innerHTML='<div class="oz-m ic"><small>İçerideki Personel Aracı</small><b>'+o.arac.ic+'</b><span>Bugün giriş '+o.arac.giris+' · çıkış '+o.arac.cik+'</span></div>'+
-   '<div class="oz-m an'+(o.anahtar.length?'':' sifir')+'"><small>Dışarıdaki Anahtar</small><b>'+o.anahtar.length+'</b><span>'+(o.gec?'<em class="oz-gec">⚠️ '+o.gec+' anahtar 12 saati geçti</em>':o.anahtar.length?esc(o.anahtar.slice(0,2).map(k=>k.anahtar).join(', '))+(o.anahtar.length>2?' …':''):'Hepsi yerinde')+'</span></div>';
+  $('oz-grid').innerHTML='<div class="oz-m ic"'+(ANAHTAR_ACIK?'':' style="grid-column:1/-1"')+'><small>İçerideki Personel Aracı</small><b>'+o.arac.ic+'</b><span>Bugün giriş '+o.arac.giris+' · çıkış '+o.arac.cik+'</span></div>'+(!ANAHTAR_ACIK?'':
+   '<div class="oz-m an'+(o.anahtar.length?'':' sifir')+'"><small>Dışarıdaki Anahtar</small><b>'+o.anahtar.length+'</b><span>'+(o.gec?'<em class="oz-gec">⚠️ '+o.gec+' anahtar 12 saati geçti</em>':o.anahtar.length?esc(o.anahtar.slice(0,2).map(k=>k.anahtar).join(', '))+(o.anahtar.length>2?' …':''):'Hepsi yerinde')+'</span></div>');
   $('oz-kart').innerHTML='<h3>Dağıtılan Kartlar</h3><ul>'+o.kartlar.map(k=>'<li><span>'+esc(k.ad)+'</span><b'+(k.m<0?' class="bad"':'')+'>'+fmt(k.v)+' verilen · '+fmt(k.k)+' kayıp'+(k.ia?' · '+fmt(k.ia)+' iade edilmedi':'')+' · '+fmt(k.m)+' elde</b></li>'+(k.iadeL.length?'<li class="oz-iade"><span>İade edilmeyen: '+esc(k.iadeL.join(', '))+'</span></li>':'')).join('')+'</ul>';
   $('oz-vardiya').innerHTML='<h3>Vardiyada</h3>'+(o.vard.length?esc(o.vard.join(', ')):'<span style="color:var(--muted)">Bugün vardiyaya giriş yapan yok.</span>');
  };
@@ -3507,8 +3509,8 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   x.fillStyle='#fff';x.font='800 24px '+FD;x.fillText('Vem İlaç Güvenlik',24,42);x.font='700 17px '+F;x.fillText('Anlık Özet',24,70);
   x.font='500 12.5px '+F;x.globalAlpha=.85;x.fillText(new Date().toLocaleString('tr-TR',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+(nobetci?'   ·   Nöbetçi: '+nobetci:''),24,96);x.globalAlpha=1;
   let y=136;const kutu=(X,b,etiket,deger,alt,renk)=>{x.fillStyle='#fff';yuv(X,y,b,80,14);x.fill();x.strokeStyle='#d3d9e8';x.stroke();x.fillStyle='#56637f';x.font='700 12.5px '+F;x.fillText(etiket,X+14,y+22);x.fillStyle=renk;x.font='800 30px '+FD;x.fillText(deger,X+14,y+56);x.fillStyle='#56637f';x.font='600 11.5px '+F;x.fillText(alt,X+14,y+72)};
-  const bw=(W-48-12)/2;kutu(24,bw,'İçerideki Personel Aracı',String(o.arac.ic),'Bugün giriş '+o.arac.giris+' · çıkış '+o.arac.cik,'#3b6fe0');
-  kutu(24+bw+12,bw,'Dışarıdaki Anahtar',String(o.anahtar.length),o.gec?'⚠️ '+o.gec+' anahtar 12 saati geçti':o.anahtar.length?'İade bekleniyor':'Hepsi yerinde',o.anahtar.length?'#e0115f':'#11895f');
+  const bw=(W-48-12)/2;kutu(24,ANAHTAR_ACIK?bw:W-48,'İçerideki Personel Aracı',String(o.arac.ic),'Bugün giriş '+o.arac.giris+' · çıkış '+o.arac.cik,'#3b6fe0');
+  if(ANAHTAR_ACIK)kutu(24+bw+12,bw,'Dışarıdaki Anahtar',String(o.anahtar.length),o.gec?'⚠️ '+o.gec+' anahtar 12 saati geçti':o.anahtar.length?'İade bekleniyor':'Hepsi yerinde',o.anahtar.length?'#e0115f':'#11895f');
   y+=100;
   const baslik=t=>{x.fillStyle='#0b1f4b';x.font='800 15px '+FD;x.fillText(t,24,y);y+=12};
   baslik('Dağıtılan Kartlar');
@@ -3822,7 +3824,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
     if(v&&v.on===false&&v.zorla&&Number(v.t)>gt&&kisisel){kapat();hesapKapali('Vardiyan yönetici tarafından sonlandırıldı. Devam etmek için tekrar giriş yap.')}
     else if(v&&v.on===false&&v.zorla&&Number(v.t)>gt){try{localStorage.removeItem(NOB);sessionStorage.removeItem(NOB)}catch(e){}nobetci='';kapat();isimSec();tost('Vardiyan yönetici tarafından sonlandırıldı. Devam etmek için adını seç.')}}
   });
-  dinle('yonetim/anahtarlar',sn=>{anahtarAdlari=sn.exists&&Array.isArray((sn.data()||{}).liste)?kopya(sn.data().liste):[];anTaban=kopya(anahtarAdlari);anCizEger()});
+  if(ANAHTAR_ACIK)dinle('yonetim/anahtarlar',sn=>{anahtarAdlari=sn.exists&&Array.isArray((sn.data()||{}).liste)?kopya(sn.data().liste):[];anTaban=kopya(anahtarAdlari);anCizEger()});
   anAbone();
   if(OTOPARK_ACIK){dinle('otopark/durum',opSnap);dinle('otopark/atama',opAtamaSnap)}
   dinle('rehber/veri',sn=>{
@@ -3883,6 +3885,8 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   }else if(h==='bildirim'){
    aktif=null;geriHedef='';
    ekran('v-bildirim','Vem İlaç Güvenlik','Araç Bildirimi','Fotoğraf Çek, WhatsApp Grubuna Gönder');blHazirla();
+  }else if(h==='anahtar'&&!ANAHTAR_ACIK){
+   location.replace('#');
   }else if(h==='anahtar'){
    aktif=null;geriHedef='';
    ekran('v-anahtar','Vem İlaç Güvenlik','Anahtar Teslim Defteri','Verilen ve İade Alınan Anahtarlar');anGunKontrol();anCiz();
@@ -3957,7 +3961,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-19g';
+ const SURUM='2026-12-19h';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
