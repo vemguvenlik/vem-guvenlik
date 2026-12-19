@@ -520,6 +520,34 @@ main{max-width:1180px;padding:0 32px 48px}
 .bolum:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,31,75,.14)}
 button,.btn,[data-git],label.btn{cursor:pointer}
 }
+
+/* ---- Görsel yenileme (2026-12-19): 3D simgeler, yumuşak kart zeminleri, butonlar ---- */
+.bolum img.ic3{display:block;width:62%;max-width:150px;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 8px 12px light-dark(rgba(11,31,75,.20),rgba(0,0,0,.55)));transition:transform .2s ease;pointer-events:none;-webkit-user-drag:none}
+.bolum:not(.bosk):not(.pasif){background:radial-gradient(92% 64% at 50% 34%,light-dark(#e9efff,#1b2d60) 0%,var(--cell) 74%);border-color:light-dark(#dbe2f3,#22356b)}
+.bolum{border-radius:24px}
+.bolum:active img.ic3{transform:scale(.95)}
+.bolum.genis:not(.bosk){background:linear-gradient(100deg,light-dark(#e9efff,#1b2d60) 0%,var(--cell) 58%)}
+.bolum.genis img.ic3{width:60px;max-width:60px;flex:none}
+.btn{border-radius:14px;transition:transform .12s ease,box-shadow .2s ease,filter .2s ease}
+.btn:active{transform:scale(.98)}
+.btn.ana{background:linear-gradient(180deg,#1d3a80 0%,var(--band) 100%);box-shadow:0 6px 16px rgba(11,31,75,.24)}
+.btn.ana:disabled{box-shadow:none}
+.ekle{border-radius:18px}
+.kapiSec button{border-radius:18px}
+@media (max-width:699px){
+ .bolum{gap:6px;padding:12px 10px}
+ .bolum img.ic3{width:68%}
+ .bolum b{font-size:clamp(17px,4.7vw,21px)}
+ .bolum.genis img.ic3{width:52px;max-width:52px}
+ .bolum.genis b{font-size:18px}
+}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+ .bolum img.ic3{width:56%;max-width:140px}
+ .bolum:hover img.ic3{transform:translateY(-4px) scale(1.05)}
+ #v-vardiya .bolum img.ic3{width:62%}
+ .btn.ana:hover{filter:brightness(1.12)}
+ .btn:not(.ana):hover{box-shadow:0 4px 12px rgba(11,31,75,.12)}
+}
 </style>
 </head>
 <body>
@@ -544,11 +572,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   <div class="yedekUyari" id="kartRaporUyari" hidden><span>📋 Pazar akşamı: haftalık kart raporu amirlere henüz gönderilmedi.</span><button type="button" id="kartRaporUyariBtn">Gönder</button></div>
   <div class="bolumler">
    <button class="bolum" type="button" data-git="kart">
-    <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
-     <ellipse cx="48" cy="74" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/>
-     <g transform="rotate(-12 34 40)"><rect x="18" y="12" width="36" height="52" rx="6" fill="#fff" stroke="#c7cfe3"/><rect x="18" y="12" width="36" height="13" rx="6" fill="#3b6fe0"/></g>
-     <g transform="rotate(10 60 40)"><rect x="42" y="12" width="36" height="52" rx="6" fill="#fff" stroke="#c7cfe3"/><rect x="42" y="12" width="36" height="13" rx="6" fill="#e0115f"/><circle cx="60" cy="38" r="7" fill="#dfe5f3"/><rect x="50" y="50" width="20" height="4" rx="2" fill="#c7cfe3"/></g>
-    </svg>
+    <img class="ic3" src="ikon/kart.webp" width="160" height="160" alt="" decoding="async">
     <div><b>Kart Takip Tablosu</b><span>A Kapı · B Kapı</span></div>
    </button>
    <button class="bolum" type="button" data-git="anahtar" hidden>
@@ -564,81 +588,27 @@ button,.btn,[data-git],label.btn{cursor:pointer}
     <div><b>Anahtar Teslim Defteri</b><span>Verilen / İade Alınan</span></div>
    </button>
    <button class="bolum" type="button" data-git="arac">
-    <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
-     <ellipse cx="50" cy="75" rx="42" ry="4" fill="#0b1f4b" opacity=".12"/>
-     <rect x="8" y="30" width="8" height="44" rx="2" style="fill:var(--ev)"/>
-     <g transform="rotate(-16 12 34)"><rect x="12" y="30" width="62" height="7" rx="3.5" fill="#fff" stroke="#c7cfe3"/><path d="M22 30h7v7h-7zM38 30h7v7h-7zM54 30h7v7h-7z" fill="#e0115f"/></g>
-     <circle cx="12" cy="34" r="5" fill="#e0115f"/>
-     <path d="M34 58l6-12c1-2 3-3 5-3h24c2 0 4 1 5 3l6 12v12H34z" fill="#3b6fe0"/>
-     <path d="M43 47h11v9H39zM58 47h11l4 9H58z" fill="#dfe5f3"/>
-     <rect x="34" y="58" width="46" height="10" rx="2" fill="#2f5bc4"/>
-     <rect x="51" y="61" width="12" height="4" rx="1" fill="#fff"/>
-     <circle cx="43" cy="70" r="5" fill="#1d2433"/><circle cx="71" cy="70" r="5" fill="#1d2433"/>
-    </svg>
+    <img class="ic3" src="ikon/arac.webp" width="160" height="160" alt="" decoding="async">
     <div><b>Personel Araçları</b><span>Gözcü-1 · Günlük Tablo</span></div>
    </button>
    <button class="bolum" type="button" data-git="bildirim">
-    <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
-     <ellipse cx="48" cy="75" rx="36" ry="4" fill="#0b1f4b" opacity=".12"/>
-     <rect x="8" y="34" width="46" height="26" rx="4" style="fill:var(--ev)"/><path d="M54 40h14l9 10v10H54z" fill="#3b6fe0"/><rect x="59" y="43" width="9" height="7" rx="1.5" fill="#dfe5f3"/>
-     <circle cx="22" cy="62" r="6" fill="#0b1f4b"/><circle cx="22" cy="62" r="2.4" fill="#dfe5f3"/><circle cx="66" cy="62" r="6" fill="#0b1f4b"/><circle cx="66" cy="62" r="2.4" fill="#dfe5f3"/>
-     <rect x="46" y="4" width="40" height="28" rx="8" fill="#25d366"/><path d="M54 32l-2 8 9-8z" fill="#25d366"/>
-     <rect x="55" y="11" width="22" height="15" rx="3" fill="#fff"/><circle cx="66" cy="18.5" r="4.2" fill="#25d366"/><circle cx="66" cy="18.5" r="2" fill="#fff"/><rect x="58" y="9" width="6" height="3" rx="1" fill="#fff"/>
-    </svg>
+    <img class="ic3" src="ikon/bildirim.webp" width="160" height="160" alt="" decoding="async">
     <div><b>Araç Bildirimi</b><span>Fotoğraf + WhatsApp</span></div>
    </button>
    <button class="bolum" type="button" data-git="giris">
-    <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
-     <ellipse cx="50" cy="75" rx="42" ry="4" fill="#0b1f4b" opacity=".12"/>
-     <!-- yapı iskeleti -->
-     <g style="stroke:var(--ev)" stroke-width="3" fill="none" stroke-linecap="round">
-      <path d="M50 74V36M84 74V36M50 36h34M50 48h34M50 61h34"/>
-      <path d="M50 48l17 13M67 48l17 13M50 36l17 12" stroke-width="1.6" opacity=".55"/>
-     </g>
-     <rect x="52" y="63" width="30" height="11" rx="1" style="fill:var(--ev)"/>
-     <rect x="55" y="66" width="7" height="5" rx="1" fill="#dfe5f3"/><rect x="66" y="66" width="7" height="5" rx="1" fill="#dfe5f3"/>
-     <!-- vinç -->
-     <g stroke="#f0a92e" stroke-width="2.4" fill="none" stroke-linejoin="round">
-      <path d="M20 74V14M28 74V14M20 14h8"/>
-      <path d="M20 22l8 8M28 30l-8 8M20 38l8 8M28 46l-8 8M20 54l8 8M28 62l-8 8"/>
-      <path d="M8 14h80M14 8h68" stroke-width="2"/>
-      <path d="M24 4v10M24 4 8 14M24 4l58 4M40 8v6M56 8v6M72 8v6" stroke-width="1.6"/>
-     </g>
-     <rect x="6" y="14" width="10" height="8" rx="1.5" fill="#5a6784"/>
-     <path d="M70 14v14" stroke="#6b7896" stroke-width="1.6"/>
-     <path d="M67 28h6l-3 4z" fill="#6b7896"/>
-     <rect x="62" y="32" width="16" height="6" rx="1" fill="#e0115f"/>
-     <rect x="16" y="72" width="16" height="4" rx="1" fill="#5a6784"/>
-    </svg>
+    <img class="ic3" src="ikon/taseron.webp" width="160" height="160" alt="" decoding="async">
     <div><b>Taşeron Firmalar</b><span>Giriş - Çıkış · Rehber</span></div>
    </button>
    <button class="bolum" type="button" data-git="personel">
-    <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
-     <ellipse cx="46" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/>
-     <rect x="18" y="6" width="50" height="66" rx="6" style="fill:var(--ev)"/>
-     <rect x="64" y="14" width="8" height="12" rx="2" fill="#e0115f"/><rect x="64" y="30" width="8" height="12" rx="2" fill="#3b6fe0"/><rect x="64" y="46" width="8" height="12" rx="2" fill="#f0a92e"/>
-     <rect x="24" y="12" width="38" height="54" rx="3" fill="#fff"/>
-     <circle cx="43" cy="30" r="8" fill="#c7cfe3"/><path d="M30 50c2-8 8-11 13-11s11 3 13 11z" fill="#c7cfe3"/>
-     <rect x="30" y="56" width="26" height="4" rx="2" fill="#dfe5f3"/>
-     <circle cx="70" cy="60" r="13" fill="#0f8a5f"/>
-     <path d="M65 56.5a9 9 0 0 0 4 4l1.3-1.3c.2-.2.4-.2.6-.1.7.2 1.4.4 2.2.4.3 0 .6.3.6.6v2c0 .4-.3.6-.6.6A10.2 10.2 0 0 1 63 52.6c0-.3.3-.6.6-.6h2.1c.3 0 .6.3.6.6 0 .8.1 1.5.4 2.2 0 .2 0 .4-.1.6z" fill="#fff" transform="translate(0.5 1.5)"/>
-    </svg>
+    <img class="ic3" src="ikon/rehber.webp" width="160" height="160" alt="" decoding="async">
     <div><b>Personel Telefonları</b><span>Rehber</span></div>
    </button>
    <button class="bolum" type="button" data-git="malzeme">
-    <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
-     <ellipse cx="48" cy="75" rx="42" ry="4" fill="#0b1f4b" opacity=".12"/>
-     <rect x="6" y="22" width="52" height="40" rx="4" style="fill:var(--ev)"/>
-     <path d="M58 34h16l12 14v14H58z" fill="#3b6fe0"/><path d="M63 38h10l8 10H63z" fill="#dfe5f3"/>
-     <rect x="14" y="30" width="16" height="13" rx="1.5" fill="#f0a92e"/><rect x="34" y="30" width="16" height="13" rx="1.5" fill="#f0a92e"/><rect x="24" y="45" width="16" height="12" rx="1.5" fill="#e8a32a"/>
-     <path d="M22 30v13M42 30v13M32 45v12" stroke="#c98612" stroke-width="1.6"/>
-     <circle cx="20" cy="66" r="7" fill="#1d2433"/><circle cx="20" cy="66" r="3" fill="#c7cfe3"/><circle cx="72" cy="66" r="7" fill="#1d2433"/><circle cx="72" cy="66" r="3" fill="#c7cfe3"/>
-     <circle cx="82" cy="16" r="11" fill="#0f8a5f"/><path d="M77 13h10M84 10l3 3-3 3M87 19H77M80 16l-3 3 3 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+    <img class="ic3" src="ikon/malzeme.webp" width="160" height="160" alt="" decoding="async">
     <div><b>Malzeme Giriş - Çıkış</b><span>Gelen · Giden Araçlar</span></div>
    </button>
   </div>
-  <button class="bolum genis" id="vardiyaBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="16" r="7" fill="#3b6fe0"/><path d="M4 38c1-8 7-12 13-12s12 4 13 12z" fill="#3b6fe0"/><circle cx="33" cy="18" r="6" fill="#f0a92e"/><path d="M24 38c1-7 5-10 9-10s9 3 10 10z" fill="#f0a92e"/></svg><div><b>Vardiya İşlemleri</b><span>Devriye · Görevliler · Yedekleme</span></div><i aria-hidden="true">›</i></button>
+  <button class="bolum genis" id="vardiyaBtn" type="button"><img class="ic3" src="ikon/vardiya.webp" width="160" height="160" alt="" decoding="async"><div><b>Vardiya İşlemleri</b><span>Devriye · Görevliler · Yedekleme</span></div><i aria-hidden="true">›</i></button>
   <section class="ozetK" id="ozetKart" aria-label="Anlık özet">
    <div class="ozetK-bas"><h2>Anlık Özet</h2><small id="oz-saat"></small></div>
    <div class="oz-grid" id="oz-grid"></div>
@@ -650,8 +620,8 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  </section>
  <section class="view" id="v-devriye" hidden>
   <div class="bolumler" style="margin-top:64px">
-   <button class="bolum genis" type="button" data-dvsec="16" style="margin-top:0;grid-column:1/-1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#3b6fe0"/><path d="M24 12v12l8 5" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg><div><b>16:00 / 00:00 Vardiyası</b><span>21:00 · 23:00 devriyeleri</span></div><i aria-hidden="true">›</i></button>
-   <button class="bolum genis" type="button" data-dvsec="00" style="margin-top:0;grid-column:1/-1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#0b1f4b"/><path d="M24 12v12l8 5" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg><div><b>00:00 / 08:00 Vardiyası</b><span>01:00 · 03:00 · 05:00 · 07:00 devriyeleri</span></div><i aria-hidden="true">›</i></button>
+   <button class="bolum genis" type="button" data-dvsec="16" style="margin-top:0;grid-column:1/-1"><img class="ic3" src="ikon/aksam.webp" width="160" height="160" alt="" decoding="async"><div><b>16:00 / 00:00 Vardiyası</b><span>21:00 · 23:00 devriyeleri</span></div><i aria-hidden="true">›</i></button>
+   <button class="bolum genis" type="button" data-dvsec="00" style="margin-top:0;grid-column:1/-1"><img class="ic3" src="ikon/gece.webp" width="160" height="160" alt="" decoding="async"><div><b>00:00 / 08:00 Vardiyası</b><span>01:00 · 03:00 · 05:00 · 07:00 devriyeleri</span></div><i aria-hidden="true">›</i></button>
   </div>
   <p class="not" style="margin-top:14px">08:00 / 16:00 vardiyasında devriye yoktur.</p>
  </section>
@@ -669,12 +639,12 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  </section>
  <section class="view" id="v-vardiya" hidden>
   <div class="bolumler">
-   <button class="bolum" id="devriyeBtn" type="button"><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><path d="M12 14l22-6 28 8 22-6v56l-22 6-28-8-22 6z" style="fill:var(--ev)"/><path d="M16 17l18-5 28 8 18-5v48l-18 5-28-8-18 5z" fill="#fff"/><path d="M22 58c8-2 8-14 18-16s12 10 22 6 6-16 12-20" stroke="#3b6fe0" stroke-width="2.6" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/><circle cx="22" cy="58" r="4" fill="#0f8a5f"/><path d="M74 14a9 9 0 0 1 9 9c0 7-9 16-9 16s-9-9-9-16a9 9 0 0 1 9-9z" fill="#e0115f"/><circle cx="74" cy="23" r="3.5" fill="#fff"/></svg><div><b>Devriye</b><span>Devriye Durumu</span></div></button>
-   <button class="bolum" id="gorevliDuzenle" type="button"><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><circle cx="34" cy="24" r="11" fill="#3b6fe0"/><path d="M14 66c1-15 10-23 20-23s19 8 20 23z" fill="#3b6fe0"/><circle cx="62" cy="28" r="9" fill="#f0a92e"/><path d="M46 66c1-12 8-18 16-18s15 6 16 18z" fill="#f0a92e"/><circle cx="74" cy="56" r="12" fill="#0f8a5f"/><path d="M74 49v7l4 3" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><div><b>Görevliler</b><span>Vardiya Durumu</span></div></button>
+   <button class="bolum" id="devriyeBtn" type="button"><img class="ic3" src="ikon/devriye.webp" width="160" height="160" alt="" decoding="async"><div><b>Devriye</b><span>Devriye Durumu</span></div></button>
+   <button class="bolum" id="gorevliDuzenle" type="button"><img class="ic3" src="ikon/gorevliler.webp" width="160" height="160" alt="" decoding="async"><div><b>Görevliler</b><span>Vardiya Durumu</span></div></button>
    <button class="bolum" id="kartRaporBtn" type="button" hidden><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><rect x="22" y="8" width="52" height="64" rx="6" style="fill:var(--ev)"/><rect x="28" y="16" width="40" height="50" rx="3" fill="#fff"/><rect x="36" y="4" width="24" height="10" rx="3" fill="#5a6784"/><rect x="34" y="44" width="7" height="16" rx="1.5" fill="#3b6fe0"/><rect x="45" y="34" width="7" height="26" rx="1.5" fill="#e0115f"/><rect x="56" y="26" width="7" height="34" rx="1.5" fill="#f0a92e"/><rect x="34" y="22" width="16" height="3" rx="1.5" fill="#dfe5f3"/></svg><div><b>Haftalık Rapor</b><span>Kart · Anahtar</span></div></button>
-   <button class="bolum" id="kullanicilarBtn" type="button" hidden><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><circle cx="38" cy="24" r="12" fill="#3b6fe0"/><path d="M14 68c1-16 11-25 24-25s23 9 24 25z" fill="#3b6fe0"/><circle cx="68" cy="50" r="9" fill="none" stroke="#f0a92e" stroke-width="5"/><path d="M75 56l9 9M80 61l-4 4M84 65l-4 4" stroke="#f0a92e" stroke-width="5" stroke-linecap="round"/></svg><div><b>Kullanıcılar</b><span>Hesap Aç · Kapat</span></div></button>
-   <button class="bolum" id="sifreDegis" type="button" hidden><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><path d="M34 34V24a14 14 0 0 1 28 0v10" stroke="#5a6784" stroke-width="7" fill="none"/><rect x="24" y="32" width="48" height="38" rx="7" fill="#f0a92e"/><circle cx="48" cy="48" r="6" style="fill:var(--ev)"/><rect x="45.5" y="50" width="5" height="11" rx="2" style="fill:var(--ev)"/></svg><div><b>Şifre Değiştir</b><span>Kendi Şifren</span></div></button>
-   <button class="bolum" id="yedekBtn" type="button"><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><ellipse cx="44" cy="16" rx="24" ry="8" fill="#3b6fe0"/><path d="M20 16v40c0 4 11 8 24 8s24-4 24-8V16c0 4-11 8-24 8s-24-4-24-8z" style="fill:var(--ev)"/><path d="M20 32c0 4 11 8 24 8s24-4 24-8M20 46c0 4 11 8 24 8s24-4 24-8" stroke="#3b6fe0" stroke-width="2.4" fill="none"/><circle cx="70" cy="56" r="13" fill="#0f8a5f"/><path d="M70 49v13M64 56l6 6 6-6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Yedekleme</b><span>Yedek Al · Geri Yükle</span></div></button>
+   <button class="bolum" id="kullanicilarBtn" type="button" hidden><img class="ic3" src="ikon/kullanicilar.webp" width="160" height="160" alt="" decoding="async"><div><b>Kullanıcılar</b><span>Hesap Aç · Kapat</span></div></button>
+   <button class="bolum" id="sifreDegis" type="button" hidden><img class="ic3" src="ikon/sifre.webp" width="160" height="160" alt="" decoding="async"><div><b>Şifre Değiştir</b><span>Kendi Şifren</span></div></button>
+   <button class="bolum" id="yedekBtn" type="button"><img class="ic3" src="ikon/yedek.webp" width="160" height="160" alt="" decoding="async"><div><b>Yedekleme</b><span>Yedek Al · Geri Yükle</span></div></button>
   </div>
  </section>
 
@@ -3961,7 +3931,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-19i';
+ const SURUM='2026-12-19j';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
