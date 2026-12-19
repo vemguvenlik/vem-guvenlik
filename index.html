@@ -548,6 +548,57 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  .btn.ana:hover{filter:brightness(1.12)}
  .btn:not(.ana):hover{box-shadow:0 4px 12px rgba(11,31,75,.12)}
 }
+
+.vs-izgara>.vs-k:first-child{grid-column:1/-1}
+.vs-oz-form{display:block;width:100%;margin:6px 0 16px;min-height:52px;font-size:16.5px}
+.gf-onizle img{max-width:420px;margin:0 auto;display:block}
+.vs-kayit{display:flex;gap:8px;margin-top:16px}.vs-kayit .btn{margin:0;min-height:56px;font-size:17px}.vs-kayit #vs-kaydet{flex:1}.vs-kayit #vs-vazgec{flex:0 0 auto}
+.vs-kayit #vs-kaydet:disabled{opacity:1;background:var(--soft);color:var(--ok);border-color:var(--line);box-shadow:none}
+.vs-kayit.kirli{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5}
+.vs-oz{display:block;width:100%;margin-top:18px;border-radius:20px;overflow:hidden;background:var(--cell);border:1px solid var(--line);box-shadow:var(--sh)}.vs-oz.bitti{opacity:.72}
+.vs-oz-bas div{flex-direction:row!important;align-items:flex-start;justify-content:space-between;gap:10px}.vs-oz-bas b{flex:1;min-width:0}.vs-oz-bas em{flex:none;font-style:normal;font-weight:800;font-size:12.5px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.18);white-space:nowrap}.vs-oz.simdi .vs-oz-bas em{background:#2fbf86;color:#062b1d}
+.vs-oz-bas{display:block;width:100%;text-align:left;font:inherit;cursor:pointer;border:0;background:linear-gradient(100deg,#0b1f4b,#24408f);color:#fff;padding:16px 18px 14px;border-bottom:4px solid #e0115f}.vs-oz:not(.acik) .vs-oz-bas{border-bottom-color:transparent}
+.vs-oz-bas small{display:flex!important;justify-content:space-between;align-items:center;gap:8px}.vs-oz-bas small i{font-style:normal;font-size:22px;line-height:1;transition:transform .2s;opacity:.9}.vs-oz.acik .vs-oz-bas small i{transform:rotate(90deg)}.vs-oz-l[hidden]{display:none}
+.vs-oz-bas div{display:flex}.vs-oz-bas b{font:800 17.5px "Red Hat Display",system-ui,sans-serif}.vs-oz-bas span{font-weight:700;font-size:15px;opacity:.95}.vs-oz-bas small{display:block;margin-top:6px;font-size:12.5px;opacity:.85}
+.vs-oz-l{padding:4px 16px}
+.vs-oz-s{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.vs-oz-s:last-child{border-bottom:0}
+.vs-oz-a{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--muted);font-size:14.5px;flex:none}.vs-oz-a i{width:11px;height:11px;border-radius:3px}
+.vs-oz-k{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;min-width:0}.vs-oz-k b{display:block;font:800 16px "Red Hat Display",system-ui,sans-serif}.vs-oz-k small{display:block;color:var(--acc);font-weight:700;font-size:12px}
+.vs-oz-bos{color:var(--muted);font-weight:700}
+.vs-oz-yok{margin:16px 18px 4px;color:var(--muted)}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){#v-vsec #vs-ozet{max-width:760px}}
+.ku-vard{display:flex;align-items:center;gap:7px;margin:8px 0 0 51px;font-size:13px;font-weight:700;color:var(--ok)}.ku-vard i{width:8px;height:8px;border-radius:50%;background:#2fbf86;box-shadow:0 0 0 3px rgba(47,191,134,.25)}
+/* ---- Vardiya Seçimi ---- */
+.vs-izgara{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+.vs-k{margin:0!important;padding:14px 16px 16px}
+.vs-ust{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.vs-ust i{width:12px;height:12px;border-radius:4px;flex:none}
+.vs-ust b{font:800 20px "Red Hat Display",system-ui,sans-serif;flex:1}
+.vs-say{font:700 12.5px "Red Hat Text",system-ui,sans-serif;color:var(--muted);background:var(--bg);border-radius:8px;padding:3px 9px;white-space:nowrap}
+.vs-say.dolu{color:#fff;background:var(--acc)}
+.vs-kisiler{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.vs-kisiler li{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px 8px 8px 12px}
+.vs-kisiler li div{flex:1;min-width:0;line-height:1.25}
+.vs-kisiler li b{display:block;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs-kisiler li small{color:var(--acc);font-weight:700;font-size:12px}
+.vs-kisiler li em{display:block;font-style:normal;color:var(--warn);font-size:12px;font-weight:600}
+.vs-kisiler li button{width:38px;height:38px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--cell);color:var(--acc);font:700 16px system-ui;cursor:pointer}
+.vs-bos{color:var(--muted);font-size:14px;margin:0 0 10px}
+.vs-k select{width:100%;min-height:46px;border-radius:12px;border:1px dashed var(--line);background:var(--cell);color:var(--ink);font:600 15px "Red Hat Text",system-ui,sans-serif;padding:0 12px}
+.vs-dolu{color:var(--muted);font-size:13px;margin:0}
+.vs-bitis{position:relative;height:6px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:14px}
+.vs-bitis i{position:absolute;inset:0;background:var(--c2);transform-origin:left;animation:vsAkis 8s linear forwards}
+@keyframes vsAkis{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.vs-mesaj{font:700 19px/1.45 "Red Hat Display",system-ui,sans-serif;margin:4px 0 0;text-wrap:pretty}
+@media (min-width:700px){.vs-izgara{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+ .vs-izgara{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #v-vardiya .bolumler{display:flex!important;gap:14px}
+ #v-vardiya .bolumler>.bolum{flex:1 1 0}
+ #v-vardiya .bolumler>.bolum[hidden]{display:none}
+ #v-vardiya .bolum b{font-size:19px;white-space:nowrap}
+ #v-vsec .bolumler,#v-devriye .bolumler{max-width:760px}
+}
 </style>
 </head>
 <body>
@@ -608,7 +659,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
     <div><b>Malzeme Giriş - Çıkış</b><span>Gelen · Giden Araçlar</span></div>
    </button>
   </div>
-  <button class="bolum genis" id="vardiyaBtn" type="button"><img class="ic3" src="ikon/vardiya.webp" width="160" height="160" alt="" decoding="async"><div><b>Vardiya İşlemleri</b><span>Devriye · Görevliler · Yedekleme</span></div><i aria-hidden="true">›</i></button>
+  <button class="bolum genis" id="vardiyaBtn" type="button"><img class="ic3" src="ikon/vardiya.webp" width="160" height="160" alt="" decoding="async"><div><b>Vardiya İşlemleri</b><span>Vardiya Seçimi · Devriye · Yedekleme</span></div><i aria-hidden="true">›</i></button>
   <section class="ozetK" id="ozetKart" aria-label="Anlık özet">
    <div class="ozetK-bas"><h2>Anlık Özet</h2><small id="oz-saat"></small></div>
    <div class="oz-grid" id="oz-grid"></div>
@@ -631,6 +682,23 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   <button class="btn dv-gonder" id="dv-gonder" type="button">📷 WhatsApp ile Resim Gönder</button>
   <p class="not" id="dv-not" style="margin-top:8px"></p>
  </section>
+<section class="view" id="v-vsec" hidden>
+  <div class="bolumler" style="margin-top:64px">
+   <button class="bolum genis" type="button" data-vssec="08" style="margin-top:0;grid-column:1/-1"><img class="ic3" src="ikon/aksam.webp" width="160" height="160" alt="" decoding="async"><div><b>08:00 / 16:00 Vardiyası</b><span>Kapı ve gözcü dağılımı</span></div><i aria-hidden="true">›</i></button>
+   <button class="bolum genis" type="button" data-vssec="16" style="margin-top:0;grid-column:1/-1"><img class="ic3" src="ikon/gunbatimi.webp" width="160" height="160" alt="" decoding="async"><div><b>16:00 / 00:00 Vardiyası</b><span>Kapı ve gözcü dağılımı</span></div><i aria-hidden="true">›</i></button>
+   <button class="bolum genis" type="button" data-vssec="00" style="margin-top:0;grid-column:1/-1"><img class="ic3" src="ikon/gece.webp" width="160" height="160" alt="" decoding="async"><div><b>00:00 / 08:00 Vardiyası</b><span>Kapı ve gözcü dağılımı</span></div><i aria-hidden="true">›</i></button>
+  </div>
+  <p class="not" style="margin-top:14px">Vardiyası biten kişinin uygulamadan çıkışı, vardiya bitiminden 10 dakika sonra otomatik yapılır.</p>
+  <div id="vs-ozet"></div>
+ </section>
+ <section class="view" id="v-vsplan" hidden>
+  <div style="margin-top:52px"></div>
+  <div class="tg-gun"><button type="button" class="tg-ok" id="vs-gunGeri" aria-label="Önceki gün">‹</button><label class="tg-gunMetin"><span id="vs-gunMetin"></span><input type="date" id="vs-gunSec" aria-label="Tarih seç"></label><button type="button" class="tg-ok" id="vs-gunIleri" aria-label="Sonraki gün">›</button><button type="button" class="tg-bugunB" id="vs-bugun" hidden>Bugün</button></div>
+  <p class="not" id="vs-aralik" style="margin:8px 2px 0"></p>
+  <div class="vs-izgara" id="vs-liste"></div>
+  <div class="vs-kayit"><button class="btn ana" id="vs-kaydet" type="button" disabled>✓ Kaydedildi</button><button class="btn" id="vs-vazgec" type="button" hidden>Vazgeç</button></div>
+  <p class="not" id="vs-not" style="margin-top:10px"></p>
+ </section>
  <section class="view" id="v-kullanicilar" hidden>
   <div style="margin-top:52px"></div>
   <button class="btn ana" id="ku-yeni" type="button" style="width:100%">+ Yeni Kullanıcı</button>
@@ -639,12 +707,13 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  </section>
  <section class="view" id="v-vardiya" hidden>
   <div class="bolumler">
-   <button class="bolum" id="devriyeBtn" type="button"><img class="ic3" src="ikon/devriye.webp" width="160" height="160" alt="" decoding="async"><div><b>Devriye</b><span>Devriye Durumu</span></div></button>
-   <button class="bolum" id="gorevliDuzenle" type="button"><img class="ic3" src="ikon/gorevliler.webp" width="160" height="160" alt="" decoding="async"><div><b>Görevliler</b><span>Vardiya Durumu</span></div></button>
-   <button class="bolum" id="kartRaporBtn" type="button" hidden><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><rect x="22" y="8" width="52" height="64" rx="6" style="fill:var(--ev)"/><rect x="28" y="16" width="40" height="50" rx="3" fill="#fff"/><rect x="36" y="4" width="24" height="10" rx="3" fill="#5a6784"/><rect x="34" y="44" width="7" height="16" rx="1.5" fill="#3b6fe0"/><rect x="45" y="34" width="7" height="26" rx="1.5" fill="#e0115f"/><rect x="56" y="26" width="7" height="34" rx="1.5" fill="#f0a92e"/><rect x="34" y="22" width="16" height="3" rx="1.5" fill="#dfe5f3"/></svg><div><b>Haftalık Rapor</b><span>Kart · Anahtar</span></div></button>
    <button class="bolum" id="kullanicilarBtn" type="button" hidden><img class="ic3" src="ikon/kullanicilar.webp" width="160" height="160" alt="" decoding="async"><div><b>Kullanıcılar</b><span>Hesap Aç · Kapat</span></div></button>
+   <button class="bolum" id="gorevliDuzenle" type="button" hidden><img class="ic3" src="ikon/gorevliler.webp" width="160" height="160" alt="" decoding="async"><div><b>Görevliler</b><span>Vardiya Durumu</span></div></button>
+   <button class="bolum" id="vsecBtn" type="button"><img class="ic3" src="ikon/vardiya.webp" width="160" height="160" alt="" decoding="async"><div><b>Vardiya Seçimi</b><span>Kapı · Gözcü Dağılımı</span></div></button>
+   <button class="bolum" id="devriyeBtn" type="button"><img class="ic3" src="ikon/devriye.webp" width="160" height="160" alt="" decoding="async"><div><b>Devriye</b><span>Devriye Durumu</span></div></button>
    <button class="bolum" id="sifreDegis" type="button" hidden><img class="ic3" src="ikon/sifre.webp" width="160" height="160" alt="" decoding="async"><div><b>Şifre Değiştir</b><span>Kendi Şifren</span></div></button>
    <button class="bolum" id="yedekBtn" type="button"><img class="ic3" src="ikon/yedek.webp" width="160" height="160" alt="" decoding="async"><div><b>Yedekleme</b><span>Yedek Al · Geri Yükle</span></div></button>
+   <button class="bolum" id="kartRaporBtn" type="button" hidden><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><rect x="22" y="8" width="52" height="64" rx="6" style="fill:var(--ev)"/><rect x="28" y="16" width="40" height="50" rx="3" fill="#fff"/><rect x="36" y="4" width="24" height="10" rx="3" fill="#5a6784"/><rect x="34" y="44" width="7" height="16" rx="1.5" fill="#3b6fe0"/><rect x="45" y="34" width="7" height="26" rx="1.5" fill="#e0115f"/><rect x="56" y="26" width="7" height="34" rx="1.5" fill="#f0a92e"/><rect x="34" y="22" width="16" height="3" rx="1.5" fill="#dfe5f3"/></svg><div><b>Haftalık Rapor</b><span>Kart · Anahtar</span></div></button>
   </div>
  </section>
 
@@ -2374,6 +2443,202 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   catch(e){if(!(e&&e.name==='AbortError'))$('dv-not').textContent='Resim hazırlanamadı, tekrar dene.'}
  });
 
+ // ---------- Vardiya Seçimi (kapı/gözcü dağılımı, ortak kayıt) + vardiya bitince otomatik çıkış ----------
+ const VS={'08':{ad:'08:00 / 16:00 Vardiyası',kisa:'08:00/16:00',bas:8,bit:16},'16':{ad:'16:00 / 00:00 Vardiyası',kisa:'16:00/00:00',bas:16,bit:24},'00':{ad:'00:00 / 08:00 Vardiyası',kisa:'00:00/08:00',bas:0,bit:8}};
+ const VS_NOKTA=[['AM','Vardiya Amiri','#94a3b8'],['A','A Kapı','#3b6fe0'],['B','B Kapı','#e0115f'],['C','C Kapı','#11895f'],['D','D Kapı','#f0a92e'],['G1','Gözcü-1','#7c5cd6'],['G2','Gözcü-2','#0ea5b7']];
+ const VS_MAX=5,VS_PAY=10*60e3;
+ const vsAdN=a=>trKucuk(String(a||'').trim().replace(/\s+/g,' '));
+ const vsGunTarih=g=>{const [y,m,d]=g.split('-').map(Number);return new Date(y,m-1,d)};
+ const vsGunKay=(g,n)=>{const d=vsGunTarih(g);d.setDate(d.getDate()+n);return gunAnahtar(d)};
+ const vsVarsayilan=k=>gunAnahtar(dvTarih(k==='00'?'00':'x'));
+ const vsBitis=(g,k)=>{const d=vsGunTarih(g);d.setHours(VS[k].bit,0,0,0);return d.getTime()}; // bit=24 → ertesi gün 00:00
+ const vsSonraki=(g,k)=>k==='08'?[g,'16']:k==='16'?[vsGunKay(g,1),'00']:[g,'08'];
+ const vsSt={}; // gun → {d:{s08:{A:[]..},..}|null, iptal}
+ let vsKod='08',vsGun=gunAnahtar(new Date()),vsIzlenen='';
+ const vsVeri=g=>(vsSt[g]&&vsSt[g].d)||null;
+ const vsListe=(g,k,n)=>{const d=vsVeri(g),v=d&&d['s'+k]&&d['s'+k][n];return Array.isArray(v)?v:[]};
+ const vsIcinde=(g,k,ad)=>{const q=vsAdN(ad);return !!q&&VS_NOKTA.some(([n])=>vsListe(g,k,n).some(x=>vsAdN(x)===q))};
+ const vsYerel=g=>'gn-vsec-'+g;
+ const vsAbone=g=>{
+  if(!vsSt[g]){let d=null;try{d=JSON.parse(localStorage.getItem(vsYerel(g))||'null')}catch(e){}vsSt[g]={d,iptal:null}}
+  const st=vsSt[g];if(st.iptal||!db)return;
+  st.iptal=db.doc('vardiyaPlan/'+g).onSnapshot(sn=>{
+   if(sn.exists){st.d=kopya(sn.data());try{localStorage.setItem(vsYerel(g),JSON.stringify(st.d))}catch(e){}}
+   else if(!sn.metadata.fromCache){st.d=null}
+   if(!$('v-vsplan').hidden&&g===vsGun)vsCiz();
+   vsOzetCiz();vsKontrol();
+  },()=>{st.iptal=null;setTimeout(()=>{if(vsGerekli().includes(g)||g===vsIzlenen)vsAbone(g)},3000+Math.random()*2000)});
+ };
+ const vsGerekli=()=>{const b=gunAnahtar(new Date());return [b,vsGunKay(b,-1),vsGunKay(b,1)]};
+ const vsBirak=()=>{vsIzlenen='';Object.keys(vsSt).forEach(g=>{if(!vsGerekli().includes(g)&&vsSt[g].iptal){vsSt[g].iptal();vsSt[g].iptal=null}})};
+ const vsHazirla=()=>{vsGerekli().forEach(vsAbone);Object.keys(vsSt).forEach(g=>{if(!vsGerekli().includes(g)&&g!==vsIzlenen&&vsSt[g].iptal){vsSt[g].iptal();vsSt[g].iptal=null}})};
+ const vsGoster=()=>{vsIzlenen=vsGun;vsAbone(vsGun);vsHazirla();vsCiz()};
+ const vsCiz=()=>{
+  const k=vsKod,g=vsGun,bas=vsGunTarih(g),vb=vsVarsayilan(k);
+  $('vs-gunMetin').textContent=dvTarihYaz(bas,false)+(g===vb?' · '+(k==='00'?'Bu Gece':'Bugün'):'');$('vs-gunSec').value=g;$('vs-bugun').hidden=g===vb;
+  const bitT=new Date(vsBitis(g,k));
+  $('vs-aralik').textContent=gunYaz(g)+' '+iki(VS[k].bas)+':00 – '+gunYaz(gunAnahtar(bitT))+' '+iki(bitT.getHours())+':00 · Her noktaya en fazla '+VS_MAX+' kişi. Bir kişi aynı vardiyada tek noktada olabilir.';
+  const kisiler=dvGorevliler(),kul=new Set(VS_NOKTA.flatMap(([n])=>vsGor(n).map(vsAdN)));
+  const gorevliAd=new Set((veri.gorevliler||[]).map(x=>vsAdN(x.ad)));
+  const bosK=kisiler.filter(x=>!kul.has(vsAdN(x.ad))),g1=bosK.filter(x=>x.g===1),g2=bosK.filter(x=>x.g===2);
+  const op=x=>'<option value="'+esc(x.ad)+'">'+esc(x.ad)+'</option>';
+  const sec=n=>'<select data-vsek="'+n+'" aria-label="'+n+' kişi ekle"><option value="">+ Kişi ekle</option>'+(g1.length?'<optgroup label="Güvenlik Görevlileri">'+g1.map(op).join('')+'</optgroup>':'')+(g2.length?'<optgroup label="Vardiya Amirleri">'+g2.map(op).join('')+'</optgroup>':'')+'</select>';
+  $('vs-liste').innerHTML=VS_NOKTA.map(([n,ad,r])=>{const l=vsGor(n);
+   return '<div class="kutu vs-k"><div class="vs-ust"><i style="background:'+r+'"></i><b>'+ad+'</b><span class="vs-say'+(l.length>=VS_MAX?' dolu':'')+'">'+l.length+' / '+VS_MAX+'</span></div>'+
+    (l.length?'<ul class="vs-kisiler">'+l.map(a=>{const p=dvPoz(a);return '<li><div><b>'+esc(a)+'</b>'+(p?'<small>'+esc(p)+'</small>':'')+(yonetici&&!gorevliAd.has(vsAdN(a))?'<em>Görevliler listesinde yok; otomatik çıkış bu isim için çalışmaz.</em>':'')+'</div><button type="button" data-vssil="'+n+'" data-ad="'+esc(a)+'" aria-label="'+esc(a)+' çıkar">✕</button></li>'}).join('')+'</ul>':'<p class="vs-bos">Henüz kimse seçilmedi.</p>')+
+    (l.length>=VS_MAX?'<p class="vs-dolu">Bu noktaya en fazla '+VS_MAX+' kişi seçilebilir.</p>':bosK.length?sec(n):'<p class="vs-dolu">'+(kisiler.length?'Seçilebilecek başka kişi kalmadı.':'Personel Telefonları\'nda pozisyonu "Güvenlik Görevlisi" veya "Vardiya Amiri" olan kimse yok.')+'</p>')+'</div>'}).join('');
+  const kirli=vsKirli();$('vs-kaydet').disabled=!kirli;$('vs-vazgec').hidden=!kirli;$('vs-kaydet').parentNode.classList.toggle('kirli',kirli);$('vs-kaydet').textContent=kirli?'💾 Kaydet':'✓ Kaydedildi';
+  $('vs-not').textContent=(kirli?'Seçimler henüz kaydedilmedi; diğer görevliler görmez. ':'')+(db?'':'Ortak kayda bağlanılamadı; seçimler bağlantı gelince kaydedilir.');
+ };
+ // Seçimler önce taslakta tutulur; "Kaydet" ile ortak kayda yazılır
+ let vsTaslak=null; // {g,k,base:{n:[]},d:{n:[]}}
+ const vsKayitli=(g,k)=>Object.fromEntries(VS_NOKTA.map(([n])=>[n,vsListe(g,k,n).slice()]));
+ const vsGor=n=>vsTaslak&&vsTaslak.g===vsGun&&vsTaslak.k===vsKod?vsTaslak.d[n]:vsListe(vsGun,vsKod,n);
+ const vsKirli=()=>!!vsTaslak&&!esit(vsTaslak.d,vsKayitli(vsTaslak.g,vsTaslak.k));
+ const vsDegis=(tur,n,ad)=>{
+  const g=vsGun,k=vsKod,q=vsAdN(ad);
+  if(!vsTaslak||vsTaslak.g!==g||vsTaslak.k!==k){const b=vsKayitli(g,k);vsTaslak={g,k,base:kopya(b),d:kopya(b)}}
+  const d=vsTaslak.d;
+  if(tur==='ekle'){const yer=VS_NOKTA.find(([x])=>d[x].some(a=>vsAdN(a)===q));
+   if(yer){if(yer[0]!==n)tost(ad+' bu vardiyada zaten '+yer[1]+'\'da seçili.');return vsCiz()}
+   if(d[n].length>=VS_MAX){tost('Bu noktaya en fazla '+VS_MAX+' kişi seçilebilir.');return vsCiz()}
+   d[n].push(ad)}
+  else d[n]=d[n].filter(a=>vsAdN(a)!==q);
+  if(!vsKirli())vsTaslak=null;
+  vsCiz();
+ };
+ const vsAt=()=>{vsTaslak=null;if(!$('v-vsplan').hidden)vsCiz()};
+ const vsKaydet=async yeniGecis=>{
+  if(!vsTaslak||!vsKirli()){vsTaslak=null;vsCiz();return true}
+  const {g,k,base,d}=vsTaslak,yol='vardiyaPlan/'+g,cakisma=[];
+  const nad=n=>(VS_NOKTA.find(([x])=>x===n)||[])[1]||n;
+  const degisim=[];VS_NOKTA.forEach(([n])=>{const bq=new Set(base[n].map(vsAdN)),dq=new Set(d[n].map(vsAdN));
+   d[n].filter(a=>!bq.has(vsAdN(a))).forEach(a=>degisim.push(['+',n,a]));base[n].filter(a=>!dq.has(vsAdN(a))).forEach(a=>degisim.push(['-',n,a]))});
+  // Sunucudaki güncel kayda sadece bu telefonda yapılan değişiklikleri uygula (başka telefonun kaydını ezme)
+  const uygula=sv=>{cakisma.length=0;const m=sv&&typeof sv==='object'?sv:{};const s=m['s'+k]&&typeof m['s'+k]==='object'?m['s'+k]:{};VS_NOKTA.forEach(([x])=>{if(!Array.isArray(s[x]))s[x]=[]});
+   degisim.filter(x=>x[0]==='-').forEach(([,n,a])=>{s[n]=s[n].filter(z=>vsAdN(z)!==vsAdN(a))});
+   degisim.filter(x=>x[0]==='+').forEach(([,n,a])=>{const yer=VS_NOKTA.find(([x])=>s[x].some(z=>vsAdN(z)===vsAdN(a)));
+    if(yer){if(yer[0]!==n)cakisma.push(a+' ('+yer[1]+')')}else if(s[n].length>=VS_MAX)cakisma.push(a+' ('+nad(n)+' dolu)');else s[n].push(a)});
+   m['s'+k]=s;m.t=Date.now();return m};
+  const btn=$('vs-kaydet');if(btn)btn.disabled=true;
+  try{
+   if(db){const {m}=await ortakYaz(yol,sv=>uygula(sv?kopya(sv):null));if(!vsSt[g])vsSt[g]={d:null,iptal:null};vsSt[g].d=kopya(m)}
+   else{if(!vsSt[g])vsSt[g]={d:null,iptal:null};vsSt[g].d=uygula(kopya(vsSt[g].d))}
+   try{localStorage.setItem(vsYerel(g),JSON.stringify(vsSt[g].d))}catch(e){}
+  }catch(e){tost('Vardiya seçimi kaydedilemedi. İnternet bağlantını kontrol edip tekrar Kaydet\'e bas.');vsCiz();return false}
+  vsTaslak=null;
+  const ozet=degisim.map(([t,n,a])=>t==='+'?a+' → '+nad(n):a+' '+nad(n)+'\'dan çıkarıldı').join(', ');
+  hareket('Vardiya Seçimi kaydedildi ('+VS[k].kisa+' · '+gunYaz(g)+'): '+ozet);
+  tost(cakisma.length?'Kaydedildi. Bu arada başka telefondan değiştiği için eklenemeyenler: '+cakisma.join(', '):'Vardiya seçimi kaydedildi.');
+  vsCiz();vsKontrol();if(!$('v-vsplan').hidden&&yeniGecis!==false)location.hash='vsec';return true;
+ };
+ // Vardiya Seçimi ekranının altında: şu anki vardiyanın kayıtlı dağılımı
+ const vsSimdiki=()=>{const n=new Date(),h=n.getHours();return {g:gunAnahtar(n),k:h<8?'00':h<16?'08':'16'}};
+ const vsAcik=new Set();
+ const vsOzetCiz=()=>{const el=$('vs-ozet');if(!el||$('v-vsec').hidden)return;
+  // Yukarıda kaydedilen vardiyalar burada kendiliğinden görünür (bugünün / bu gecenin vardiyaları, saat sırasıyla)
+  const sm=vsSimdiki(),simdi=Date.now();
+  const l=['08','16','00'].map(k=>({k,g:k===sm.k?sm.g:vsVarsayilan(k)})).map(o=>{const b=vsGunTarih(o.g);b.setHours(VS[o.k].bas);return {...o,bas:b.getTime(),bit:vsBitis(o.g,o.k)}}).sort((a,b)=>a.bas-b.bas);
+  l.forEach(o=>{if(!vsSt[o.g])vsAbone(o.g)});
+  const dolu=l.filter(o=>VS_NOKTA.some(([n])=>vsListe(o.g,o.k,n).length));
+  if(!dolu.length){el.innerHTML='<p class="vs-oz-yok">Yukarıdan bir vardiya seçip kişileri kaydettiğinde dağılım burada görünür.</p>';return}
+  el.innerHTML=dolu.map(o=>{const bitT=new Date(o.bit),dur=simdi>=o.bas&&simdi<o.bit?['Şu An','simdi']:simdi>=o.bit?['Bitti','bitti']:['Sıradaki','sira'];
+   const an=o.g+'|'+o.k,acik=vsAcik.has(an);
+   return '<div class="vs-oz '+dur[1]+(acik?' acik':'')+'"><button type="button" class="vs-oz-bas" data-vsac="'+an+'" aria-expanded="'+acik+'"><div><b>'+iki(VS[o.k].bas)+':00 / '+iki(bitT.getHours())+':00 Vardiya Bilgisine Erişmek İçin Tıklayınız</b><em>'+dur[0]+'</em></div><small>'+esc(dvTarihYaz(vsGunTarih(o.g),true))+' · Vem İlaç Güvenlik<i aria-hidden="true">›</i></small></button>'+
+    '<div class="vs-oz-l"'+(acik?'':' hidden')+'>'+VS_NOKTA.map(([n,ad,r])=>{const k=vsListe(o.g,o.k,n);
+     return '<div class="vs-oz-s"><span class="vs-oz-a"><i style="background:'+r+'"></i>'+ad+'</span><span class="vs-oz-k">'+(k.length?k.map(a=>{const p=dvPoz(a);return '<span><b>'+esc(a)+'</b>'+(p?'<small>'+esc(p)+'</small>':'')+'</span>'}).join(''):'<span class="vs-oz-bos">—</span>')+'</span></div>'}).join('')+'<button type="button" class="btn ana vs-oz-form" data-vsform="'+an+'">📄 Form Olarak İndir</button></div></div>'}).join('');
+ };
+ $('vs-ozet').addEventListener('click',e=>{const f=e.target.closest('[data-vsform]');if(f){const [g,k]=f.dataset.vsform.split('|');gfAc(g,k);return}const b=e.target.closest('[data-vsac]');if(!b)return;const an=b.dataset.vsac;if(vsAcik.has(an))vsAcik.delete(an);else vsAcik.add(an);vsOzetCiz()});
+ $('vs-kaydet').addEventListener('click',()=>vsKaydet(true));
+ $('vs-vazgec').addEventListener('click',vsAt);
+ $('vs-liste').addEventListener('change',e=>{const sl=e.target.closest('select[data-vsek]');if(!sl||!sl.value)return;const ad=sl.value;sl.value='';vsDegis('ekle',sl.dataset.vsek,ad)});
+ $('vs-liste').addEventListener('click',e=>{const b=e.target.closest('[data-vssil]');if(b)vsDegis('sil',b.dataset.vssil,b.dataset.ad)});
+ const vsGunDegis=g=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(g||''))return;if(vsKirli()){$('vs-gunSec').value=vsGun;tost('Önce seçimleri kaydet ya da vazgeç.');return}const eski=vsGun;vsGun=g;vsIzlenen=g;if(eski!==g&&vsSt[eski]&&vsSt[eski].iptal&&!vsGerekli().includes(eski)){vsSt[eski].iptal();vsSt[eski].iptal=null}vsAbone(g);vsCiz()};
+ $('vs-gunGeri').addEventListener('click',()=>vsGunDegis(vsGunKay(vsGun,-1)));
+ $('vs-gunIleri').addEventListener('click',()=>vsGunDegis(vsGunKay(vsGun,1)));
+ $('vs-gunSec').addEventListener('change',()=>vsGunDegis($('vs-gunSec').value));
+ $('vs-bugun').addEventListener('click',()=>vsGunDegis(vsVarsayilan(vsKod)));
+ $('vsecBtn').addEventListener('click',()=>{location.hash='vsec'});
+ document.querySelectorAll('[data-vssec]').forEach(b=>b.addEventListener('click',()=>{location.hash='vsec-'+b.dataset.vssec}));
+ // Otomatik çıkış: bu telefondaki kişi, bitmiş bir vardiyaya seçiliyse ve sonraki vardiyada yoksa, bitişten 10 dk sonra çıkış yapılır
+ let vsCikiyor=false;
+ const hesapGirdiMi=()=>{try{return !!(fbAuth&&fbAuth.currentUser)&&gEl.hidden}catch(e){return false}};
+ const vsKontrol=()=>{
+  if(vsCikiyor||!nobetci||!db||!hesapGirdiMi()||document.visibilityState==='hidden')return;
+  let gt=0;try{gt=Number(localStorage.getItem('gn-girisT')||sessionStorage.getItem('gn-girisT'))||0}catch(e){}
+  if(!gt){try{localStorage.setItem('gn-girisT',String(Date.now()))}catch(e){}return}
+  const simdi=Date.now();
+  for(const g of vsGerekli())for(const k of ['00','08','16']){
+   if(!vsSt[g]||!vsSt[g].d)continue;
+   const zaman=vsBitis(g,k)+VS_PAY;
+   if(zaman>simdi||zaman<=gt||simdi-zaman>12*36e5)continue;
+   if(!vsIcinde(g,k,nobetci))continue;
+   const [sg,sk]=vsSonraki(g,k);if(vsIcinde(sg,sk,nobetci))continue;
+   return vsCikisYap(k);
+  }
+ };
+ const vsCikisYap=k=>{
+  vsCikiyor=true;const ad=nobetci,ilk=ilkAd(ad);
+  ac('<h3>Vardiyan Bitti</h3><p class="vs-mesaj">Tebrik Ederim '+esc(ilk)+'! Vardiyanı Bitirdin. Bir Sonraki Vardiyaya Gelene Kadar Sistem Tarafından Otomatik Çıkış Yapılıyor. Vardiyana Geldiğinde Tekrar Giriş Yapabilirsin. ☺️</p><div class="vs-bitis"><i></i></div>');
+  setTimeout(async()=>{
+   try{hareket('Vardiyası bitti, otomatik çıkış yapıldı ('+VS[k].kisa+')');vardiyaYaz(ad,false);const d=await dbSoz;if(d&&d.waitForPendingWrites)await Promise.race([d.waitForPendingWrites(),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+   nobetci='';try{localStorage.removeItem(NOB);sessionStorage.removeItem(NOB);localStorage.removeItem('gn-girisT')}catch(e){}
+   try{await fbAuth.signOut()}catch(e){}
+   location.reload();
+  },8000);
+ };
+ setInterval(()=>{vsHazirla();vsOzetCiz();vsKontrol()},20000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){vsHazirla();vsKontrol()}});
+
+ // ---- Güvenlik Günlük Görevlendirme Formu (Vardiya Seçimi → hazır form, dikey A4) ----
+ const GF=(()=>{
+  const K=2,W=1055*K,H=1491*K,X=[63.5,264.5,588.5,862.5,991],UST=357.5,TABAN=1300;
+  const TNR='"Times New Roman",Times,"Liberation Serif",serif',ARI='Arial,"Helvetica Neue",Helvetica,"Liberation Sans",Roboto,sans-serif';
+  const res={};const yukle=src=>{if(!res[src])res[src]=new Promise((ok,red)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>{delete res[src];red(new Error('resim'))};im.src=src});return res[src]};
+  const gruplar=(g,k)=>[['GÜVEN 1','VARDİYA AMİRİ','AM',1],['GÜVEN 2','A KAPISI','A',3],['GÜVEN 3','B KAPISI','B',3],['GÜVEN 4','C KAPISI','C',1],['GÜVEN 5','D KAPISI','D',1],['GÜVEN 6','GÖZCÜ 1','G1',1],['GÜVEN 7','GÖZCÜ 2','G2',1],['','','',1],['','','',1]]
+   .map(([t,n,kod,b])=>{const l=kod?vsListe(g,k,kod):[];return {t,n,l,s:Math.max(b,l.length)}});
+  const uret=async(g,k)=>{
+   const [ust,alt]=await Promise.all([yukle('form-gorev-ust.png'),yukle('form-gorev-alt.png')]);
+   const gr=gruplar(g,k),N=gr.reduce((a,x)=>a+x.s,0),h=Math.min(41.6,(TABAN-UST)/N),son=UST+N*h;
+   const tv=document.createElement('canvas');tv.width=W;tv.height=H;const x=tv.getContext('2d');
+   x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(ust,0,0,W,ust.height*W/ust.width);
+   x.scale(K,K);x.fillStyle='#000';x.strokeStyle='#000';
+   const cizgi=(x0,y0,x1,y1,k)=>{x.lineWidth=k;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke()};
+   // Vardiya saati ve tarih
+   const bit=new Date(vsBitis(g,k));x.textBaseline='alphabetic';x.textAlign='left';
+   x.font='700 15px '+ARI;x.fillText(iki(VS[k].bas)+':00 - '+iki(bit.getHours())+':00',212,300);
+   x.fillText(F496.tarih(g),652,300);
+   // Satırlar
+   let y=UST;const yaz=(t,x0,x1,y0,y1,f,boy,orta)=>{if(!t)return;let b=boy;x.font=f.replace('#',b);while(b>9&&x.measureText(t).width>x1-x0-10){b-=.5;x.font=f.replace('#',b)}x.textAlign=orta?'center':'left';x.textBaseline='middle';x.fillText(t,orta?(x0+x1)/2:x0+4,(y0+y1)/2+1)};
+   gr.forEach((G,gi)=>{const y1=y+G.s*h;
+    yaz(G.t,X[0],X[1],y,y1,'#px '+TNR,Math.min(16,h*.45));yaz(G.n,X[1],X[2],y,y1,'#px '+TNR,Math.min(16,h*.45));
+    for(let i=0;i<G.s;i++){const a=y+i*h;yaz(G.l[i]||'',X[2],X[3],a,a+h,'700 #px '+ARI,Math.min(16,h*.48),false);if(i)cizgi(X[2],a,X[4],a,1.4)}
+    if(gi<gr.length-1)cizgi(X[0],y1,X[4],y1,1.6);y=y1});
+   [X[1],X[2],X[3]].forEach(v=>cizgi(v,UST,v,son,1.6));
+   cizgi(X[0]-1.5,UST,X[4]+1.5,UST,3);cizgi(X[0],UST,X[0],son+1.5,3.2);cizgi(X[4],UST,X[4],son+1.5,3.2);cizgi(X[0]-1.5,son,X[4]+1.5,son,3);
+   x.setTransform(1,0,0,1,0,0);
+   x.drawImage(alt,570*K,Math.round((son+95)*K),alt.width*K/2,alt.height*K/2);
+   return [{jpeg:await F496.jpegYap(tv),w:W,h:H,tuval:tv}];
+  };
+  return {uret,dosyaAdi:(g,k)=>'Gorevlendirme_Formu_'+F496.tarih(g).replace(/\./g,'-')+'_'+VS[k].kisa.replace(/:00/g,'').replace('/','-')+'.pdf'};
+ })();
+ const gfAc=(g,k)=>{
+  const yazi='Güvenlik Günlük Görevlendirme Formu · '+VS[k].kisa.replace('/',' - ')+' · '+F496.tarih(g),ad=GF.dosyaAdi(g,k);
+  ac('<div class="sayfa-bas"><h3>Görevlendirme Formu</h3><button class="kapatX" type="button" id="gf-kapat">✕ Kapat</button></div><p class="not" style="margin:10px 0 12px">'+esc(VS[k].ad)+' · '+esc(F496.tarih(g))+'. İmza sütunu boş kalır, elle imzalanır.</p>'+
+   '<div class="ex-sec"><button type="button" class="ex-b ana" id="gf-gonder" disabled><span class="ex-i">📄</span><span><b>Mail / WhatsApp ile Gönder</b><small>Doldurulmuş form PDF olarak gider</small></span></button>'+
+   '<button type="button" class="ex-b" id="gf-indir" disabled><span class="ex-i">💾</span><span><b>Formu İndir</b><small>PDF · yazdırmaya hazır</small></span></button></div><p class="not" id="gf-not" role="status" style="margin-top:10px"></p>'+
+   '<h4 class="tg-c-bas">Form Önizleme <small>büyütmek için dokun</small></h4><div class="tg-c-onizle gf-onizle" id="gf-onizle"><p class="not">Form hazırlanıyor…</p></div>');
+  let pdf=null,url='';const n=t=>{const e=$('gf-not');if(e)e.textContent=t};
+  GF.uret(g,k).then(sf=>{if(!$('gf-onizle'))return;pdf=F496.pdf(sf,'Guvenlik Gunluk Gorevlendirme Formu');url=URL.createObjectURL(new Blob([sf[0].jpeg],{type:'image/jpeg'}));
+   $('gf-onizle').innerHTML='<button type="button" class="tg-c-sf" aria-label="Formu büyüt"><img src="'+url+'" alt="Görevlendirme formu"></button>';['gf-gonder','gf-indir'].forEach(i=>$(i).disabled=false)})
+   .catch(()=>{if($('gf-onizle'))$('gf-onizle').innerHTML='<p class="hata">Form hazırlanamadı. İnternet bağlantını kontrol edip tekrar aç.</p>'});
+  $('gf-kapat').addEventListener('click',()=>{if(url)URL.revokeObjectURL(url);kapat()});
+  $('gf-onizle').addEventListener('click',e=>{const b=e.target.closest('.tg-c-sf');if(!b)return;const d=document.createElement('div');d.className='tg-c-buyuk';d.innerHTML='<button type="button" class="kapatX">✕ Kapat</button><div class="tg-c-kay"><img src="'+b.querySelector('img').src+'" alt="Form"></div>';document.body.appendChild(d);d.querySelector('.kapatX').addEventListener('click',()=>d.remove())});
+  const blob=()=>new Blob([pdf],{type:'application/pdf'});
+  $('gf-gonder').addEventListener('click',async()=>{if(!pdf)return;try{const r=await dosyaPaylas(blob(),ad,'application/pdf',yazi);n(r==='paylasildi'?'Form paylaşıldı.':'Bu cihaz doğrudan paylaşımı desteklemiyor; form indirildi.');hareket('Görevlendirme formu paylaşıldı ('+VS[k].kisa+' · '+gunYaz(g)+')')}catch(e){n(e&&e.name==='AbortError'?'Gönderme iptal edildi.':'Form paylaşılamadı, tekrar dene.')}});
+  $('gf-indir').addEventListener('click',()=>{if(!pdf)return;const u=URL.createObjectURL(blob()),a=document.createElement('a');a.href=u;a.download=ad;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);n('Form indirildi ('+ad+').')});
+ };
+
  // ---------- Hareketler (kim, ne zaman, ne yaptı) ----------
  const HKEY='gn-hareket-yerel',SONG='gn-son-gorulen';
  const HRK_ZIL=25; // zilde gösterilen (sunucudan okunan) en fazla bildirim sayısı
@@ -2774,13 +3039,13 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   const pdf=(sayfalar,baslik)=>{
    const enc=new TextEncoder(),par=[],ofs=[];let n=0;
    const ek=x=>{const b=typeof x==='string'?enc.encode(x):x;par.push(b);n+=b.length};
-   const PW=841.68,PH=595.2,N=sayfalar.length,top=3+N*3;
+   const N=sayfalar.length,top=3+N*3;
    ek('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');
    const nes=(i,s)=>{ofs[i]=n;ek(i+' 0 obj\n'+s+'\nendobj\n')};
    nes(1,'<</Type/Catalog/Pages 2 0 R>>');
    nes(2,'<</Type/Pages/Count '+N+'/Kids['+sayfalar.map((_,k)=>(3+k*3)+' 0 R').join(' ')+']>>');
    sayfalar.forEach((s,k)=>{
-    const p=3+k*3,ic='q '+PW+' 0 0 '+PH+' 0 0 cm /Im0 Do Q';
+    const PW=s.h>s.w?595.2:841.68,PH=s.h>s.w?841.68:595.2,p=3+k*3,ic='q '+PW+' 0 0 '+PH+' 0 0 cm /Im0 Do Q';
     nes(p,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Resources<</XObject<</Im0 '+(p+2)+' 0 R>>/ProcSet[/PDF/ImageC]>>/Contents '+(p+1)+' 0 R>>');
     nes(p+1,'<</Length '+ic.length+'>>\nstream\n'+ic+'\nendstream');
     ofs[p+2]=n;ek((p+2)+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+s.w+'/Height '+s.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+s.jpeg.length+'>>\nstream\n');ek(s.jpeg);ek('\nendstream\nendobj\n');
@@ -2808,7 +3073,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   const KAPI={a:'A Kapı',b:'B Kapı'};
   const dosyaAdi=(kapi,gun)=>'Taseron_Giris_Cikis_'+String(kapi).toUpperCase()+'_Kapi_'+tarih(gun).replace(/\./g,'-')+'.pdf';
   const malzemeDosyaAdi=(tur,kapi,gun)=>MALZEME[tur].dosya+'_'+String(kapi).toUpperCase()+'_Kapi_'+tarih(gun).replace(/\./g,'-')+'.pdf';
-  return {SATIR,FORMLAR,MALZEME,satirlar,malzemeSatirlar,sayfaSay,sayfaCiz,uret,pdf,tarih,dosyaAdi,malzemeDosyaAdi,KAPI};
+  return {SATIR,FORMLAR,MALZEME,satirlar,malzemeSatirlar,sayfaSay,sayfaCiz,uret,pdf,tarih,dosyaAdi,malzemeDosyaAdi,KAPI,jpegYap};
  })();
  /*F496-BITIS*/
  // ---- Çıktı Al (taşeron): Hazır Form (PDF) + Excel
@@ -3652,8 +3917,8 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   const l=kuListe.slice().sort((a,b)=>((a.aktif===true?0:1)-(b.aktif===true?0:1))||String(a.ad).localeCompare(String(b.ad),'tr'));
   const ak=l.filter(h=>kuDurum(h)==='ak').length,ilk=l.filter(h=>kuDurum(h)==='ilk').length;
   if(location.hash==='#kullanicilar')$('alt').textContent=l.length?ak+' aktif'+(ilk?' · '+ilk+' ilk giriş bekliyor':''):'Henüz hesap açılmadı';
-  $('ku-liste').innerHTML=l.length?l.map(h=>{const d=kuDurum(h);return '<div class="kutu ku-k'+(d==='kap'?' kapali':'')+'"><div class="ku-ust"><span class="ku-av">'+esc(basHarf(h.ad))+'</span><div style="flex:1;min-width:0"><b>'+esc(h.ad)+'</b><small>'+esc(h.kad)+(h.poz?' · '+esc(h.poz):'')+'</small></div><span class="ku-dur '+d+'">'+KU_DUR[d]+'</span></div><div class="ku-dug">'+
-   (d==='kap'?'<button class="btn" type="button" data-ku-ac="'+esc(h.id)+'" style="color:#11895f">Yeniden Aç</button>':'<button class="btn" type="button" data-ku-sifirla="'+esc(h.id)+'">Şifre Sıfırla</button><button class="btn" type="button" data-ku-kapat="'+esc(h.id)+'" style="color:#e0115f">Kapat</button>')+'</div></div>'}).join('')
+  $('ku-liste').innerHTML=l.length?l.map(h=>{const d=kuDurum(h);return '<div class="kutu ku-k'+(d==='kap'?' kapali':'')+'"><div class="ku-ust"><span class="ku-av">'+esc(basHarf(h.ad))+'</span><div style="flex:1;min-width:0"><b>'+esc(h.ad)+'</b><small>'+esc(h.kad)+(h.poz?' · '+esc(h.poz):'')+'</small></div><span class="ku-dur '+d+'">'+KU_DUR[d]+'</span></div>'+(d!=='kap'&&(vardiyaDurum(h.ad)||{}).on?'<p class="ku-vard"><i></i>Şu an vardiyada</p>':'')+'<div class="ku-dug">'+
+   (d!=='kap'&&(vardiyaDurum(h.ad)||{}).on?'<button class="btn" type="button" data-ku-bitir="'+esc(h.ad)+'" style="color:#b45309">Vardiyayı Bitir</button>':'')+(d==='kap'?'<button class="btn" type="button" data-ku-ac="'+esc(h.id)+'" style="color:#11895f">Yeniden Aç</button>':'<button class="btn" type="button" data-ku-sifirla="'+esc(h.id)+'">Şifre Sıfırla</button><button class="btn" type="button" data-ku-kapat="'+esc(h.id)+'" style="color:#e0115f">Kapat</button>')+'</div></div>'}).join('')
    :'<p class="not" style="margin-top:12px">Henüz kişisel hesap açılmadı. "+ Yeni Kullanıcı" ile başla.</p>';
  };
  const kuYukle=async()=>{
@@ -3665,6 +3930,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  const kuGuncelle=async(id,veri_,mesaj,hrk)=>{try{await fdb.doc('kullanicilar/'+id).update(veri_);const h=kuBul(id);if(h)Object.assign(h,veri_);kuCiz();if(mesaj)tost(mesaj);if(hrk)hareket(hrk)}catch(e){tost('Kaydedilemedi'+((e&&e.code)==='permission-denied'?' (yetki yok)':'')+', tekrar dene.')}};
  $('ku-liste').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!yonetici)return;
+  if(b.dataset.kuBitir){const ad=b.dataset.kuBitir;ikiAdim(b,()=>{vardiyaYaz(ad,false,true);hareket('Vardiya sonlandırıldı: '+ad+' (yönetici tarafından)');tost(ad+' vardiyadan çıkarıldı.');kuCiz()},'Emin Misin?');return}
   if(b.dataset.kuKapat){const h=kuBul(b.dataset.kuKapat);if(h)ikiAdim(b,()=>kuGuncelle(h.id,{aktif:false},h.ad+' hesabı kapatıldı.','Kullanıcı hesabı kapatıldı: '+h.ad),'Emin Misin?')}
   else if(b.dataset.kuAc){const h=kuBul(b.dataset.kuAc);if(h)kuGuncelle(h.id,{aktif:true},h.ad+' hesabı yeniden açıldı.','Kullanıcı hesabı yeniden açıldı: '+h.ad)}
   else if(b.dataset.kuSifirla){const h=kuBul(b.dataset.kuSifirla);if(h)ikiAdim(b,async()=>{
@@ -3775,6 +4041,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   },()=>{if(yuk){clearTimeout(yuk);yuk=null}}));
   aAbone();
   tgBasla();
+  vsHazirla();vsKontrol();
   if(!$('v-mg').hidden)mgGoster(); // sayfa Malzeme ekranında açıldıysa veriyi şimdi bağla
   // Sadece bu cihazda henüz görülmemiş hareketleri dinle (zil sayısı için); tam liste zile basınca yüklenir
   const hrkDinle=()=>db.collection('hareketler').where('t','>',Math.max(sonGorulen(),Date.now()-864e5)).orderBy('t','desc').limit(50).onSnapshot(qs=>{hareketler=qs.docs.map(x=>x.data());zilCiz();if($('hrkListe'))hrkCiz()},e=>{if(!e||e.code==='unavailable')setTimeout(hrkDinle,4000)});
@@ -3788,7 +4055,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    try{localStorage.setItem(KEY,JSON.stringify(veri))}catch(e){}
    if(gMod==='isim')gIsimCiz();if(nobetci)nobetciAyarla(nobetci);ozetCiz();
   });
-  dinle('vardiya/durum',sn=>{vardiya=sn.exists?kopya(sn.data())||{}:{};ozetCiz();
+  dinle('vardiya/durum',sn=>{vardiya=sn.exists?kopya(sn.data())||{}:{};ozetCiz();if(!$('v-kullanicilar').hidden&&kuListe.length)kuCiz();
    // Yönetici bu cihazdaki nöbetçinin vardiyasını bitirdiyse nöbetçi seçme ekranına dön
    if(!yonetici&&nobetci){const v=vardiya[nobetci];let gt=0;try{gt=Number(localStorage.getItem('gn-girisT')||sessionStorage.getItem('gn-girisT'))||0}catch(e){}
     if(v&&v.on===false&&v.zorla&&Number(v.t)>gt&&kisisel){kapat();hesapKapali('Vardiyan yönetici tarafından sonlandırıldı. Devam etmek için tekrar giriş yap.')}
@@ -3817,7 +4084,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  };
 
  const ekran=(v,kicker,baslik,alt)=>{
-  ['v-ana','v-firmalar','v-giris','v-kisiler','v-kart','v-personel','v-arac','v-otopark','v-anahtar','v-bildirim','v-vardiya','v-devriye','v-dvplan','v-kullanicilar','v-mg'].forEach(i=>$(i).hidden=i!==v);
+  ['v-ana','v-firmalar','v-giris','v-kisiler','v-kart','v-personel','v-arac','v-otopark','v-anahtar','v-bildirim','v-vardiya','v-devriye','v-dvplan','v-kullanicilar','v-mg','v-vsec','v-vsplan'].forEach(i=>$(i).hidden=i!==v);
   $('bant').classList.toggle('kartta',v==='v-kart');if(v!=='v-kart')aktifKapi=null;
   $('bant').classList.toggle('alt',v!=='v-ana');
   $('kicker').textContent=kicker;$('baslik').textContent=baslik;$('alt').textContent=alt;
@@ -3864,14 +4131,20 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    aktif=null;geriHedef='vardiya';
    ekran('v-kullanicilar','Vardiya İşlemleri','Kullanıcılar','Kişisel giriş hesapları');kuYukle();
   }else if(h==='devriye'){
-   aktif=null;geriHedef='vardiya';
+   aktif=null;geriHedef='vardiya';vsBirak();
    ekran('v-devriye','Vardiya İşlemleri','Devriye','Vardiyayı Seç');
   }else if(h==='devriye-16'||h==='devriye-00'){
    aktif=null;geriHedef='devriye';dvKod=h.slice(8);
    ekran('v-dvplan','Devriye','Devriye Planı',DV[dvKod].ad+' · '+dvTarihYaz(dvTarih(dvKod)));dvCiz();
+  }else if(h==='vsec'){
+   aktif=null;geriHedef='vardiya';vsBirak();
+   ekran('v-vsec','Vardiya İşlemleri','Vardiya Seçimi','Vardiyayı Seç');vsHazirla();vsOzetCiz();
+  }else if(h==='vsec-08'||h==='vsec-16'||h==='vsec-00'){
+   aktif=null;geriHedef='vsec';vsKod=h.slice(5);vsGun=vsVarsayilan(vsKod);
+   ekran('v-vsplan','Vardiya Seçimi',VS[vsKod].ad,'Kapı ve Gözcü Dağılımı');vsGoster();
   }else if(h==='vardiya'){
    aktif=null;geriHedef='';
-   ekran('v-vardiya','Vem İlaç Güvenlik','Vardiya İşlemleri','Devriye · Görevliler · Yedekleme');
+   ekran('v-vardiya','Vem İlaç Güvenlik','Vardiya İşlemleri','Vardiya Seçimi · Devriye · Yedekleme');
   }else if(h==='personel'){
    aktif={tur:'personel'};geriHedef='';
    ekran('v-personel','Vem İlaç Güvenlik','Personel Telefonları','Personel Rehberi');personelCiz();
@@ -3888,10 +4161,10 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  };
  // Kart Takip'te kaydedilmemiş değişiklikle çıkarken uyar
  let sonHash=location.hash.slice(1),gecis=false;
- const kirliKapi=h=>{const m=/^kart-([ab])$/.exec(h||'');const K=m&&kapilar[m[1]];return K&&K.kirli()?K:null};
+ const kirliKapi=h=>{if(/^vsec-/.test(h||'')&&vsKirli())return {mesaj:'Vardiya Seçimi\'nde kaydetmediğin değişiklikler var. Kaydetmezsen diğer görevliler görmez ve otomatik çıkış bu seçimlere göre çalışmaz.',kirli:vsKirli,kaydet:()=>vsKaydet(false),at:vsAt};const m=/^kart-([ab])$/.exec(h||'');const K=m&&kapilar[m[1]];return K&&K.kirli()?K:null};
  const kartCikis=devam=>{
   const K=kirliKapi(sonHash);if(!K)return devam();
-  ac('<h3>Kaydedilmemiş Değişiklik Var</h3><p class="not" style="margin:-6px 0 12px">Kart Takip Tablosu ('+esc(K.ad)+') üzerinde kaydetmediğin değişiklikler var. Kaydetmezsen diğer görevliler eski sayıları görür.</p>'+
+  ac('<h3>Kaydedilmemiş Değişiklik Var</h3><p class="not" style="margin:-6px 0 12px">'+(K.mesaj?esc(K.mesaj):'Kart Takip Tablosu ('+esc(K.ad)+') üzerinde kaydetmediğin değişiklikler var. Kaydetmezsen diğer görevliler eski sayıları görür.')+'</p>'+
    '<div class="ku-dug"><button class="btn ana" type="button" id="ku-kaydet">Kaydet ve Çık</button><button class="btn" type="button" id="ku-at">Kaydetmeden Çık</button><button class="btn" type="button" id="ku-vazgec">Vazgeç</button></div>');
   $('ku-vazgec').addEventListener('click',kapat);
   $('ku-kaydet').addEventListener('click',async()=>{kapat();await K.kaydet();if(!K.kirli())devam()});
@@ -3904,7 +4177,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   if(yeni!==sonHash&&kirliKapi(sonHash)){const hedef=yeni;history.replaceState(null,'','#'+sonHash);kartCikis(()=>{if(location.hash.slice(1)===hedef){sonHash=hedef;goster()}else{gecis=true;location.hash=hedef}});return}
   sonHash=yeni;goster();
  });
- window.addEventListener('beforeunload',e=>{if(Object.values(kapilar).some(K=>K.kirli())){e.preventDefault();e.returnValue=''}});
+ window.addEventListener('beforeunload',e=>{if(Object.values(kapilar).some(K=>K.kirli())||vsKirli()){e.preventDefault();e.returnValue=''}});
  const cevrimCiz=()=>{$('cevrim').hidden=navigator.onLine!==false};
  window.addEventListener('offline',cevrimCiz);
  window.addEventListener('online',async()=>{cevrimCiz();const d=await dbSoz;if(d&&d.waitForPendingWrites){try{await d.waitForPendingWrites();tost('İnternet geldi; bekleyen kayıtlar gönderildi.')}catch(e){}}});
@@ -3931,7 +4204,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-19j';
+ const SURUM='2026-12-19r';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
