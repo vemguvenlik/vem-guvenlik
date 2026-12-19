@@ -575,7 +575,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
      <rect x="51" y="61" width="12" height="4" rx="1" fill="#fff"/>
      <circle cx="43" cy="70" r="5" fill="#1d2433"/><circle cx="71" cy="70" r="5" fill="#1d2433"/>
     </svg>
-    <div><b>Personel Araçları</b><span>Gözcü-1 · Kapalı Otopark</span></div>
+    <div><b>Personel Araçları</b><span>Gözcü-1 · Günlük Tablo</span></div>
    </button>
    <button class="bolum" type="button" data-git="bildirim">
     <svg class="ic" viewBox="0 0 96 80" aria-hidden="true">
@@ -1095,7 +1095,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  $('firmaDuzenle').addEventListener('click',()=>{const f=aktifFirma();if(f)firmaForm(f)});
  const kartSec=()=>{ac('<h3>Kart Takip Tablosu</h3><p class="not" style="margin:-6px 0 14px">Hangi kapının tablosunu açmak istiyorsun?</p><div class="kapiSec">'+KAPILAR.map(K=>'<button type="button" data-kapi="'+K.kod+'"><b>'+esc(K.ad)+'</b><small>'+K.gruplar.map(g=>(K.gruplar.length>1?(g.k==='ziyaretci'?'Ziyaretçi ':'Taşeron '):'')+g.aralik.replace('/','–')).join(' · ')+'</small></button>').join('')+'</div><button class="btn" type="button" id="ks-vazgec" style="width:100%;margin-top:12px">Vazgeç</button>');
   document.querySelectorAll('.kapiSec [data-kapi]').forEach(b=>b.addEventListener('click',()=>{kapat();location.hash='kart-'+b.dataset.kapi}));$('ks-vazgec').addEventListener('click',kapat)};
- document.querySelectorAll('[data-git]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.git==='kart')kartSec();else if(b.dataset.git==='arac')aracSec();else if(b.dataset.git==='malzeme')mgSec();else location.hash=b.dataset.git}));
+ document.querySelectorAll('[data-git]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.git==='kart')kartSec();else if(b.dataset.git==='arac'){if(OTOPARK_ACIK)aracSec();else location.hash='arac'}else if(b.dataset.git==='malzeme')mgSec();else location.hash=b.dataset.git}));
 
  // ---------- Kart Takip (kapılar) ----------
  const TASERON=(aralik,toplam)=>({k:'taseron',renk:'var(--c1)',baslik:'Taşeron Firmalara Verilen Kartlar',verilen:'Taşeron Firmalara Verilen Kart Sayısı',toplamEt:'Elimizde Olması Gereken Toplam Kart Sayısı',aralik,toplam,kisa:'Taşerona Verilen',kime:'Taşerona verilen'});
@@ -1550,6 +1550,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   });
  };
  $('a-ekle').addEventListener('click',()=>aForm(null));
+ const OTOPARK_ACIK=false; // 2026-12-19: Kapalı Otopark kaldırıldı (kafa karıştırıyordu). Kayıtlar Firebase'de duruyor; true yapılırsa geri gelir.
  // ---------- Kapalı Otopark (44 yer: A1–A28, EA1–EA6 elektrikli, B1–B10) ----------
  // Her yerin sabit bir sahibi (plakası) olabilir: otopark/atama. Anlık doluluk: otopark/durum.
  // Personel Araçları ile otomatik bağlı: orada giriş → sahibinin yeri dolar, çıkış → yer boşalır (ve tersi).
@@ -1573,7 +1574,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  const opPk=t=>String(t||'').toLocaleUpperCase('tr-TR').replace(/[^0-9A-ZÇĞİÖŞÜ]/g,'');
  const opAyni=(a,b)=>!!opPk(a)&&opPk(a)===opPk(b);
  // Personel Araçları'nda dün ya da bugünün tablosundan yapılan çıkış kapalı otoparkı da boşaltır
- const opSenkGun=()=>{const d=new Date();d.setDate(d.getDate()-1);return aGun>=gunAnahtar(d)};
+ const opSenkGun=()=>{if(!OTOPARK_ACIK)return false;const d=new Date();d.setDate(d.getDate()-1);return aGun>=gunAnahtar(d)};
  const opNerede=pk=>OP_YERLER.find(y=>opYer[y]&&opAyni(opYer[y].plaka,pk));
  const opSahipYer=pk=>OP_YERLER.find(y=>opAtama[y]&&opAyni(opAtama[y].plaka,pk));
  const opGunYaz=g=>{if(!g||g===opBugun())return '';const d=new Date();d.setDate(d.getDate()-1);return g===gunAnahtar(d)?'dünden':gunYaz(g).slice(0,5)+'\'den'};
@@ -1616,6 +1617,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---- Personel Araçları ile bağlantı ----
  // Personel Araçları'nda giriş: plakanın sabit yeri boşsa otomatik doldur
  const opAracGiris=(r,saat)=>{
+  if(!OTOPARK_ACIK)return '';
   const pk=r&&r.plaka;if(!pk||opNerede(pk))return '';
   const y=opSahipYer(pk);if(!y||opYer[y])return '';
   const a=opAtama[y]||{};
@@ -1623,9 +1625,9 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   return ' · Kapalı Otopark '+y+' doldu';
  };
  // Personel Araçları'nda çıkış: araç kapalı otoparktaysa yeri otomatik boşalt
- const opAracCikis=pk=>{const y=opNerede(pk);if(!y)return '';opYaz({[y]:null});return ' · Kapalı Otopark '+y+' boşaldı'};
+ const opAracCikis=pk=>{if(!OTOPARK_ACIK)return '';const y=opNerede(pk);if(!y)return '';opYaz({[y]:null});return ' · Kapalı Otopark '+y+' boşaldı'};
  // Açık kayıt silindi ya da giriş saati temizlendi: araç başka açık kayıtta yoksa otoparktan da düşer
- const opAcikBitti=pk=>{if(!opSenkGun()||aKayit.some(x=>x.giris&&!x.cikis&&opAyni(x.plaka,pk)))return '';return opAracCikis(pk)};
+ const opAcikBitti=pk=>{if(!OTOPARK_ACIK)return '';if(!opSenkGun()||aKayit.some(x=>x.giris&&!x.cikis&&opAyni(x.plaka,pk)))return '';return opAracCikis(pk)};
 
  // Güvenlik ağı: Personel Araçları'nda içeride görünen, Kapalı Otopark'ta sabit yeri olan araç
  // otoparkta yoksa (yer boş, araç başka yerde de değil) 90 sn sonra kendi yerine yerleştirilir.
@@ -1643,6 +1645,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   return l;
  };
  const opOtoYerlestir=async()=>{
+  if(!OTOPARK_ACIK)return;
   if(opOtoKilit||!db||!fdb||typeof fdb.runTransaction!=='function'||navigator.onLine===false)return;
   const simdi=Date.now(),aday=opOtoAdaylar(),anahtar=a=>a.y+'|'+opPk(a.r.plaka);
   const gecerli=new Set(aday.map(anahtar));
@@ -1913,6 +1916,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  const opGeceListe=()=>{const b=opBugun();return opDolu().filter(y=>{const o=opYer[y];return o.gun&&o.gun<b&&o.geceOk!==b})};
  let opGeceSunucu=false;
  const opGeceKontrol=async()=>{
+  if(!OTOPARK_ACIK)return;
   if(new Date().getHours()>=8||!nobetci)return;
   if(!opGeceListe().length)return;
   const b=opBugun();
@@ -3784,8 +3788,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   });
   dinle('yonetim/anahtarlar',sn=>{anahtarAdlari=sn.exists&&Array.isArray((sn.data()||{}).liste)?kopya(sn.data().liste):[];anTaban=kopya(anahtarAdlari);anCizEger()});
   anAbone();
-  dinle('otopark/durum',opSnap);
-  dinle('otopark/atama',opAtamaSnap);
+  if(OTOPARK_ACIK){dinle('otopark/durum',opSnap);dinle('otopark/atama',opAtamaSnap)}
   dinle('rehber/veri',sn=>{
    if(!sn.exists){if(veri.t&&!bekleyen)kaydet();return}
    if(bekleyen)return; // kendi yazımız bitince güncel hal zaten alınacak
@@ -3836,6 +3839,8 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   }else if(h==='arac'){
    aktif=null;geriHedef='';
    ekran('v-arac','Vem İlaç Güvenlik','Personel Araçları','Gözcü-1');aGunKontrol();aCiz();if(aTaban!==null)aDevirDuzelt(aGun);
+  }else if(h==='otopark'&&!OTOPARK_ACIK){
+   location.replace('#arac');
   }else if(h==='otopark'){
    aktif=null;geriHedef='';opTasi=null;
    ekran('v-otopark','Vem İlaç Güvenlik','Kapalı Otopark','Park Yeri Takibi');opBoyut();opCiz();
@@ -3916,7 +3921,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-19b';
+ const SURUM='2026-12-19d';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
