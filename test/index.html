@@ -2031,7 +2031,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=ad;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return 'indirildi';
  };
  const aExcelVeri=()=>{
-  const l=aKayit.slice(),ic=l.filter(r=>r.giris&&!r.cikis).length,cik=l.filter(r=>r.cikis).length,gir=l.filter(r=>r.giris).length;
+  const l=aKayit.filter(r=>r.giris||r.cikis),ic=l.filter(r=>r.giris&&!r.cikis).length,cik=l.filter(r=>r.cikis).length,gir=l.filter(r=>r.giris).length;
   const bas=['Sayı','Araç Plakası','Adı Soyadı','Pozisyonu','Araç Marka ve Modeli','Giriş Saati','Çıkış Saati'];
   const sat=l.map((r,i)=>[i+1,r.plaka||'',r.ad||'',r.poz||'',r.marka||'',(r.giris||'')+(r.giris&&r.devir?' ('+gunYaz(r.devir).slice(0,5)+')':''),r.cikis||'']);
   return {l,ic,cik,gir,bas,sat,baslik:'Personel Araçları',alt:'Tarih: '+gunYaz(aGun)+'  ·  Güvenlik Noktası: Gözcü-1',ad:'Personel_Araclari_'+gunYaz(aGun).replace(/\//g,'-')+'_Gozcu-1.xlsx'};
@@ -2045,7 +2045,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    {h:32,c:x.bas.map(t=>C(t,2))},
    ...x.sat.map(r=>({c:[C(r[0],5),C(r[1],3),C(r[2],3),C(r[3],3),C(r[4],3),C(r[5],5),C(r[6],5)]})),
    {c:[]},
-   {c:[C('Toplam Kayıtlı Araç',4),null,C(x.l.length,4)]},
+   {c:[C('Giriş-Çıkış Yapan Araç',4),null,C(x.l.length,4)]},
    {c:[C('Giriş Yapan (İçeride)',4),null,C(x.ic,4)]},
    {c:[C('Çıkış Yapan',4),null,C(x.cik,4)]}
   ];
@@ -2059,10 +2059,10 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  };
  $('a-excel').addEventListener('click',()=>{
   const not=$('a-not');
-  if(!aKayit.length){not.textContent='Bu tarihte aktarılacak kayıt yok.';return}
   const x=aExcelVeri();
+  if(!x.l.length){not.textContent='Bu tarihte giriş ya da çıkış yapan araç yok; Excel\'e aktarılacak kayıt yok.';return}
   ac('<div class="sayfa-bas"><h3>Excel\'e Aktar</h3><button class="kapatX" type="button" id="ex-kapat">✕ Kapat</button></div>'+
-   '<p class="not" style="margin:10px 0 12px">Personel Araçları · Gözcü-1 · '+esc(gunYaz(aGun))+' · '+x.l.length+' araç</p>'+
+   '<p class="not" style="margin:10px 0 12px">Personel Araçları · Gözcü-1 · '+esc(gunYaz(aGun))+' · giriş-çıkış yapan '+x.l.length+' araç</p>'+
    '<div class="ex-sec">'+
    '<button type="button" class="ex-b ana" id="ex-gonder"><span class="ex-i">📧</span><span><b>Mail / WhatsApp ile Gönder</b><small>Excel dosyası ek olarak gider; paylaşım menüsünden Mail\'i seç</small></span></button>'+
    '<button type="button" class="ex-b" id="ex-kopya"><span class="ex-i">📋</span><span><b>Tabloyu Kopyala</b><small>Excel\'e, maile ya da WhatsApp\'a yapıştırınca tablo olarak gelir</small></span></button>'+
@@ -2083,8 +2083,8 @@ button,.btn,[data-git],label.btn{cursor:pointer}
     '<tr><td colspan="7" style="font-weight:bold;padding:2px 0 8px">'+esc(x.alt)+'</td></tr>'+
     '<tr>'+x.bas.map(t=>'<th style="border:1px solid #8a96b4;background:#0b1f4b;color:#ffffff;padding:4px 8px">'+esc(t)+'</th>').join('')+'</tr>'+
     x.sat.map(r=>'<tr>'+r.map(td).join('')+'</tr>').join('')+
-    '<tr><td colspan="7" style="font-weight:bold;padding-top:8px">Toplam Kayıtlı Araç: '+x.l.length+' · Giriş Yapan (İçeride): '+x.ic+' · Çıkış Yapan: '+x.cik+'</td></tr></table>';
-   const metin=[x.baslik,x.alt,'',x.bas.join('\t'),...x.sat.map(r=>r.join('\t')),'','Toplam Kayıtlı Araç\t'+x.l.length,'Giriş Yapan (İçeride)\t'+x.ic,'Çıkış Yapan\t'+x.cik].join('\n');
+    '<tr><td colspan="7" style="font-weight:bold;padding-top:8px">Giriş-Çıkış Yapan Araç: '+x.l.length+' · Giriş Yapan (İçeride): '+x.ic+' · Çıkış Yapan: '+x.cik+'</td></tr></table>';
+   const metin=[x.baslik,x.alt,'',x.bas.join('\t'),...x.sat.map(r=>r.join('\t')),'','Giriş-Çıkış Yapan Araç\t'+x.l.length,'Giriş Yapan (İçeride)\t'+x.ic,'Çıkış Yapan\t'+x.cik].join('\n');
    const ok=await panoyaKopyala(html,metin);
    exNot(ok?'Tablo kopyalandı. Excel\'e, maile ya da WhatsApp\'a uzun basıp Yapıştır de.':'Kopyalanamadı. "İndir" ya da "Gönder" seçeneğini kullan.');
    if(ok){const b=$('ex-kopya');b.classList.add('tamam');setTimeout(()=>b.isConnected&&b.classList.remove('tamam'),1500)}
@@ -3961,7 +3961,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-19h';
+ const SURUM='2026-12-19i';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
