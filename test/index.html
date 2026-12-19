@@ -659,7 +659,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
     <div><b>Malzeme Giriş - Çıkış</b><span>Gelen · Giden Araçlar</span></div>
    </button>
   </div>
-  <button class="bolum genis" id="vardiyaBtn" type="button"><img class="ic3" src="ikon/vardiya.webp" width="160" height="160" alt="" decoding="async"><div><b>Vardiya İşlemleri</b><span>Devriye · Vardiya Seçimi · Yedekleme</span></div><i aria-hidden="true">›</i></button>
+  <button class="bolum genis" id="vardiyaBtn" type="button"><img class="ic3" src="ikon/vardiya.webp" width="160" height="160" alt="" decoding="async"><div><b>Vardiya İşlemleri</b><span>Vardiya Seçimi · Devriye · Yedekleme</span></div><i aria-hidden="true">›</i></button>
   <section class="ozetK" id="ozetKart" aria-label="Anlık özet">
    <div class="ozetK-bas"><h2>Anlık Özet</h2><small id="oz-saat"></small></div>
    <div class="oz-grid" id="oz-grid"></div>
@@ -709,8 +709,8 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   <div class="bolumler">
    <button class="bolum" id="kullanicilarBtn" type="button" hidden><img class="ic3" src="ikon/kullanicilar.webp" width="160" height="160" alt="" decoding="async"><div><b>Kullanıcılar</b><span>Hesap Aç · Kapat</span></div></button>
    <button class="bolum" id="gorevliDuzenle" type="button" hidden><img class="ic3" src="ikon/gorevliler.webp" width="160" height="160" alt="" decoding="async"><div><b>Görevliler</b><span>Vardiya Durumu</span></div></button>
-   <button class="bolum" id="devriyeBtn" type="button"><img class="ic3" src="ikon/devriye.webp" width="160" height="160" alt="" decoding="async"><div><b>Devriye</b><span>Devriye Durumu</span></div></button>
    <button class="bolum" id="vsecBtn" type="button"><img class="ic3" src="ikon/vardiya.webp" width="160" height="160" alt="" decoding="async"><div><b>Vardiya Seçimi</b><span>Kapı · Gözcü Dağılımı</span></div></button>
+   <button class="bolum" id="devriyeBtn" type="button"><img class="ic3" src="ikon/devriye.webp" width="160" height="160" alt="" decoding="async"><div><b>Devriye</b><span>Devriye Durumu</span></div></button>
    <button class="bolum" id="sifreDegis" type="button" hidden><img class="ic3" src="ikon/sifre.webp" width="160" height="160" alt="" decoding="async"><div><b>Şifre Değiştir</b><span>Kendi Şifren</span></div></button>
    <button class="bolum" id="yedekBtn" type="button"><img class="ic3" src="ikon/yedek.webp" width="160" height="160" alt="" decoding="async"><div><b>Yedekleme</b><span>Yedek Al · Geri Yükle</span></div></button>
    <button class="bolum" id="kartRaporBtn" type="button" hidden><svg class="ic" viewBox="0 0 96 80" aria-hidden="true"><ellipse cx="48" cy="75" rx="34" ry="4" fill="#0b1f4b" opacity=".12"/><rect x="22" y="8" width="52" height="64" rx="6" style="fill:var(--ev)"/><rect x="28" y="16" width="40" height="50" rx="3" fill="#fff"/><rect x="36" y="4" width="24" height="10" rx="3" fill="#5a6784"/><rect x="34" y="44" width="7" height="16" rx="1.5" fill="#3b6fe0"/><rect x="45" y="34" width="7" height="26" rx="1.5" fill="#e0115f"/><rect x="56" y="26" width="7" height="34" rx="1.5" fill="#f0a92e"/><rect x="34" y="22" width="16" height="3" rx="1.5" fill="#dfe5f3"/></svg><div><b>Haftalık Rapor</b><span>Kart · Anahtar</span></div></button>
@@ -4144,7 +4144,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    ekran('v-vsplan','Vardiya Seçimi',VS[vsKod].ad,'Kapı ve Gözcü Dağılımı');vsGoster();
   }else if(h==='vardiya'){
    aktif=null;geriHedef='';
-   ekran('v-vardiya','Vem İlaç Güvenlik','Vardiya İşlemleri','Devriye · Vardiya Seçimi · Yedekleme');
+   ekran('v-vardiya','Vem İlaç Güvenlik','Vardiya İşlemleri','Vardiya Seçimi · Devriye · Yedekleme');
   }else if(h==='personel'){
    aktif={tur:'personel'};geriHedef='';
    ekran('v-personel','Vem İlaç Güvenlik','Personel Telefonları','Personel Rehberi');personelCiz();
@@ -4204,7 +4204,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-19q';
+ const SURUM='2026-12-19r';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
