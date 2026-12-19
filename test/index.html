@@ -1464,7 +1464,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   kaynak.kayitlar.forEach(r=>{const k=aPk(r.plaka);if(!k){tekil.push(r);return}const ic=!!(r.giris&&!r.cikis);
    if(!plY.has(k)){plY.set(k,tekil.length);tekil.push(r);return}
    const j=plY.get(k),e=tekil[j];if(ic&&!(e.giris&&!e.cikis))tekil[j]=r}); // aynı plaka bir kez; içerideyse içerideki satır kalır
-  aKayit=aSirala(tekil).map((r,i)=>{const ic=!!(r.giris&&!r.cikis);return {id:'d'+gun.replace(/-/g,'')+'-'+String(r.id||i).replace(/[^a-z0-9]/gi,'').slice(-12),plaka:r.plaka||'',ad:r.ad||'',poz:r.poz||'',marka:r.marka||'',giris:ic?r.giris:'',cikis:'',devir:ic?(r.devir||kGun):''}});
+  aKayit=tekil.map((r,i)=>{const ic=!!(r.giris&&!r.cikis);return {id:'d'+gun.replace(/-/g,'')+'-'+String(r.id||i).replace(/[^a-z0-9]/gi,'').slice(-12),plaka:r.plaka||'',ad:r.ad||'',poz:r.poz||'',marka:r.marka||'',giris:ic?r.giris:'',cikis:'',devir:ic?(r.devir||kGun):''}});
   aKaydet();aCiz();
   const icK=aKayit.filter(r=>r.devir).length;
   $('a-not').textContent=gunYaz(kGun)+' tarihindeki '+aKayit.length+' araç bugüne aktarıldı; saatler temizlendi.'+(icK?' '+icK+' araç çıkış yapmadığı için içeride olarak taşındı (giriş saatinin altında tarihi yazıyor).':'');
@@ -1473,18 +1473,6 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  let aDuzeltGun='';
  // Taşınan kayıt, girdiği günden itibaren herhangi bir günün listesinde (aynı plaka + aynı giriş saati) çıkış yapmış mı?
  const aPk=t=>String(t||'').toLocaleUpperCase('tr-TR').replace(/[^0-9A-ZÇĞİÖŞÜ]/g,'');
- // Şirketin "Araç Giriş - Çıkış Formu" sırası: tablo bu sırayla dizilir, listede olmayan araçlar sona eklenir
- const ARAC_FORM=[["34 VV 1051","Vedat Demirci","Yönetim Kurulu Başkanı","Siyah Range Rover"],["34 MRD 42","Murat Demirci","Kurucu Ortak/Yönetim","Siyah Mercedes Vito"],["34 GGB 852","Erhan Baş","Genel Müdür","Füme Mercedes"],["34 GTN 168","Ayhan Uslu","Üretim Tesisleri Grup Direktörü","Beyaz Mercedes"],["34 EGR 363","Cem Divrikoğlu","Fiziksel Var. Yön. Direktörü","Siyah Passat"],["34 ELJ 081","Ersan Kobak","Mühendislik Bakım ve Projeler Direktörü","Siyah Passat"],["34 ELJ 082","Tufan Şahan","Kalite Direktörlüğü","Siyah Passat"],["34 ELJ 086","Serdar Güneşçi","Mali İşler Direktörü","Siyah Passat"],["34 ELJ 087","Cemal Şenol","Üretim Direktörü","Siyah Passat"],["34 PJM 895","Ayşe Akyıl","Patent Müdürü","Gri Megan"],["34 KCN 817","Ali Osman Sarıkaya","AR-GE Formulasyon Müdürü","Lacivert Megan"],["34 KCN 832","Kerem Ülkü","Depo ve Lojistik Müdürü","Lacivert Megan"],["34 KCN 835","Emel Burmaoğlu","Kalite Kontrol Müdürü","Lacivert Megan"],["34 KCN 839","Özcan Çetin","Satın Alma Müdürü","Lacivert Megan"],["34 KCN 841","Emine Yılmaz Soykurum","Mikrobiyoloji Müdürü","Lacivert Megan"],["34 KCN 844","Emre Güller","Eğitim Departmanı","Lacivert Megan"],["34 KCN 846","Adnan Dağlı","Mühendislik Bakım Müdürü","Lacivert Megan"],["34 KCN 847","Merve Severoğlu","Müdür","Lacivert Megan"],["34 KCN 849","Burhan Ayhan","Üretim Müdürü","Lacivert Megan"],["34 KCN 851","Yasemin Şahin","AR-GE Grup Müdürü","Lacivert Megan"],["34 KCN 852","Murat Geçkin","İş Sağlığı ve Güvenliği Müdürü","Lacivert Megan"],["34 KCN 856","Canan Gürdal","Kalite Güvence Grup Müdürü","Lacivert Megan"],["34 KCN 987","Hatice Yeltekin","Üretim Planlama Müdürü","Lacivert Megan"],["34 KDZ 108","Çağlar Baydar","AR-GE Üretim Teknolojileri ve Proses İyileştirme Müdürü","Lacivert Megan"],["34 KDZ 111","Fatih Gülcü","AR-GE Farmasötik Geliştirme Müdürü","Lacivert Megan"],["34 KFE 831","Ezgi Mollaoğlu","AR-GE Analitik Geliştirme Müdürü","Gri Megan"],["34 KFE 836","Adem Akın","Kalite Kontrol Müdürü","Lacivert Megan"],["34 MEN 907","Kenan Çınar","Üretim Yöneticisi","Mavi Clio"],["34 MEN 908","Bekir Hasarlı","Elektrik Grup Şefi","Mavi Clio"],["34 MEN 909","Gürkan Derin","Üretim Yöneticisi","Mavi Clio"],["34 MEN 913","Engin Tatlı","Mekanik Bakım Yönetici","Mavi Clio"],["34 MEN 935","İsmail Şentürk","Bilgi İşlem Yöneticisi","Mavi Clio"],["34 MEN 895","Erdi Kuruoğlu","Üretim Yöneticisi","Mavi Clio"],["34 MEN 896","Deniz Konyalı","Kalite Sistemleri Yöneticisi","Mavi Clio"],["34 MEN 931","Tayfun Keşkin","Mekanik Grup Şefi","Mavi Clio"],["34 MEN 938","Numan Coşkun","Steril Üretim Yönetici","Mavi Clio"],["34 MEN 941","Ertaç Tabak","Teknoloji Transferi Takım Lideri","Mavi Clio"],["34 MEN 942","Musa Karabacak","İnşaat Grup Şefi","Mavi Clio"],["34 PMJ 842","Hasan Doğan","Bilgi İşlem Müdürü","Gri Megan"],["34 PMJ 907","Nur Karahan","İnsan Kaynakları Müdürü","Gri Megan"],["34 PMJ 983","Erol Genç","Muhasebe ve Finans Müdürü","Gri Megan"],["34 HZY 911","Samet Keten","İdari İşler ve Filo Yöneticisi","Gri Clio"],["35 GD 9161","Gözde Özdemir","Kalite Güvence Yöneticisi","Gri Mercedes"],["35 AYV 486","Işıl Mutaf","Validasyon Yöneticisi","Kırmızı Seat"],["39 ADJ 522","Cihat Kurubaş","Muhasebe Yöneticisi","Mor Nissan"],["41 JA 503","Ahmet İdiz","Validasyon Yöneticisi","Kahverengi i20"],["43 EZ 950","Muhittin Aydın","Muhasebe Yöneticisi","Siyah Opel"],["59 PV 802","Hakan Başaran","Proje Kalite Yöneticisi","Eski Kırmızı Clio"],["59 APP 876","Cüneyt Başaran","Üretim Yönetici","T-Roc"],["59 AJN 357","Senem Burcu Öztürk","AR-GE Yöneticisi","Gri Opel"],["59 AKH 723","Sercan Çelikpençe","Üretim Yöneticisi","Kırmızı MG"],["59 ANG 549","Muhammed Sönmez","Stabilite Yöneticisi","Krem T-Cross"],["39 ABY 399","Begüm Eken","Yurt Dışı Satın Alma","Gri Egea"],["34 CFU 217","ÇOSB Meydan","","Ford Minibüs"],["34 EPP 038","ÇOSB Meydan","","Kamyon"],["34 KCN 823","ÇOSB Meydan","","Lacivert Megan"],["34 HKJ 731","ÇOSB Meydan","","Lacivert Megan"],["34 MEN 893","ÇOSB Meydan","","Mavi Clio"]];
- const aFormSira=new Map(ARAC_FORM.map((x,i)=>[aPk(x[0]),i]));
- const aSirala=l=>l.map((r,i)=>({r,i,s:aFormSira.has(aPk(r.plaka))?aFormSira.get(aPk(r.plaka)):1e6+i})).sort((a,b)=>a.s-b.s||a.i-b.i).map(o=>o.r);
- // Formdaki 58 aracı tabloya uygula: sıra + isim/görev/marka formdan; eksik araçlar saatleri boş eklenir
- const aFormUygula=l=>{
-  l=Array.isArray(l)?l:[];const kul=new Set(),out=[];
-  ARAC_FORM.forEach(([plaka,ad,poz,marka])=>{const k=aPk(plaka),j=l.findIndex((r,x)=>!kul.has(x)&&aPk(r.plaka)===k);
-   if(j>=0){kul.add(j);out.push({...l[j],plaka,ad,poz,marka})}else out.push({id:yeniId('a'),plaka,ad,poz,marka,giris:'',cikis:'',devir:''})});
-  l.forEach((r,x)=>{if(!kul.has(x))out.push(r)});
-  return out;
- };
  const aOncedeAcik=(r,liste)=>liste.some(x=>x&&x.giris&&!x.cikis&&aPk(x.plaka)===aPk(r.plaka));
  const aDevirCikmis=(r,gunler)=>Object.entries(gunler).some(([g,l])=>g>=r.devir&&Array.isArray(l)&&l.some(x=>x&&x.cikis&&x.giris===r.giris&&aPk(x.plaka)===aPk(r.plaka)));
  const aDevirDuzelt=async gun=>{
@@ -3425,20 +3413,8 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   const l=q?tum.filter(([pk,v])=>trKucuk(pk+' '+(v.ad||'')+' '+(v.poz||'')+' '+(v.marka||'')).includes(q)):tum;
   const ilk=!$('pl-ara');
   if(ilk)ac('<div class="sayfa-bas"><h3>Plaka Listesi</h3><button class="kapatX" type="button" id="pl-kapat">✕ Kapat</button></div>'+
-   '<div class="pl-form"><button class="btn" type="button" id="pl-formUygula" style="width:100%">Şirket Formuna Göre Diz ('+ARAC_FORM.length+' araç)</button><p class="not" id="pl-formNot" style="margin:6px 0 0">Bugünkü tablo formdaki sıraya dizilir; isim, görev ve marka formdan alınır, eksik araçlar eklenir. Giriş-çıkış saatleri değişmez.</p></div>'+
    '<p class="not" style="margin:10px 0 8px">Kayıtlı araçlar ('+tum.length+'). Düzeltmek için plakaya dokun.</p><input id="pl-ara" placeholder="Plaka, isim ya da marka ara" autocomplete="off" style="margin-bottom:10px"><ul class="gl" id="pl-liste"></ul>');
   $('pl-liste').innerHTML=l.length?l.map(([pk,v])=>'<li><button type="button" class="pl-sat" data-pl="'+esc(pk)+'"><b>'+esc(pk)+'</b><small>'+esc(v.ad||'—')+(v.poz?' · '+esc(v.poz):'')+'</small><small class="m">'+esc(v.marka||'')+'</small></button></li>').join(''):'<li style="color:var(--muted);font-weight:500">Sonuç yok.</li>';
-  if(ilk)silButonu($('pl-formUygula'),async()=>{
-   const b=$('pl-formUygula'),gun=gunAnahtar(new Date());b.disabled=true;b.textContent='Diziliyor…';
-   try{
-    ARAC_FORM.forEach(([plaka,ad,poz,marka])=>{veri.plakalar[plaka]={ad,poz,marka}});kaydet();
-    if(db){const {m}=await ortakYaz('arac/'+gun,sv=>({kayitlar:aFormUygula(sv&&Array.isArray(sv.kayitlar)?sv.kayitlar:(aGun===gun?aKayit:[])),t:Date.now()}));
-     if(aGun===gun){aKayit=kopya(m.kayitlar);aTaban=kopya(m.kayitlar);aT=m.t;try{localStorage.setItem(aKey(gun),JSON.stringify({kayitlar:aKayit,t:aT}))}catch(e){}}}
-    else if(aGun===gun){aKayit=aFormUygula(aKayit);aKaydet()}
-    aCiz();hareket('Personel Araçları: bugünkü tablo şirket formu sırasına göre dizildi ('+ARAC_FORM.length+' araç)');
-    b.textContent='Dizildi ✓';$('pl-formNot').textContent='Bugünkü tablo formdaki sıraya dizildi. Yarından itibaren tablo bu sırayla aktarılır.';plakaListe($('pl-ara').value);
-   }catch(e){b.disabled=false;b.textContent='Şirket Formuna Göre Diz ('+ARAC_FORM.length+' araç)';$('pl-formNot').textContent='Dizilemedi, internet bağlantını kontrol edip tekrar dene.'}
-  },'Emin misin? Tekrar bas');
   if(ilk){$('pl-kapat').addEventListener('click',kapat);$('pl-ara').addEventListener('input',()=>plakaListe($('pl-ara').value));
    $('pl-liste').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(b)plakaForm(b.dataset.pl)})}
  };
@@ -3940,7 +3916,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-19c';
+ const SURUM='2026-12-19b';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
