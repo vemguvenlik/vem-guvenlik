@@ -549,6 +549,9 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  .btn:not(.ana):hover{box-shadow:0 4px 12px rgba(11,31,75,.12)}
 }
 
+.vs-izgara>.vs-k:first-child{grid-column:1/-1}
+.vs-formB{width:100%;margin-top:16px;min-height:56px;font-size:17px}
+.gf-onizle img{max-width:420px;margin:0 auto;display:block}
 /* ---- Vardiya Seçimi ---- */
 .vs-izgara{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
 .vs-k{margin:0!important;padding:14px 16px 16px}
@@ -676,6 +679,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   <div class="tg-gun"><button type="button" class="tg-ok" id="vs-gunGeri" aria-label="Önceki gün">‹</button><label class="tg-gunMetin"><span id="vs-gunMetin"></span><input type="date" id="vs-gunSec" aria-label="Tarih seç"></label><button type="button" class="tg-ok" id="vs-gunIleri" aria-label="Sonraki gün">›</button><button type="button" class="tg-bugunB" id="vs-bugun" hidden>Bugün</button></div>
   <p class="not" id="vs-aralik" style="margin:8px 2px 0"></p>
   <div class="vs-izgara" id="vs-liste"></div>
+  <button class="btn ana vs-formB" id="vs-form" type="button">📄 Form Olarak Hazırla</button>
   <p class="not" id="vs-not" style="margin-top:10px"></p>
  </section>
  <section class="view" id="v-kullanicilar" hidden>
@@ -2424,7 +2428,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
 
  // ---------- Vardiya Seçimi (kapı/gözcü dağılımı, ortak kayıt) + vardiya bitince otomatik çıkış ----------
  const VS={'08':{ad:'08:00 / 16:00 Vardiyası',kisa:'08:00/16:00',bas:8,bit:16},'16':{ad:'16:00 / 00:00 Vardiyası',kisa:'16:00/00:00',bas:16,bit:24},'00':{ad:'00:00 / 08:00 Vardiyası',kisa:'00:00/08:00',bas:0,bit:8}};
- const VS_NOKTA=[['A','A Kapı','#3b6fe0'],['B','B Kapı','#e0115f'],['C','C Kapı','#11895f'],['D','D Kapı','#f0a92e'],['G1','Gözcü-1','#7c5cd6'],['G2','Gözcü-2','#0ea5b7']];
+ const VS_NOKTA=[['AM','Vardiya Amiri','#94a3b8'],['A','A Kapı','#3b6fe0'],['B','B Kapı','#e0115f'],['C','C Kapı','#11895f'],['D','D Kapı','#f0a92e'],['G1','Gözcü-1','#7c5cd6'],['G2','Gözcü-2','#0ea5b7']];
  const VS_MAX=5,VS_PAY=10*60e3;
  const vsAdN=a=>trKucuk(String(a||'').trim().replace(/\s+/g,' '));
  const vsGunTarih=g=>{const [y,m,d]=g.split('-').map(Number);return new Date(y,m-1,d)};
@@ -2526,6 +2530,56 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  };
  setInterval(()=>{vsHazirla();vsKontrol()},20000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){vsHazirla();vsKontrol()}});
+
+ // ---- Güvenlik Günlük Görevlendirme Formu (Vardiya Seçimi → hazır form, dikey A4) ----
+ const GF=(()=>{
+  const K=2,W=1055*K,H=1491*K,X=[63.5,264.5,588.5,862.5,991],UST=357.5,TABAN=1300;
+  const TNR='"Times New Roman",Times,"Liberation Serif",serif',ARI='Arial,"Helvetica Neue",Helvetica,"Liberation Sans",Roboto,sans-serif';
+  const res={};const yukle=src=>{if(!res[src])res[src]=new Promise((ok,red)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>{delete res[src];red(new Error('resim'))};im.src=src});return res[src]};
+  const gruplar=(g,k)=>[['GÜVEN 1','VARDİYA AMİRİ','AM',1],['GÜVEN 2','A KAPISI','A',3],['GÜVEN 3','B KAPISI','B',3],['GÜVEN 4','C KAPISI','C',1],['GÜVEN 5','D KAPISI','D',1],['GÜVEN 6','GÖZCÜ 1','G1',1],['GÜVEN 7','GÖZCÜ 2','G2',1],['','','',1],['','','',1]]
+   .map(([t,n,kod,b])=>{const l=kod?vsListe(g,k,kod):[];return {t,n,l,s:Math.max(b,l.length)}});
+  const uret=async(g,k)=>{
+   const [ust,alt]=await Promise.all([yukle('form-gorev-ust.png'),yukle('form-gorev-alt.png')]);
+   const gr=gruplar(g,k),N=gr.reduce((a,x)=>a+x.s,0),h=Math.min(41.6,(TABAN-UST)/N),son=UST+N*h;
+   const tv=document.createElement('canvas');tv.width=W;tv.height=H;const x=tv.getContext('2d');
+   x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(ust,0,0,W,ust.height*W/ust.width);
+   x.scale(K,K);x.fillStyle='#000';x.strokeStyle='#000';
+   const cizgi=(x0,y0,x1,y1,k)=>{x.lineWidth=k;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke()};
+   // Vardiya saati ve tarih
+   const bit=new Date(vsBitis(g,k));x.textBaseline='alphabetic';x.textAlign='left';
+   x.font='700 15px '+ARI;x.fillText(iki(VS[k].bas)+':00 - '+iki(bit.getHours())+':00',212,300);
+   x.fillText(F496.tarih(g),652,300);
+   // Satırlar
+   let y=UST;const yaz=(t,x0,x1,y0,y1,f,boy,orta)=>{if(!t)return;let b=boy;x.font=f.replace('#',b);while(b>9&&x.measureText(t).width>x1-x0-10){b-=.5;x.font=f.replace('#',b)}x.textAlign=orta?'center':'left';x.textBaseline='middle';x.fillText(t,orta?(x0+x1)/2:x0+4,(y0+y1)/2+1)};
+   gr.forEach((G,gi)=>{const y1=y+G.s*h;
+    yaz(G.t,X[0],X[1],y,y1,'#px '+TNR,Math.min(16,h*.45));yaz(G.n,X[1],X[2],y,y1,'#px '+TNR,Math.min(16,h*.45));
+    for(let i=0;i<G.s;i++){const a=y+i*h;yaz(G.l[i]||'',X[2],X[3],a,a+h,'700 #px '+ARI,Math.min(16,h*.48),false);if(i)cizgi(X[2],a,X[4],a,1.4)}
+    if(gi<gr.length-1)cizgi(X[0],y1,X[4],y1,1.6);y=y1});
+   [X[1],X[2],X[3]].forEach(v=>cizgi(v,UST,v,son,1.6));
+   cizgi(X[0]-1.5,UST,X[4]+1.5,UST,3);cizgi(X[0],UST,X[0],son+1.5,3.2);cizgi(X[4],UST,X[4],son+1.5,3.2);cizgi(X[0]-1.5,son,X[4]+1.5,son,3);
+   x.setTransform(1,0,0,1,0,0);
+   x.drawImage(alt,570*K,Math.round((son+95)*K),alt.width*K/2,alt.height*K/2);
+   return [{jpeg:await F496.jpegYap(tv),w:W,h:H,tuval:tv}];
+  };
+  return {uret,dosyaAdi:(g,k)=>'Gorevlendirme_Formu_'+F496.tarih(g).replace(/\./g,'-')+'_'+VS[k].kisa.replace(/:00/g,'').replace('/','-')+'.pdf'};
+ })();
+ const gfAc=()=>{
+  const k=vsKod,g=vsGun,yazi='Güvenlik Günlük Görevlendirme Formu · '+VS[k].kisa.replace('/',' - ')+' · '+F496.tarih(g),ad=GF.dosyaAdi(g,k);
+  ac('<div class="sayfa-bas"><h3>Görevlendirme Formu</h3><button class="kapatX" type="button" id="gf-kapat">✕ Kapat</button></div><p class="not" style="margin:10px 0 12px">'+esc(VS[k].ad)+' · '+esc(F496.tarih(g))+'. İmza sütunu boş kalır, elle imzalanır.</p>'+
+   '<div class="ex-sec"><button type="button" class="ex-b ana" id="gf-gonder" disabled><span class="ex-i">📄</span><span><b>Mail / WhatsApp ile Gönder</b><small>Doldurulmuş form PDF olarak gider</small></span></button>'+
+   '<button type="button" class="ex-b" id="gf-indir" disabled><span class="ex-i">💾</span><span><b>Formu İndir</b><small>PDF · yazdırmaya hazır</small></span></button></div><p class="not" id="gf-not" role="status" style="margin-top:10px"></p>'+
+   '<h4 class="tg-c-bas">Form Önizleme <small>büyütmek için dokun</small></h4><div class="tg-c-onizle gf-onizle" id="gf-onizle"><p class="not">Form hazırlanıyor…</p></div>');
+  let pdf=null,url='';const n=t=>{const e=$('gf-not');if(e)e.textContent=t};
+  GF.uret(g,k).then(sf=>{if(!$('gf-onizle'))return;pdf=F496.pdf(sf,'Guvenlik Gunluk Gorevlendirme Formu');url=URL.createObjectURL(new Blob([sf[0].jpeg],{type:'image/jpeg'}));
+   $('gf-onizle').innerHTML='<button type="button" class="tg-c-sf" aria-label="Formu büyüt"><img src="'+url+'" alt="Görevlendirme formu"></button>';['gf-gonder','gf-indir'].forEach(i=>$(i).disabled=false)})
+   .catch(()=>{if($('gf-onizle'))$('gf-onizle').innerHTML='<p class="hata">Form hazırlanamadı. İnternet bağlantını kontrol edip tekrar aç.</p>'});
+  $('gf-kapat').addEventListener('click',()=>{if(url)URL.revokeObjectURL(url);kapat()});
+  $('gf-onizle').addEventListener('click',e=>{const b=e.target.closest('.tg-c-sf');if(!b)return;const d=document.createElement('div');d.className='tg-c-buyuk';d.innerHTML='<button type="button" class="kapatX">✕ Kapat</button><div class="tg-c-kay"><img src="'+b.querySelector('img').src+'" alt="Form"></div>';document.body.appendChild(d);d.querySelector('.kapatX').addEventListener('click',()=>d.remove())});
+  const blob=()=>new Blob([pdf],{type:'application/pdf'});
+  $('gf-gonder').addEventListener('click',async()=>{if(!pdf)return;try{const r=await dosyaPaylas(blob(),ad,'application/pdf',yazi);n(r==='paylasildi'?'Form paylaşıldı.':'Bu cihaz doğrudan paylaşımı desteklemiyor; form indirildi.');hareket('Görevlendirme formu paylaşıldı ('+VS[k].kisa+' · '+gunYaz(g)+')')}catch(e){n(e&&e.name==='AbortError'?'Gönderme iptal edildi.':'Form paylaşılamadı, tekrar dene.')}});
+  $('gf-indir').addEventListener('click',()=>{if(!pdf)return;const u=URL.createObjectURL(blob()),a=document.createElement('a');a.href=u;a.download=ad;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);n('Form indirildi ('+ad+').')});
+ };
+ $('vs-form').addEventListener('click',gfAc);
 
  // ---------- Hareketler (kim, ne zaman, ne yaptı) ----------
  const HKEY='gn-hareket-yerel',SONG='gn-son-gorulen';
@@ -2927,13 +2981,13 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   const pdf=(sayfalar,baslik)=>{
    const enc=new TextEncoder(),par=[],ofs=[];let n=0;
    const ek=x=>{const b=typeof x==='string'?enc.encode(x):x;par.push(b);n+=b.length};
-   const PW=841.68,PH=595.2,N=sayfalar.length,top=3+N*3;
+   const N=sayfalar.length,top=3+N*3;
    ek('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');
    const nes=(i,s)=>{ofs[i]=n;ek(i+' 0 obj\n'+s+'\nendobj\n')};
    nes(1,'<</Type/Catalog/Pages 2 0 R>>');
    nes(2,'<</Type/Pages/Count '+N+'/Kids['+sayfalar.map((_,k)=>(3+k*3)+' 0 R').join(' ')+']>>');
    sayfalar.forEach((s,k)=>{
-    const p=3+k*3,ic='q '+PW+' 0 0 '+PH+' 0 0 cm /Im0 Do Q';
+    const PW=s.h>s.w?595.2:841.68,PH=s.h>s.w?841.68:595.2,p=3+k*3,ic='q '+PW+' 0 0 '+PH+' 0 0 cm /Im0 Do Q';
     nes(p,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Resources<</XObject<</Im0 '+(p+2)+' 0 R>>/ProcSet[/PDF/ImageC]>>/Contents '+(p+1)+' 0 R>>');
     nes(p+1,'<</Length '+ic.length+'>>\nstream\n'+ic+'\nendstream');
     ofs[p+2]=n;ek((p+2)+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+s.w+'/Height '+s.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+s.jpeg.length+'>>\nstream\n');ek(s.jpeg);ek('\nendstream\nendobj\n');
@@ -2961,7 +3015,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   const KAPI={a:'A Kapı',b:'B Kapı'};
   const dosyaAdi=(kapi,gun)=>'Taseron_Giris_Cikis_'+String(kapi).toUpperCase()+'_Kapi_'+tarih(gun).replace(/\./g,'-')+'.pdf';
   const malzemeDosyaAdi=(tur,kapi,gun)=>MALZEME[tur].dosya+'_'+String(kapi).toUpperCase()+'_Kapi_'+tarih(gun).replace(/\./g,'-')+'.pdf';
-  return {SATIR,FORMLAR,MALZEME,satirlar,malzemeSatirlar,sayfaSay,sayfaCiz,uret,pdf,tarih,dosyaAdi,malzemeDosyaAdi,KAPI};
+  return {SATIR,FORMLAR,MALZEME,satirlar,malzemeSatirlar,sayfaSay,sayfaCiz,uret,pdf,tarih,dosyaAdi,malzemeDosyaAdi,KAPI,jpegYap};
  })();
  /*F496-BITIS*/
  // ---- Çıktı Al (taşeron): Hazır Form (PDF) + Excel
@@ -4091,7 +4145,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-19k';
+ const SURUM='2026-12-19l';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
