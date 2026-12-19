@@ -214,6 +214,10 @@ a.bolum{text-decoration:none}
 .an-g{list-style:none;margin:0;padding:0;display:grid;gap:6px}.an-g li{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}.an-g small{display:block;color:var(--muted)}.an-g b.km{float:right;color:var(--c1)}
 .an-k.gec{border-width:2px;border-color:#f5a524}.an-k .gecY{color:#b45309!important;font-weight:800}
 .pl-sat{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0;color:var(--ink);cursor:pointer;min-height:44px!important}.pl-sat b{display:block;font:800 16px "Red Hat Display",system-ui,sans-serif}.pl-sat small{display:block;font-weight:600;font-size:13px;color:var(--muted)}.pl-sat small.m{color:var(--acc)}
+.tg-c-bas{margin:16px 0 8px;font:800 15px "Red Hat Display",system-ui,sans-serif;color:var(--ink)}.tg-c-bas small{color:var(--muted);font-weight:700;font-size:12px;margin-left:4px}
+.tg-c-onizle{display:grid;gap:8px;margin-bottom:10px}.tg-c-sf{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}.tg-c-sf img{display:block;width:100%;height:auto}.tg-c-sf span{position:absolute;right:6px;bottom:6px;background:rgba(6,13,34,.7);color:#fff;font:700 12px system-ui,sans-serif;padding:2px 7px;border-radius:8px}
+.tg-c-buyuk{position:fixed;inset:0;z-index:50;background:rgba(6,13,34,.92);display:flex;flex-direction:column}.tg-c-buyuk .kapatX{align-self:flex-end;margin:calc(10px + env(safe-area-inset-top)) 12px 8px}.tg-c-kay{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}.tg-c-kay img{display:block;width:max(100%,1300px);height:auto;background:#fff}
+.ex-b:disabled{opacity:.55;cursor:default}
 .ex-sec{display:grid;gap:10px}.ex-b{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:64px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
 .ex-b b{display:block;font:800 16px "Red Hat Display",system-ui,sans-serif}.ex-b small{display:block;color:var(--muted);font-weight:600;font-size:13px;line-height:1.3}.ex-b .ex-i{font-size:24px;flex:none}
 .ex-b.ana{background:#1f7a4d;border-color:#1f7a4d;color:#fff}.ex-b.ana small{color:#d6f0e2}.ex-b.tamam{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 35%,transparent)}
@@ -2505,6 +2509,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   $('tg-ozet').innerHTML='<div class="ic"><small>İçeride</small><b>'+ic.length+'</b></div><div><small>Giren / Çıkan</small><b>'+l.filter(r=>!r.devir).length+' / '+cik.length+'</b></div><div><small>Boş Kart</small><b>'+(bug?tgBos(tgKapi,tgGrup).length:'–')+'</b><span>'+(G?G.aralik.replace('/','–'):'')+'</span></div>';
   $('tg-yeni').hidden=!bug;$('tg-toplu').hidden=!bug||tgGrup!=='taseron';$('tg-dug').classList.toggle('tek',tgGrup!=='taseron');
   $('tg-eski').hidden=bug;
+  $('tg-excel').textContent=tgGrup==='taseron'?'Çıktı Al · Hazır Form / Excel':'Excel\'e Aktar';if(tgCiktiYenile)tgCiktiYenile();
   const q=trKucuk(tgAra.trim()),ar=r=>!q||trKucuk([r.kart,r.ad,r.firma,r.ziyaret,r.plaka].join('|')).includes(q);
   const sir=(a,b2)=>(a.giris||'').localeCompare(b2.giris||'')||Number(a.kart)-Number(b2.kart);
   const li=ic.filter(ar).sort(sir),lc=l.filter(r=>!(r.giris&&!r.cikis)).filter(ar).sort((a,b2)=>(b2.cikis||'').localeCompare(a.cikis||''));
@@ -2695,6 +2700,146 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   $('tg-x-gonder').addEventListener('click',async()=>{try{const r=await dosyaPaylas(tgExcelDosya(x),x.ad);xn(r==='paylasildi'?'Excel dosyası paylaşıldı.':'Bu cihaz doğrudan paylaşımı desteklemiyor; dosya indirildi.')}catch(e){xn(e&&e.name==='AbortError'?'Gönderme iptal edildi.':'Dosya paylaşılamadı, tekrar dene.')}});
   $('tg-x-indir').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([tgExcelDosya(x)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=document.createElement('a');a.href=u;a.download=x.ad;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);xn('Dosya indirildi.')});
  };
+ /*F496-BASLA*/
+ // FORM.01496 Taşeron Giriş-Çıkış Takip Formu: taranmış boş formun üstüne kayıtları yazar, PDF yapar.
+ // Bu blok 21:00 maili için sunucu tarafında da aynen kullanılır (.github/rapor/gonder.mjs); dışarıya bağımlılığı yok.
+ const F496=(()=>{
+  // Ölçüler, formun 300 dpi yatay taramasına göre (3507 x 2480 piksel)
+  const W=3507,H=2480,SATIR=10;
+  const SUT=[253,529,724,1139,1578,1935,2264,2540,2814,3198];
+  const CIZ=[939,1051,1163.5,1277.5,1390.5,1503.5,1615.5,1728,1840.5,1952.5,2066];
+  const EGIM=-0.00238; // tarama hafif eğik: sağa doğru çizgiler biraz yukarı çıkıyor
+  const YAZI='Arial,"Helvetica Neue",Helvetica,"Liberation Sans",Roboto,sans-serif';
+  const RENK='#14181f';
+  const iki=n=>String(n).padStart(2,'0');
+  const tarih=g=>{const [y,m,d]=String(g).split('-');return d+'.'+m+'.'+y};
+  const kisa=g=>{const [,m,d]=String(g).split('-');return d+'.'+m};
+  // Kayıtları forma yazılacak satırlara çevirir (sadece taşeron, verilen kapı)
+  const satirlar=(kayitlar,gun,bugun,kapi)=>{
+   const l=(Array.isArray(kayitlar)?kayitlar:[]).filter(r=>r&&r.kapi===kapi&&r.grup==='taseron')
+    .slice().sort((a,c)=>(a.giris||'').localeCompare(c.giris||'')||Number(a.kart)-Number(c.kart));
+   return l.map(r=>{
+    const cik=r.cikis?(r.cikis+(r.kartYok?'\nKart verilmedi':'')):(gun<bugun?'Devretti':'');
+    return [tarih(gun),String(r.kart||''),r.ad||'',r.firma||'',r.bolum||'',r.plaka||'',(r.giris||'')+(r.devir?'\n('+kisa(r.devir)+')':''),cik,''];  // Kontrol Eden elle imzalanır, boş kalır
+   });
+  };
+  const yIc=(i,x)=>CIZ[i]+EGIM*(x-500);
+  const sigdir=(ctx,t,en,boy,min)=>{let b=boy;ctx.font=b+'px '+YAZI;while(b>min&&ctx.measureText(t).width>en){b-=1;ctx.font=b+'px '+YAZI}return b};
+  const bol=(ctx,t,en)=>{ // iki satıra en dengeli bölme
+   const k=t.split(/\s+/);if(k.length<2)return null;let en_i=null,en_f=1e9;
+   for(let i=1;i<k.length;i++){const a=k.slice(0,i).join(' '),b=k.slice(i).join(' ');const f=Math.max(ctx.measureText(a).width,ctx.measureText(b).width);if(f<en_f){en_f=f;en_i=[a,b]}}
+   return en_i;
+  };
+  const hucre=(ctx,t,x0,x1,y0,y1)=>{
+   t=String(t||'').replace(/[ \t]+/g,' ').trim();if(!t)return;
+   const en=x1-x0-28,orta=(x0+x1)/2,ym=(y0+y1)/2;
+   let sat;
+   if(t.includes('\n')){const [a,b]=t.split('\n');ctx.font='38px '+YAZI;const b1=sigdir(ctx,a,en,38,20);const b2=Math.min(b1,sigdir(ctx,b,en,28,16));sat=[[a,b1],[b,b2]]}
+   else{ctx.font='40px '+YAZI;
+    if(ctx.measureText(t).width<=en)sat=[[t,40]];
+    else{ctx.font='34px '+YAZI;const p=bol(ctx,t,en);
+     if(p){let b=34;ctx.font=b+'px '+YAZI;while(b>20&&Math.max(ctx.measureText(p[0]).width,ctx.measureText(p[1]).width)>en){b-=1;ctx.font=b+'px '+YAZI}sat=[[p[0],b],[p[1],b]]}
+     else sat=[[t,sigdir(ctx,t,en,40,18)]]}}
+   ctx.fillStyle=RENK;ctx.textAlign='center';ctx.textBaseline='middle';
+   if(sat.length===1){ctx.font=sat[0][1]+'px '+YAZI;ctx.fillText(sat[0][0],orta,ym+2)}
+   else{const h1=sat[0][1],h2=sat[1][1],ara=6,top=h1+h2+ara,ust=ym-top/2;
+    ctx.font=h1+'px '+YAZI;ctx.fillText(sat[0][0],orta,ust+h1/2+2);ctx.font=h2+'px '+YAZI;ctx.fillText(sat[1][0],orta,ust+h1+ara+h2/2+2)}
+  };
+  const sayfaSay=n=>Math.max(1,Math.ceil(n/SATIR));
+  // Bir sayfayı tuvale çizer. resim: boş formun yatay görüntüsü
+  const sayfaCiz=(tuval,resim,sat)=>{
+   const ctx=tuval.getContext('2d'),S=tuval.width/W;
+   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,tuval.width,tuval.height);
+   ctx.drawImage(resim,0,0,tuval.width,tuval.height);
+   ctx.setTransform(S,0,0,S,0,0);
+   sat.forEach((r,i)=>{r.forEach((v,j)=>{const xm=(SUT[j]+SUT[j+1])/2;hucre(ctx,v,SUT[j]+3,SUT[j+1]-3,yIc(i,xm)+3,yIc(i+1,xm)-3)})});
+   ctx.setTransform(1,0,0,1,0,0);
+  };
+  // Tek görüntülü sayfalardan PDF (JPEG'ler olduğu gibi gömülür)
+  const pdf=(sayfalar,baslik)=>{
+   const enc=new TextEncoder(),par=[],ofs=[];let n=0;
+   const ek=x=>{const b=typeof x==='string'?enc.encode(x):x;par.push(b);n+=b.length};
+   const PW=841.68,PH=595.2,N=sayfalar.length,top=3+N*3;
+   ek('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');
+   const nes=(i,s)=>{ofs[i]=n;ek(i+' 0 obj\n'+s+'\nendobj\n')};
+   nes(1,'<</Type/Catalog/Pages 2 0 R>>');
+   nes(2,'<</Type/Pages/Count '+N+'/Kids['+sayfalar.map((_,k)=>(3+k*3)+' 0 R').join(' ')+']>>');
+   sayfalar.forEach((s,k)=>{
+    const p=3+k*3,ic='q '+PW+' 0 0 '+PH+' 0 0 cm /Im0 Do Q';
+    nes(p,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Resources<</XObject<</Im0 '+(p+2)+' 0 R>>/ProcSet[/PDF/ImageC]>>/Contents '+(p+1)+' 0 R>>');
+    nes(p+1,'<</Length '+ic.length+'>>\nstream\n'+ic+'\nendstream');
+    ofs[p+2]=n;ek((p+2)+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+s.w+'/Height '+s.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+s.jpeg.length+'>>\nstream\n');ek(s.jpeg);ek('\nendstream\nendobj\n');
+   });
+   const t=String(baslik||'Taseron Giris-Cikis Takip Formu').replace(/[^\x20-\x7e]/g,'').replace(/[()\\]/g,'');
+   ofs[top]=n;ek(top+' 0 obj\n<</Title('+t+')/Producer(Vem Ilac Guvenlik)>>\nendobj\n');
+   const xr=n;let x='xref\n0 '+(top+1)+'\n0000000000 65535 f \n';for(let i=1;i<=top;i++)x+=String(ofs[i]).padStart(10,'0')+' 00000 n \n';
+   ek(x+'trailer\n<</Size '+(top+1)+'/Root 1 0 R/Info '+top+' 0 R>>\nstartxref\n'+xr+'\n%%EOF\n');
+   const o=new Uint8Array(n);let p=0;par.forEach(b=>{o.set(b,p);p+=b.length});return o;
+  };
+  // Tarayıcıda: kayıtlardan sayfa görüntüleri (JPEG) üretir
+  const jpegYap=tuval=>new Promise((ok,red)=>{
+   if(tuval.toBlob)tuval.toBlob(b=>{if(!b)return red(new Error('jpeg'));b.arrayBuffer().then(a=>ok(new Uint8Array(a)),red)},'image/jpeg',0.85);
+   else{try{const d=tuval.toDataURL('image/jpeg',0.85),s=atob(d.split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);ok(u)}catch(e){red(e)}}
+  });
+  const uret=async(resim,sat,gen)=>{
+   gen=gen||2338;const yuk=Math.round(gen*H/W),out=[];
+   for(let s=0;s<sayfaSay(sat.length);s++){
+    const tv=document.createElement('canvas');tv.width=gen;tv.height=yuk;
+    sayfaCiz(tv,resim,sat.slice(s*SATIR,(s+1)*SATIR));
+    out.push({jpeg:await jpegYap(tv),w:gen,h:yuk,tuval:tv});
+   }
+   return out;
+  };
+  const KAPI={a:'A Kapı',b:'B Kapı'};
+  const dosyaAdi=(kapi,gun)=>'Taseron_Giris_Cikis_'+String(kapi).toUpperCase()+'_Kapi_'+tarih(gun).replace(/\./g,'-')+'.pdf';
+  return {SATIR,satirlar,sayfaSay,sayfaCiz,uret,pdf,tarih,dosyaAdi,KAPI};
+ })();
+ /*F496-BITIS*/
+ // ---- Çıktı Al (taşeron): Hazır Form (PDF) + Excel
+ let f496Img=null;
+ const f496Resim=()=>{if(!f496Img)f496Img=new Promise((ok,red)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>{f496Img=null;red(new Error('resim'))};im.src='form-01496.jpg'});return f496Img};
+ var tgCiktiYenile=null;
+ const tgCikti=()=>{
+  const x=tgExcelVeri(),not=$('tg-not'),k=tgKapi,gun=tgGun;
+  if(!x.l.length){not.textContent='Bu tarihte aktarılacak kayıt yok.';return}
+  const [y,m,d]=gun.split('-').map(Number),yazi='Taşeron Giriş-Çıkış Takip Formu · '+F496.KAPI[k]+' · '+tarihUzun(new Date(y,m-1,d));
+  ac('<div class="sayfa-bas"><h3>Çıktı Al</h3><button class="kapatX" type="button" id="tg-c-kapat">✕ Kapat</button></div><p class="not" style="margin:10px 0 12px" id="tg-c-bilgi"></p>'+
+   '<h4 class="tg-c-bas">Hazır Form <small>FORM.01496 · PDF</small></h4>'+
+   '<div class="ex-sec"><button type="button" class="ex-b ana" id="tg-c-pgonder" disabled><span class="ex-i">📄</span><span><b>Mail / WhatsApp ile Gönder</b><small>Doldurulmuş form PDF olarak gider</small></span></button>'+
+   '<button type="button" class="ex-b" id="tg-c-pindir" disabled><span class="ex-i">💾</span><span><b>Formu İndir</b><small>PDF · yazdırmaya hazır</small></span></button></div>'+
+   '<h4 class="tg-c-bas">Excel</h4><div class="ex-sec"><button type="button" class="ex-b" id="tg-x-gonder"><span class="ex-i">📧</span><span><b>Mail / WhatsApp ile Gönder</b><small>Excel dosyası ek olarak gider</small></span></button>'+
+   '<button type="button" class="ex-b" id="tg-x-indir"><span class="ex-i">💾</span><span><b>Excel İndir</b><small>Telefona (Dosyalar) ya da bilgisayara kaydet</small></span></button></div><p class="not" id="tg-x-not" role="status" style="margin-top:10px"></p>'+
+   '<h4 class="tg-c-bas">Form Önizleme <small>büyütmek için dokun</small></h4><div class="tg-c-onizle" id="tg-c-onizle"><p class="not">Form hazırlanıyor…</p></div>');
+  const xn=t=>{const e=$('tg-x-not');if(e)e.textContent=t;not.textContent=t};
+  let pdf=null,urller=[],sira=0,zaman=null;
+  const temizle=()=>{urller.forEach(u=>URL.revokeObjectURL(u));urller=[]};
+  const hazirla=async()=>{
+   const my=++sira,st=tgD(gun),kay=st.kayit,b=tgBugun();
+   const sat=F496.satirlar(kay,gun,b,k);
+   const bil=$('tg-c-bilgi');if(!bil){tgCiktiYenile=null;temizle();return}
+   bil.textContent='Taşeron Giriş-Çıkış · '+gunYaz(gun)+' · '+F496.KAPI[k]+' · '+sat.length+' kişi · '+F496.sayfaSay(sat.length)+' sayfa';
+   ['tg-c-pgonder','tg-c-pindir'].forEach(i=>{const e=$(i);if(e)e.disabled=true});
+   try{
+    const im=await f496Resim();const sf=await F496.uret(im,sat);
+    if(my!==sira||!$('tg-c-onizle'))return;
+    pdf=F496.pdf(sf,'Taseron Giris-Cikis '+F496.KAPI[k].replace('ı','i')+' '+F496.tarih(gun));
+    temizle();
+    $('tg-c-onizle').innerHTML=sf.map((s,i)=>{const u=URL.createObjectURL(new Blob([s.jpeg],{type:'image/jpeg'}));urller.push(u);return '<button type="button" class="tg-c-sf" data-i="'+i+'" aria-label="'+(i+1)+'. sayfayı büyüt"><img src="'+u+'" alt="'+(i+1)+'. sayfa"><span>'+(i+1)+' / '+sf.length+'</span></button>'}).join('');
+    ['tg-c-pgonder','tg-c-pindir'].forEach(i=>{const e=$(i);if(e)e.disabled=false});
+   }catch(e){if(my===sira&&$('tg-c-onizle'))$('tg-c-onizle').innerHTML='<p class="hata">Form hazırlanamadı. İnternet bağlantını kontrol edip tekrar aç.</p>'}
+  };
+  tgCiktiYenile=()=>{if(!$('tg-c-onizle')){tgCiktiYenile=null;temizle();return}clearTimeout(zaman);zaman=setTimeout(hazirla,500)};
+  hazirla();
+  $('tg-c-kapat').addEventListener('click',()=>{tgCiktiYenile=null;temizle();kapat()});
+  $('tg-c-onizle').addEventListener('click',e=>{const b=e.target.closest('.tg-c-sf');if(!b)return;const src=b.querySelector('img').src;
+   const o=document.createElement('div');o.className='tg-c-buyuk';o.innerHTML='<button type="button" class="kapatX">✕ Kapat</button><div class="tg-c-kay"><img src="'+src+'" alt="Form"></div>';
+   document.body.appendChild(o);o.querySelector('.kapatX').addEventListener('click',()=>o.remove())});
+  const pdfBlob=()=>new Blob([pdf],{type:'application/pdf'}),pAd=()=>F496.dosyaAdi(k,gun);
+  $('tg-c-pgonder').addEventListener('click',async()=>{if(!pdf)return;try{const r=await dosyaPaylas(pdfBlob(),pAd(),'application/pdf',yazi);xn(r==='paylasildi'?'Form paylaşıldı.':'Bu cihaz doğrudan paylaşımı desteklemiyor; form indirildi.')}catch(e){xn(e&&e.name==='AbortError'?'Gönderme iptal edildi.':'Form paylaşılamadı, tekrar dene.')}});
+  $('tg-c-pindir').addEventListener('click',()=>{if(!pdf)return;const u=URL.createObjectURL(pdfBlob()),a=document.createElement('a');a.href=u;a.download=pAd();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);xn('Form indirildi ('+pAd()+').')});
+  $('tg-x-gonder').addEventListener('click',async()=>{try{const r=await dosyaPaylas(tgExcelDosya(tgExcelVeri()),x.ad);xn(r==='paylasildi'?'Excel dosyası paylaşıldı.':'Bu cihaz doğrudan paylaşımı desteklemiyor; dosya indirildi.')}catch(e){xn(e&&e.name==='AbortError'?'Gönderme iptal edildi.':'Dosya paylaşılamadı, tekrar dene.')}});
+  $('tg-x-indir').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([tgExcelDosya(tgExcelVeri())],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=document.createElement('a');a.href=u;a.download=x.ad;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);xn('Excel indirildi.')});
+ };
  // ---- Olaylar
  const tgSecKaydet=()=>{try{localStorage.setItem('gn-giris-sec',JSON.stringify({k:tgKapi,g:tgGrup}))}catch(e){}};
  $('tg-kapi').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;tgKapi=b.dataset.v;if(tgKapi==='b')tgGrup='taseron';tgSecKaydet();tgCiz()});
@@ -2705,7 +2850,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  $('tg-bugun').addEventListener('click',()=>tgGunDegis(tgBugun()));
  $('tg-yeni').addEventListener('click',()=>tgForm());
  $('tg-toplu').addEventListener('click',tgToplu);
- $('tg-excel').addEventListener('click',tgExcel);
+ $('tg-excel').addEventListener('click',()=>tgGrup==='taseron'?tgCikti():tgExcel());
  $('tg-ara').addEventListener('input',()=>{tgAra=$('tg-ara').value;tgCiz()});
  $('tg-liste').addEventListener('click',e=>{const st=tgD(tgGun);const c=e.target.closest('[data-cik]');if(c){const r=st.kayit.find(x=>x.id===c.dataset.cik);if(r)tgCikis(r);return}const d=e.target.closest('[data-duz]');if(d){const r=st.kayit.find(x=>x.id===d.dataset.duz);if(r)tgForm(r)}});
  const tgGirisGoster=()=>{const b=tgBugun();if(tgTakip&&tgGun!==b)tgGun=b;tgAbone(tgD(tgGun));tgCiz()};
@@ -3367,7 +3512,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    try{await fdb.doc('kullanicilar/'+uid).set(kayit)}
    catch(err){b.disabled=false;b.textContent='Hesabı Aç';return h('Hesap açıldı ama listeye kaydedilemedi'+((err&&err.code)==='permission-denied'?' (Firebase kuralları güncel değil)':'')+'. Bu kullanıcı adını tekrar kullanmak için Firebase\'den silinmesi gerekir.')}
    kuListe.push({id:uid,...kayit});kuCiz();
-   if(!(veri.gorevliler||[]).some(g=>trKucuk(g.ad)===trKucuk(ad)))gorevliEkle(ad,poz);
+   if(kad!=='rapor'&&!(veri.gorevliler||[]).some(g=>trKucuk(g.ad)===trKucuk(ad)))gorevliEkle(ad,poz); // 'rapor' = 21:00 maili gönderen otomatik hesap, görevli değil
    hareket('Kullanıcı hesabı açıldı: '+ad+' ('+kad+')');
    const adres=location.origin+location.pathname,metin='Vem İlaç Güvenlik uygulaman hazır.\nAdres: '+adres+'\nKullanıcı adı: '+kad+'\nGeçici şifre: '+sifre+'\nİlk girişte kendi şifreni belirleyeceksin.';
    ac('<h3>Hesap Açıldı ✓</h3><div class="kutu ku-bilgi" style="padding:14px 16px;margin-top:10px"><b>'+esc(ad)+'</b><br>Kullanıcı adı: <b>'+esc(kad)+'</b><br>Geçici şifre: <b>'+esc(sifre)+'</b></div>'+
@@ -3585,7 +3730,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-17a';
+ const SURUM='2026-12-19a';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
