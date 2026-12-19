@@ -567,6 +567,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
 .vs-oz-bos{color:var(--muted);font-weight:700}
 .vs-oz-yok{margin:16px 18px 4px;color:var(--muted)}
 @media (min-width:1024px) and (hover:hover) and (pointer:fine){#v-vsec #vs-ozet{max-width:760px}}
+.ku-vard{display:flex;align-items:center;gap:7px;margin:8px 0 0 51px;font-size:13px;font-weight:700;color:var(--ok)}.ku-vard i{width:8px;height:8px;border-radius:50%;background:#2fbf86;box-shadow:0 0 0 3px rgba(47,191,134,.25)}
 /* ---- Vardiya Seçimi ---- */
 .vs-izgara{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
 .vs-k{margin:0!important;padding:14px 16px 16px}
@@ -658,7 +659,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
     <div><b>Malzeme Giriş - Çıkış</b><span>Gelen · Giden Araçlar</span></div>
    </button>
   </div>
-  <button class="bolum genis" id="vardiyaBtn" type="button"><img class="ic3" src="ikon/vardiya.webp" width="160" height="160" alt="" decoding="async"><div><b>Vardiya İşlemleri</b><span>Görevliler · Devriye · Vardiya Seçimi</span></div><i aria-hidden="true">›</i></button>
+  <button class="bolum genis" id="vardiyaBtn" type="button"><img class="ic3" src="ikon/vardiya.webp" width="160" height="160" alt="" decoding="async"><div><b>Vardiya İşlemleri</b><span>Devriye · Vardiya Seçimi · Yedekleme</span></div><i aria-hidden="true">›</i></button>
   <section class="ozetK" id="ozetKart" aria-label="Anlık özet">
    <div class="ozetK-bas"><h2>Anlık Özet</h2><small id="oz-saat"></small></div>
    <div class="oz-grid" id="oz-grid"></div>
@@ -707,7 +708,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  <section class="view" id="v-vardiya" hidden>
   <div class="bolumler">
    <button class="bolum" id="kullanicilarBtn" type="button" hidden><img class="ic3" src="ikon/kullanicilar.webp" width="160" height="160" alt="" decoding="async"><div><b>Kullanıcılar</b><span>Hesap Aç · Kapat</span></div></button>
-   <button class="bolum" id="gorevliDuzenle" type="button"><img class="ic3" src="ikon/gorevliler.webp" width="160" height="160" alt="" decoding="async"><div><b>Görevliler</b><span>Vardiya Durumu</span></div></button>
+   <button class="bolum" id="gorevliDuzenle" type="button" hidden><img class="ic3" src="ikon/gorevliler.webp" width="160" height="160" alt="" decoding="async"><div><b>Görevliler</b><span>Vardiya Durumu</span></div></button>
    <button class="bolum" id="devriyeBtn" type="button"><img class="ic3" src="ikon/devriye.webp" width="160" height="160" alt="" decoding="async"><div><b>Devriye</b><span>Devriye Durumu</span></div></button>
    <button class="bolum" id="vsecBtn" type="button"><img class="ic3" src="ikon/vardiya.webp" width="160" height="160" alt="" decoding="async"><div><b>Vardiya Seçimi</b><span>Kapı · Gözcü Dağılımı</span></div></button>
    <button class="bolum" id="sifreDegis" type="button" hidden><img class="ic3" src="ikon/sifre.webp" width="160" height="160" alt="" decoding="async"><div><b>Şifre Değiştir</b><span>Kendi Şifren</span></div></button>
@@ -3916,8 +3917,8 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   const l=kuListe.slice().sort((a,b)=>((a.aktif===true?0:1)-(b.aktif===true?0:1))||String(a.ad).localeCompare(String(b.ad),'tr'));
   const ak=l.filter(h=>kuDurum(h)==='ak').length,ilk=l.filter(h=>kuDurum(h)==='ilk').length;
   if(location.hash==='#kullanicilar')$('alt').textContent=l.length?ak+' aktif'+(ilk?' · '+ilk+' ilk giriş bekliyor':''):'Henüz hesap açılmadı';
-  $('ku-liste').innerHTML=l.length?l.map(h=>{const d=kuDurum(h);return '<div class="kutu ku-k'+(d==='kap'?' kapali':'')+'"><div class="ku-ust"><span class="ku-av">'+esc(basHarf(h.ad))+'</span><div style="flex:1;min-width:0"><b>'+esc(h.ad)+'</b><small>'+esc(h.kad)+(h.poz?' · '+esc(h.poz):'')+'</small></div><span class="ku-dur '+d+'">'+KU_DUR[d]+'</span></div><div class="ku-dug">'+
-   (d==='kap'?'<button class="btn" type="button" data-ku-ac="'+esc(h.id)+'" style="color:#11895f">Yeniden Aç</button>':'<button class="btn" type="button" data-ku-sifirla="'+esc(h.id)+'">Şifre Sıfırla</button><button class="btn" type="button" data-ku-kapat="'+esc(h.id)+'" style="color:#e0115f">Kapat</button>')+'</div></div>'}).join('')
+  $('ku-liste').innerHTML=l.length?l.map(h=>{const d=kuDurum(h);return '<div class="kutu ku-k'+(d==='kap'?' kapali':'')+'"><div class="ku-ust"><span class="ku-av">'+esc(basHarf(h.ad))+'</span><div style="flex:1;min-width:0"><b>'+esc(h.ad)+'</b><small>'+esc(h.kad)+(h.poz?' · '+esc(h.poz):'')+'</small></div><span class="ku-dur '+d+'">'+KU_DUR[d]+'</span></div>'+(d!=='kap'&&(vardiyaDurum(h.ad)||{}).on?'<p class="ku-vard"><i></i>Şu an vardiyada</p>':'')+'<div class="ku-dug">'+
+   (d!=='kap'&&(vardiyaDurum(h.ad)||{}).on?'<button class="btn" type="button" data-ku-bitir="'+esc(h.ad)+'" style="color:#b45309">Vardiyayı Bitir</button>':'')+(d==='kap'?'<button class="btn" type="button" data-ku-ac="'+esc(h.id)+'" style="color:#11895f">Yeniden Aç</button>':'<button class="btn" type="button" data-ku-sifirla="'+esc(h.id)+'">Şifre Sıfırla</button><button class="btn" type="button" data-ku-kapat="'+esc(h.id)+'" style="color:#e0115f">Kapat</button>')+'</div></div>'}).join('')
    :'<p class="not" style="margin-top:12px">Henüz kişisel hesap açılmadı. "+ Yeni Kullanıcı" ile başla.</p>';
  };
  const kuYukle=async()=>{
@@ -3929,6 +3930,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  const kuGuncelle=async(id,veri_,mesaj,hrk)=>{try{await fdb.doc('kullanicilar/'+id).update(veri_);const h=kuBul(id);if(h)Object.assign(h,veri_);kuCiz();if(mesaj)tost(mesaj);if(hrk)hareket(hrk)}catch(e){tost('Kaydedilemedi'+((e&&e.code)==='permission-denied'?' (yetki yok)':'')+', tekrar dene.')}};
  $('ku-liste').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!yonetici)return;
+  if(b.dataset.kuBitir){const ad=b.dataset.kuBitir;ikiAdim(b,()=>{vardiyaYaz(ad,false,true);hareket('Vardiya sonlandırıldı: '+ad+' (yönetici tarafından)');tost(ad+' vardiyadan çıkarıldı.');kuCiz()},'Emin Misin?');return}
   if(b.dataset.kuKapat){const h=kuBul(b.dataset.kuKapat);if(h)ikiAdim(b,()=>kuGuncelle(h.id,{aktif:false},h.ad+' hesabı kapatıldı.','Kullanıcı hesabı kapatıldı: '+h.ad),'Emin Misin?')}
   else if(b.dataset.kuAc){const h=kuBul(b.dataset.kuAc);if(h)kuGuncelle(h.id,{aktif:true},h.ad+' hesabı yeniden açıldı.','Kullanıcı hesabı yeniden açıldı: '+h.ad)}
   else if(b.dataset.kuSifirla){const h=kuBul(b.dataset.kuSifirla);if(h)ikiAdim(b,async()=>{
@@ -4053,7 +4055,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    try{localStorage.setItem(KEY,JSON.stringify(veri))}catch(e){}
    if(gMod==='isim')gIsimCiz();if(nobetci)nobetciAyarla(nobetci);ozetCiz();
   });
-  dinle('vardiya/durum',sn=>{vardiya=sn.exists?kopya(sn.data())||{}:{};ozetCiz();
+  dinle('vardiya/durum',sn=>{vardiya=sn.exists?kopya(sn.data())||{}:{};ozetCiz();if(!$('v-kullanicilar').hidden&&kuListe.length)kuCiz();
    // Yönetici bu cihazdaki nöbetçinin vardiyasını bitirdiyse nöbetçi seçme ekranına dön
    if(!yonetici&&nobetci){const v=vardiya[nobetci];let gt=0;try{gt=Number(localStorage.getItem('gn-girisT')||sessionStorage.getItem('gn-girisT'))||0}catch(e){}
     if(v&&v.on===false&&v.zorla&&Number(v.t)>gt&&kisisel){kapat();hesapKapali('Vardiyan yönetici tarafından sonlandırıldı. Devam etmek için tekrar giriş yap.')}
@@ -4142,7 +4144,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    ekran('v-vsplan','Vardiya Seçimi',VS[vsKod].ad,'Kapı ve Gözcü Dağılımı');vsGoster();
   }else if(h==='vardiya'){
    aktif=null;geriHedef='';
-   ekran('v-vardiya','Vem İlaç Güvenlik','Vardiya İşlemleri','Görevliler · Devriye · Vardiya Seçimi');
+   ekran('v-vardiya','Vem İlaç Güvenlik','Vardiya İşlemleri','Devriye · Vardiya Seçimi · Yedekleme');
   }else if(h==='personel'){
    aktif={tur:'personel'};geriHedef='';
    ekran('v-personel','Vem İlaç Güvenlik','Personel Telefonları','Personel Rehberi');personelCiz();
@@ -4202,7 +4204,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-19p';
+ const SURUM='2026-12-19q';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
