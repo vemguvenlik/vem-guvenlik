@@ -1,0 +1,65 @@
+name: Taşeron formu maili (21:00)
+
+on:
+  schedule:
+    - cron: '0 18 * * *'   # 18:00 UTC = 21:00 Türkiye
+  workflow_dispatch:
+    inputs:
+      gun:
+        description: 'Tarih (YYYY-AA-GG). Boş = bugün'
+        required: false
+        default: ''
+      alici:
+        description: 'Alıcı. Boş = bosbguvenlik.amir@vemilac.com'
+        required: false
+        default: ''
+      kopya:
+        description: 'Bilgi (CC). Boş = vemguvenlik.yonetim@gmail.com'
+        required: false
+        default: ''
+      zorla:
+        description: 'Bu günün maili gönderildiyse yine de gönder'
+        type: boolean
+        default: false
+      ornek:
+        description: 'Malzeme formlarına uydurma örnek kayıt koy (görünüm denemesi)'
+        type: boolean
+        default: false
+      kaynak:
+        description: 'Kayıtlar'
+        type: choice
+        options: [canli, deneme]
+        default: canli
+
+permissions:
+  contents: read
+
+concurrency:
+  group: taseron-mail
+  cancel-in-progress: false
+
+jobs:
+  gonder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Gerekli paketler
+        working-directory: .github/rapor
+        run: npm install --no-save --no-audit --no-fund --loglevel=error playwright-core@1 nodemailer@6
+      - name: Formu hazırla ve gönder
+        env:
+          TZ: Europe/Istanbul
+          RAPOR_EPOSTA: vemguvenlik.yonetim+rapor@gmail.com
+          RAPOR_SIFRE: ${{ secrets.RAPOR_SIFRE }}
+          MAIL_SIFRE: ${{ secrets.MAIL_SIFRE }}
+          GUN: ${{ inputs.gun }}
+          ALICI: ${{ inputs.alici }}
+          KOPYA: ${{ inputs.kopya }}
+          ZORLA: ${{ inputs.zorla }}
+          KAYNAK: ${{ inputs.kaynak }}
+          ORNEK: ${{ inputs.ornek }}
+        run: node .github/rapor/gonder.mjs

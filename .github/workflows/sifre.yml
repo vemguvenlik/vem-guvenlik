@@ -1,0 +1,72 @@
+name: Her dakika – geçici şifre ve boşta oturum
+
+# Kullanıcılar › "Geçici Şifre Ver" isteklerini 1–2 dakika içinde hesaba tanımlar.
+# cron-job.org bu görevi her dakika tetikler (workflow_dispatch). Bekleyen istek yoksa
+# paket kurmadan birkaç saniyede biter. vardiya-mail.yml'deki 5 dakikalık kontrol yedek
+# olarak çalışmaya devam eder; aynı isteği iki kez işlemez (sifre.mjs isteği önce üstüne alır).
+# Ayrıca 1 saat işlem yapmayan oturumları kapatır (oturum.mjs).
+on:
+  workflow_dispatch:
+    inputs:
+      sifre_deneme:
+        description: 'Deneme hesabı açıp şifre tanımlamayı dene, sonra sil'
+        type: boolean
+        default: false
+      bosta_deneme:
+        description: 'Deneme verisine sahte eski oturum koyup kapatmayı dene, sonra sil'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sifre-hizli
+  cancel-in-progress: false
+
+jobs:
+  sifre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/rapor
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Bekleyen şifre isteği var mı
+        id: sifrekontrol
+        continue-on-error: true
+        env:
+          KONTROL: '1'
+          SIFRE_DENEME: ${{ inputs.sifre_deneme }}
+          RAPOR_EPOSTA: vemguvenlik.yonetim+rapor@gmail.com
+          RAPOR_SIFRE: ${{ secrets.RAPOR_SIFRE }}
+        run: node .github/rapor/sifre.mjs
+      - name: Boşta oturum var mı
+        id: bostakontrol
+        continue-on-error: true
+        env:
+          KONTROL: '1'
+          BOSTA_DENEME: ${{ inputs.bosta_deneme }}
+          RAPOR_EPOSTA: vemguvenlik.yonetim+rapor@gmail.com
+          RAPOR_SIFRE: ${{ secrets.RAPOR_SIFRE }}
+        run: node .github/rapor/oturum.mjs
+      - name: Paket
+        if: (steps.sifrekontrol.outputs.sifre != '' && steps.sifrekontrol.outputs.sifre != '0') || (steps.bostakontrol.outputs.bosta != '' && steps.bostakontrol.outputs.bosta != '0')
+        working-directory: .github/rapor
+        run: npm install --no-save --no-audit --no-fund --loglevel=error firebase-admin@12
+      - name: Geçici şifreleri tanımla
+        if: steps.sifrekontrol.outputs.sifre != '' && steps.sifrekontrol.outputs.sifre != '0'
+        continue-on-error: true
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          SIFRE_DENEME: ${{ inputs.sifre_deneme }}
+        run: node .github/rapor/sifre.mjs
+      - name: Boşta oturumları kapat
+        if: steps.bostakontrol.outputs.bosta != '' && steps.bostakontrol.outputs.bosta != '0'
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          BOSTA_DENEME: ${{ inputs.bosta_deneme }}
+        run: node .github/rapor/oturum.mjs

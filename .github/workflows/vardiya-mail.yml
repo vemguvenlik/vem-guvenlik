@@ -1,0 +1,133 @@
+name: Görevlendirme formu – amire mail (istek üzerine)
+
+# Aynı 5 dakikalık çalışma Kullanıcılar › "Geçici Şifre Ver" isteklerini de hesaba tanımlar (sifre.mjs).
+# Ayrıca 21:00'den sonra o günün taşeron/malzeme maili gitmediyse taseron-mail.yml'i çalıştırır (gunluk.mjs).
+
+# Uygulamada "Amire Mail Gönder"e basılan vardiya formlarını gönderir.
+# 5 dakikada bir bakar; bekleyen yoksa hiçbir paket kurmadan biter.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      alici:
+        description: 'Alıcı (deneme için). Boş = canlı: amir + yönetim, deneme sürümü: yönetim'
+        required: false
+        default: ''
+      kaynak:
+        description: 'Hangi istekler'
+        type: choice
+        options: [hepsi, canli, deneme]
+        default: hepsi
+      ornek_istek:
+        description: 'Deneme sürümüne örnek bir istek koyup uçtan uca dene (mail yönetime gider)'
+        type: boolean
+        default: false
+      sifre_deneme:
+        description: 'Geçici şifre: deneme hesabı açıp şifre tanımlamayı dene, sonra sil'
+        type: boolean
+        default: false
+      teshis:
+        description: 'Hesap kontrolü: kullanıcı adının sha256 özeti (ilk 8 hane)'
+        required: false
+        default: ''
+      gunluk_kuru:
+        description: '21:00 maili kontrolü: sadece karar ver, maili çalıştırma (saat 21 sayılır)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: vardiya-mail
+  cancel-in-progress: false
+
+jobs:
+  gonder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Bekleyen şifre isteği var mı
+        id: sifrekontrol
+        continue-on-error: true
+        env:
+          KONTROL: '1'
+          SIFRE_DENEME: ${{ inputs.sifre_deneme }}
+          TESHIS: ${{ inputs.teshis }}
+          RAPOR_EPOSTA: vemguvenlik.yonetim+rapor@gmail.com
+          RAPOR_SIFRE: ${{ secrets.RAPOR_SIFRE }}
+        run: node .github/rapor/sifre.mjs
+      - name: Şifre paketi
+        if: steps.sifrekontrol.outputs.sifre != '' && steps.sifrekontrol.outputs.sifre != '0'
+        continue-on-error: true
+        working-directory: .github/rapor
+        run: npm install --no-save --no-audit --no-fund --loglevel=error firebase-admin@12
+      - name: Geçici şifreleri tanımla
+        if: steps.sifrekontrol.outputs.sifre != '' && steps.sifrekontrol.outputs.sifre != '0'
+        continue-on-error: true
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          SIFRE_DENEME: ${{ inputs.sifre_deneme }}
+          TESHIS: ${{ inputs.teshis }}
+        run: node .github/rapor/sifre.mjs
+      - name: 21:00 maili gitti mi
+        id: gunluk
+        continue-on-error: true
+        env:
+          RAPOR_EPOSTA: vemguvenlik.yonetim+rapor@gmail.com
+          RAPOR_SIFRE: ${{ secrets.RAPOR_SIFRE }}
+          DENEME_SAAT: ${{ inputs.gunluk_kuru && '21' || '' }}
+        run: node .github/rapor/gunluk.mjs
+      - name: 21:00 mailini çalıştır
+        if: steps.gunluk.outputs.gunluk == '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KURU: ${{ inputs.gunluk_kuru }}
+        run: |
+          # Bugün (18:00 UTC = 21:00 TR sonrası) başarılı ya da süren bir çalışma varsa, son 15 dakikada başlatıldıysa
+          # ya da 3 kez başarısız olduysa yeniden başlatma (tekrar mail ve sonsuz deneme olmasın).
+          BAS="$(date -u +%Y-%m-%d)T18:00:00Z"
+          gh run list -R "$GITHUB_REPOSITORY" --workflow taseron-mail.yml -L 20 --json status,conclusion,createdAt > runs.json
+          KARAR=$(jq -r --arg bas "$BAS" --arg esik "$(date -u -d '-15 min' +%Y-%m-%dT%H:%M:%SZ)" '
+            [.[] | select(.createdAt >= $bas)] as $b
+            | if any($b[]; .status != "completed") then "suruyor"
+              elif any($b[]; .conclusion == "success") then "basarili"
+              elif any($b[]; .createdAt >= $esik) then "yeni"
+              elif ([$b[] | select(.conclusion == "failure")] | length) >= 3 then "cok-hata"
+              else "baslat" end' runs.json)
+          echo "Karar: $KARAR"
+          if [ "$KARAR" = "baslat" ] && [ "$KURU" != "true" ]; then
+            gh workflow run taseron-mail.yml -R "$GITHUB_REPOSITORY" --ref main
+            echo "21:00 maili başlatıldı."
+          fi
+      - name: Bekleyen istek var mı
+        id: kontrol
+        env:
+          TZ: Europe/Istanbul
+          KONTROL: '1'
+          ORNEK_ISTEK: ${{ inputs.ornek_istek }}
+          RAPOR_EPOSTA: vemguvenlik.yonetim+rapor@gmail.com
+          RAPOR_SIFRE: ${{ secrets.RAPOR_SIFRE }}
+          KAYNAK: ${{ inputs.kaynak }}
+        run: node .github/rapor/vardiya.mjs
+      - name: Gerekli paketler
+        if: steps.kontrol.outputs.bekleyen != '0'
+        working-directory: .github/rapor
+        run: npm install --no-save --no-audit --no-fund --loglevel=error playwright-core@1 nodemailer@6
+      - name: Formları hazırla ve gönder
+        if: steps.kontrol.outputs.bekleyen != '0'
+        env:
+          TZ: Europe/Istanbul
+          RAPOR_EPOSTA: vemguvenlik.yonetim+rapor@gmail.com
+          RAPOR_SIFRE: ${{ secrets.RAPOR_SIFRE }}
+          MAIL_SIFRE: ${{ secrets.MAIL_SIFRE }}
+          ALICI: ${{ inputs.alici }}
+          KAYNAK: ${{ inputs.kaynak }}
+        run: node .github/rapor/vardiya.mjs
