@@ -518,12 +518,12 @@ input:focus{outline:3px solid var(--acc);outline-offset:0;border-color:transpare
 @media (min-width:1024px) and (hover:hover) and (pointer:fine){
 header{padding-left:max(32px,calc((100vw - 1180px)/2 + 32px));padding-right:max(32px,calc((100vw - 1180px)/2 + 32px))}
 main{max-width:1180px;padding:0 32px 48px}
-#v-ana:not([hidden]){display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);grid-template-rows:auto auto auto auto auto 1fr;gap:0 22px;align-items:start}
+#v-ana:not([hidden]){display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);grid-template-rows:auto auto auto auto auto auto 1fr;gap:0 22px;align-items:start}
 #v-ana>.yedekUyari{grid-column:1/-1;margin-bottom:16px}
-#v-ana>#yedekUyari{grid-row:1}#v-ana>#kartRaporUyari,#v-ana>#saatUyari{grid-row:2}#v-ana>#talepUyari{grid-row:3}
-#v-ana>.bolumler{grid-column:1;grid-row:4/7}
-#v-ana>#vardiyaBtn{grid-column:2;grid-row:4;margin-top:0;margin-bottom:16px}
-#v-ana>#ozetKart{grid-column:2;grid-row:5;margin-top:0}
+#v-ana>#yedekUyari{grid-row:1}#v-ana>#kartRaporUyari,#v-ana>#saatUyari{grid-row:2}#v-ana>#talepUyari{grid-row:3}#v-ana>#cihazUyari{grid-row:4}
+#v-ana>.bolumler{grid-column:1;grid-row:5/8}
+#v-ana>#vardiyaBtn{grid-column:2;grid-row:5;margin-top:0;margin-bottom:16px}
+#v-ana>#ozetKart{grid-column:2;grid-row:6;margin-top:0}
 .kapi:not([hidden]):has(>.grup + .grup){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;align-items:start}
 .kapi>.kimde,.kapi>.kartAlt{grid-column:1/-1}
 .kapi:has(>.grup + .grup)>.grup{margin-top:0}.kapi:has(>.grup + .grup)>.grup h2{color:#fff}
@@ -585,7 +585,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
 .ku-k .ku-dug.iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ku-k .ku-dug.iki .btn{width:100%!important;min-width:0;font-size:13px;padding:7px 6px;white-space:normal;line-height:1.2}
 .ku-si.talep{color:#b45309;font-weight:800}.ku-tsil{margin-left:6px;background:none;border:0;padding:0;color:var(--muted);font:600 12.5px "Red Hat Text",system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .ku-si{margin:8px 0 0 51px;font-size:13px;font-weight:600;line-height:1.4}.ku-si.bek{color:#b45309}.ku-si.ok{color:var(--ok)}.ku-si.hata{color:#e0115f}.ku-si em{font-style:normal;font-weight:800}
-.yy{text-align:center;padding:6px 4px 0}.vd-serit{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:#FAEEDA;color:#633806;font:700 13px/1.3 "Red Hat Text",system-ui,sans-serif;display:flex;gap:8px;align-items:center}.vd-serit[hidden]{display:none}.vd-mesaj{font:600 15px/1.45 "Red Hat Text",system-ui,sans-serif;text-align:center;margin:4px 0 0}.yy-i{font-size:42px;display:block;margin-bottom:6px}.yy h3{margin:0;font-size:19px;line-height:1.3}
+.ch-kutu{border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:12px 0 4px}.ch-kutu div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;font-size:14.5px;border-bottom:1px solid var(--line)}.ch-kutu div:last-child{border-bottom:0}.ch-kutu span{color:var(--muted)}.ch-kutu b{text-align:right;overflow-wrap:anywhere}.yy{text-align:center;padding:6px 4px 0}.vd-serit{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:#FAEEDA;color:#633806;font:700 13px/1.3 "Red Hat Text",system-ui,sans-serif;display:flex;gap:8px;align-items:center}.vd-serit[hidden]{display:none}.vd-mesaj{font:600 15px/1.45 "Red Hat Text",system-ui,sans-serif;text-align:center;margin:4px 0 0}.yy-i{font-size:42px;display:block;margin-bottom:6px}.yy h3{margin:0;font-size:19px;line-height:1.3}
 .ku-vard{display:flex;align-items:center;gap:7px;margin:8px 0 0 51px;font-size:13px;font-weight:700;color:var(--ok)}.ku-vard i{width:8px;height:8px;border-radius:50%;background:#2fbf86;box-shadow:0 0 0 3px rgba(47,191,134,.25)}
 .vs-formB{display:block;width:100%;margin-top:10px;min-height:56px;font-size:17px}.vs-formB[hidden]{display:none}
 .vs-mailB{margin-top:10px}.vs-mailD{margin:10px 2px 0;font-size:13.5px;font-weight:600;color:var(--muted);text-wrap:pretty}.vs-mailD.gonderildi{color:var(--ok)}.vs-mailD.hata{color:var(--warn)}.vs-oz .vs-mailD{margin:0 0 14px}
@@ -656,6 +656,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   <div class="yedekUyari" id="saatUyari" role="alert" hidden><span id="saatUyariMetin"></span></div>
   <div class="yedekUyari" id="kartRaporUyari" hidden><span>📋 Pazar akşamı: haftalık kart raporu amirlere henüz gönderilmedi.</span><button type="button" id="kartRaporUyariBtn">Gönder</button></div>
   <div class="yedekUyari" id="talepUyari" hidden><span id="talepUyariMetin"></span><button type="button" id="talepUyariBtn">Gör</button></div>
+  <div class="yedekUyari" id="cihazUyari" role="alert" hidden><span id="cihazUyariMetin"></span><button type="button" id="cihazUyariBtn">Gör</button></div>
   <div class="bolumler ana-kareler">
    <button class="bolum" type="button" data-git="kart">
     <img class="ic3" src="ikon/kart.webp" width="160" height="160" alt="" decoding="async">
@@ -1085,6 +1086,24 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   let gec=false;const p=fdb.runTransaction(async tx=>{if(gec)throw {code:'zaman-asimi'};const m=hes(await tx.get(ref));tx.set(ref,m);return m});p.catch(()=>{});
   return Promise.race([p,new Promise((_,rj)=>setTimeout(()=>{gec=true;rj({code:'zaman-asimi'})},12000))]);
  };
+ // Dünden eski bir günün kaydını sunucu personelden kabul etmez (yalnızca amir ve yönetici). Uzun süre internetsiz kalan telefonda bekleyen
+ // böyle bir kayıt sonsuza kadar denenmesin: sıradan çıkarılır, ayrıntısı saklanır ve amirine göstermesi için ekrana getirilir.
+ const GEC_KEY='gn-gecKayit',gecOku=()=>{try{const l=JSON.parse(localStorage.getItem(GEC_KEY)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}};
+ const gecSatir=(gun,op)=>{const Y=new Set((op.yr||[]).map(r=>r.id)),yaz=(r,sil)=>[r.plaka,r.ad,r.firma,r.kart?'Kart '+r.kart:'',r.giris?'giriş '+r.giris:'',r.cikis?'çıkış '+r.cikis:'',sil?'silinecekti':''].filter(Boolean).join(' · ');
+  return [...(op.yr||[]).map(r=>yaz(r)),...(op.tb||[]).filter(r=>!Y.has(r.id)).map(r=>yaz(r,true))]};
+ const gecAyir=yol=>{
+  const m=/^(arac|giris|malzeme)\/(\d{4}-\d{2}-\d{2})$/.exec(yol);if(!m||!yetkiHazir||!kisisel||vYetki())return false;
+  const dun=new Date();dun.setDate(dun.getDate()-1);if(m[2]>=gunAnahtar(dun))return false;
+  const o=kuyOku(),l=o[yol]||[],s=l.flatMap(op=>gecSatir(m[2],op));
+  try{localStorage.setItem(GEC_KEY,JSON.stringify([...gecOku(),{b:{arac:'Personel Araçları',giris:'Taşeron Firmalar',malzeme:'Malzeme Giriş - Çıkış'}[m[1]],gun:m[2],s:[...new Set(s)]}]))}catch(e){return false}
+  delete o[yol];kuySakla(o);setTimeout(gecGoster,300);return true;
+ };
+ const gecGoster=()=>{
+  const l=gecOku();if(!l.length||!hesapGirdiMi()||perde.classList.contains('acik'))return;
+  ac('<div class="yy" id="gec-uyari"><span class="yy-i" aria-hidden="true">📡</span><h3>Geç Kalan Kayıt Gönderilemedi</h3><p class="vd-mesaj" style="font-weight:500">Bu telefon uzun süre internetsiz kaldı. Geçmiş günlerin kayıtlarını yalnızca vardiya amirleri yazabilir. Aşağıdakileri amirine göster, listeye o eklesin.</p></div>'+l.map(x=>'<div class="ch-kutu"><div><span>'+esc(x.b)+'</span><b>'+esc(gunYaz(x.gun))+'</b></div>'+x.s.map(t=>'<div><b style="text-align:left">'+esc(t)+'</b></div>').join('')+'</div>').join('')+'<div class="dugmeler"><button class="btn" type="button" id="gec-sonra">Sonra Göster</button><button class="btn ana" type="button" id="gec-tamam">Amirime Gösterdim</button></div>');
+  $('gec-sonra').addEventListener('click',()=>{gecErte=Date.now()+30*60e3;kapat()});$('gec-tamam').addEventListener('click',()=>{try{localStorage.removeItem(GEC_KEY)}catch(e){}kapat()});
+ };
+ let gecErte=0;setInterval(()=>{if(Date.now()>gecErte)gecGoster()},20e3);
  const kuyGonder=async yol=>{
   if(kuyCalisan.has(yol)||!fdb||!fbAuth||!fbAuth.currentUser||navigator.onLine===false)return;
   kuyCalisan.add(yol);
@@ -1092,7 +1111,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    const ops=kuyOku()[yol],nolar=new Set(ops.map(o=>o.no)),m=await kuyIslem(yol,ops);
    const o=kuyOku(),k=(o[yol]||[]).filter(x=>!nolar.has(x.no));if(k.length)o[yol]=k;else delete o[yol];kuySakla(o);kuyHata=0;kotaBitti();
    const [ad,...id]=yol.split('/');try{if(kuyAlici[ad])kuyAlici[ad](id.join('/'),m,ops)}catch(e){}
-  }}catch(e){if(e&&e.code==='permission-denied'&&!kuyYetkiSoylendi){kuyYetkiSoylendi=true;tost('Bir kayıt ortak listeye yazılamadı (yetki yok). Telefonda bekliyor; amirine haber ver.')}
+  }}catch(e){if(e&&e.code==='permission-denied'&&gecAyir(yol))return;if(e&&e.code==='permission-denied'&&!kuyYetkiSoylendi){kuyYetkiSoylendi=true;tost('Bir kayıt ortak listeye yazılamadı (yetki yok). Telefonda bekliyor; amirine haber ver.')}
    kotaGor(e);kuyHata++;clearTimeout(kuyZ);kuyZ=setTimeout(kuyHepsi,Math.min(60e3,1500*2**Math.min(kuyHata,6)))}
   finally{kuyCalisan.delete(yol);bekGuncelle()}
  };
@@ -2443,10 +2462,10 @@ button,.btn,[data-git],label.btn{cursor:pointer}
     if(gMod==='degis')return;
     if(kisisel){kisiselBasla(u);return}
     let n='';try{n=localStorage.getItem(NOB)||sessionStorage.getItem(NOB)||''}catch(e){}
-    if(yonetici){if(n===YONETICI_AD){nobetciAyarla(n);ac2();yetkiDenet()}else{isimGir(YONETICI_AD);location.hash=''}return}
+    if(yonetici){chBasla(u);if(n===YONETICI_AD){nobetciAyarla(n);ac2();yetkiDenet()}else{isimGir(YONETICI_AD);location.hash=''}return}
     if(n){nobetciAyarla(n);ac2()}else isimSec();
     yetkiDenet();
-   }else{if(hesapDinle){hesapDinle();hesapDinle=null}hesapGirdi=false;kisisel=false;vardiyaYetkili=false;sifreYetkili=false;yetkiHazir=false;yetkiUygula();kilitle();
+   }else{chBirak();if(hesapDinle){hesapDinle();hesapDinle=null}hesapGirdi=false;kisisel=false;vardiyaYetkili=false;sifreYetkili=false;yetkiHazir=false;yetkiUygula();kilitle();
     let m=bekleyenMesaj;bekleyenMesaj='';
     if(!m)try{m=sessionStorage.getItem('gn-cikisMesaj')||''}catch(e){}
     try{sessionStorage.removeItem('gn-cikisMesaj')}catch(e){}
@@ -2465,7 +2484,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   if(hesapGirdi)return;hesapGirdi=true;
   let n='';try{n=localStorage.getItem(NOB)||sessionStorage.getItem(NOB)||''}catch(e){}
   if(n===h.ad){nobetciAyarla(h.ad);ac2()}else isimGir(h.ad);
-  yetkiDenet();
+  yetkiDenet();chBasla(fbAuth.currentUser);
  };
  const kisiselBasla=u=>{
   if(hesapDinle){hesapDinle();hesapDinle=null}hesapGirdi=false;
@@ -2518,8 +2537,8 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    if(!sifre)return h('Şifreni yaz.');
    if(epostaYap(kad)===ORTAK_EPOSTA)return h(ORTAK_KAPALI_MESAJ);
    $('g-btn').disabled=true;
-   try{sonGirisSifre=sifre;await fbAuth.signInWithEmailAndPassword(epostaYap(kad),sifre)}
-   catch(err){sonGirisSifre='';h(authHata(err));$('g-sifre').value='';$('g-sifre').focus()}
+   try{sonGirisSifre=sifre;try{localStorage.setItem(CH_YENI,'1')}catch(e){}await fbAuth.signInWithEmailAndPassword(epostaYap(kad),sifre)}
+   catch(err){sonGirisSifre='';try{localStorage.removeItem(CH_YENI)}catch(e){}h(authHata(err));$('g-sifre').value='';$('g-sifre').focus()}
    finally{$('g-btn').disabled=false}
   }else if(gMod==='ilk'){
    if(sifre.length<6)return h('Şifre en az 6 karakter olmalı.');
@@ -2656,6 +2675,93 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    kapat();await hesapKapali(BOS_MESAJ);bosCikiyor=false})();
   return true;
  };
+ // ---------- Yeni telefondan giriş uyarısı ----------
+ // cihaz/{uid} = {c:{<telefon no>:{ad,t,n,d,s}},t}. ad: cihaz türü, t: ilk giriş, n: kaçıncı cihaz, d: tamam | yeni | red, s: "Ben Değilim" sayacı.
+ // Şifreyle ilk kez girilen telefon "yeni" yazılır; hesabın daha önce kullanılan telefonlarında sorulur, yeni telefonun kendisinde sorulmaz.
+ // "Ben Değilim": şifre değişir, sayaç artar; sayacı eski kalan bütün telefonlar oturumu kapatır. Yönetici ve amirler cihazUyari'dan görür.
+ // Özellik gelmeden önce açık olan oturumlar ve hesabın ilk kaydı bilinen telefon sayılır.
+ const chYol=y=>(DENEME?DKOK:'')+y,CH_YENI='gn-yeniGiris',chSayac=u=>'gn-cihazS:'+u;
+ const chNo=()=>{try{let k=localStorage.getItem('gn-cihazNo')||'';if(!/^[a-z0-9]{8,}$/.test(k)){k='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('gn-cihazNo',k);if(localStorage.getItem('gn-cihazNo')!==k)return ''}return k}catch(e){return ''}};
+ const chAd=()=>{const a=navigator.userAgent||'';return /iPhone|iPod/.test(a)?'iPhone':/iPad/.test(a)||(/Macintosh/.test(a)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(a)?(/Mobile/.test(a)?'Android telefon':'Android tablet'):/Windows/.test(a)?'Windows bilgisayar':/Macintosh/.test(a)?'Mac bilgisayar':/Linux|CrOS/.test(a)?'Linux bilgisayar':'Bilinmeyen cihaz'};
+ const chNesne=c=>c&&typeof c==='object'&&!Array.isArray(c)?c:{},chEnS=c=>Object.values(chNesne(c)).reduce((m,x)=>Math.max(m,Number(x&&x.s)||0),0),chEnN=c=>Object.values(chNesne(c)).reduce((m,x)=>Math.max(m,Number(x&&x.n)||0),0);
+ let chUid='',chBirakF=null,chC={},chZ=null,chErte=0,chMesgul=false;
+ const chBirak=()=>{chUid='';chC={};chErte=0;chMesgul=false;clearTimeout(chZ);if(chBirakF){chBirakF();chBirakF=null}};
+ const chKov=()=>{if(chMesgul)return;chBirak();hesapKapali('Hesabının şifresi başka bir telefondan değiştirildi. Yeni şifrenle tekrar gir.')};
+ const chIsle=f=>fdb.runTransaction(async tx=>{const ref=fdb.doc(chYol('cihaz/'+chUid)),sn=await tx.get(ref),c=chNesne(sn.exists&&(sn.data()||{}).c),y=f(c);if(y)tx.set(ref,{c:y,t:Date.now()});return y||c});
+ const chBasla=async(u,deneme=0)=>{
+  const no=chNo();if(!no||!u||!fdb||typeof fdb.runTransaction!=='function')return;
+  if(deneme?chUid!==u.uid:chUid===u.uid)return;
+  chUid=u.uid;let taze=false,sayac=null;
+  try{taze=localStorage.getItem(CH_YENI)==='1';const s=localStorage.getItem(chSayac(u.uid));sayac=s===null?null:Number(s)||0}catch(e){}
+  let kov=false;
+  try{
+   const c=await chIsle(c=>{
+    kov=false;const ben=c[no],s=chEnS(c);
+    if(!taze&&(ben?ben.d==='red'||(sayac!==null&&sayac<s):s>0)){kov=true;return null}
+    if(ben&&ben.d!=='red')return null;
+    return {...c,[no]:{ad:chAd(),t:Date.now(),n:chEnN(c)+1,d:taze&&Object.keys(c).length?'yeni':'tamam'}};
+   });
+   if(chUid!==u.uid)return;
+   if(kov)return chKov();
+   try{localStorage.setItem(chSayac(u.uid),String(chEnS(c)));localStorage.removeItem(CH_YENI)}catch(e){}
+  }catch(e){if(chUid===u.uid&&deneme<20){clearTimeout(chZ);chZ=setTimeout(()=>chBasla(u,deneme+1),deneme<3?5e3:60e3)}return}
+  const uid=u.uid;
+  chBirakF=canliDinle((a,b)=>fdb.doc(chYol('cihaz/'+uid)).onSnapshot(a,b),sn=>{
+   if(chUid!==uid||(sn.metadata&&sn.metadata.fromCache))return;
+   chC=chNesne(sn.exists&&(sn.data()||{}).c);const ben=chC[no];const eski=()=>{let s=0;try{s=Number(localStorage.getItem(chSayac(uid)))||0}catch(e){}return chEnS(chC)>s};
+   if(ben&&ben.d==='red')return chKov();
+   if(ben&&eski()){setTimeout(()=>{if(chUid===uid&&eski())chKov()},2500);return} // aynı tarayıcının ikinci penceresi sayacı biraz sonra görür
+   setTimeout(chSor,1200);
+  },()=>{},{sinirli:true});
+ };
+ // Bu telefondan sonra eklenen ve cevap bekleyen cihazlar (eskiden yeniye)
+ const chBekleyen=()=>{const no=chNo(),ben=chC[no];return ben?Object.entries(chC).filter(([k,x])=>k!==no&&x&&x.d==='yeni'&&Number(x.n)>Number(ben.n)).sort((a,b)=>Number(a[1].n)-Number(b[1].n)):[]};
+ const chKutu=(x,ek)=>{const t=new Date(Number(x.t)||0);return '<div class="ch-kutu">'+[...(ek||[]),['Cihaz',x.ad||'Bilinmeyen cihaz'],['Tarih',t.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})],['Saat',iki(t.getHours())+':'+iki(t.getMinutes())]].map(([a,b])=>'<div><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>').join('')+'</div>'};
+ const chMusait=()=>hesapGirdiMi()&&!vsCikiyor&&!bosCikiyor&&document.visibilityState!=='hidden'&&!perde.classList.contains('acik');
+ const chSor=()=>{
+  if(!chUid||chMesgul||Date.now()<chErte||!chMusait())return;
+  const l=chBekleyen();if(!l.length)return;const [k,x]=l[0];chErte=Date.now()+2*60e3;
+  ac('<div class="yy" id="ch-uyari"><span class="yy-i" aria-hidden="true">🔐</span><h3>Hesabına Yeni Bir Telefondan Girildi</h3><p class="vd-mesaj" style="font-weight:500">Bu giriş sana ait değilse şifreni hemen değiştir.</p></div>'+chKutu(x)+'<div class="hata" id="ch-hata" role="alert"></div><div class="dugmeler"><button class="btn" type="button" id="ch-ben">Bendim</button><button class="btn ana" type="button" id="ch-degil">Ben Değilim</button></div>');
+  $('ch-ben').addEventListener('click',async()=>{
+   const b=$('ch-ben');b.disabled=true;b.textContent='Kaydediliyor…';
+   try{const c=await chIsle(c=>c[k]&&c[k].d==='yeni'?{...c,[k]:{...c[k],d:'tamam'}}:null);chC=c;if($('ch-uyari'))kapat();chErte=0;tost('Tamam, bu cihaz tanındı.')}
+   catch(e){if($('ch-hata')){$('ch-hata').textContent='Kaydedilemedi. İnternetini kontrol edip tekrar dene.';b.disabled=false;b.textContent='Bendim'}}
+  });
+  $('ch-degil').addEventListener('click',chSifre);
+ };
+ const chSifre=()=>{
+  ac('<h3>Şifreni Değiştir</h3><p class="not" style="margin:-6px 0 10px">Şifren değişince diğer telefonlardaki oturumların kapanır.</p><form id="ch-form" novalidate><label for="ch-eski">Şu Anki Şifren</label><input id="ch-eski" type="password" autocomplete="current-password"><label for="ch-yeni">Yeni Şifre</label><input id="ch-yeni" type="password" autocomplete="new-password"><label for="ch-yeni2">Yeni Şifre (Tekrar)</label><input id="ch-yeni2" type="password" autocomplete="new-password"><div class="hata" id="ch-hata" role="alert"></div><div class="dugmeler"><button class="btn" type="button" id="ch-vaz">Vazgeç</button><button class="btn ana" type="submit" id="ch-kaydet">Şifreyi Değiştir</button></div></form>');
+  $('ch-vaz').addEventListener('click',()=>{kapat();chErte=0;setTimeout(chSor,300)});
+  $('ch-form').addEventListener('submit',async e=>{
+   e.preventDefault();const H=m=>{if($('ch-hata'))$('ch-hata').textContent=m},eski=$('ch-eski').value,yeni=$('ch-yeni').value,b=$('ch-kaydet');
+   if(!eski)return H('Şu anki şifreni yaz.');if(yeni.length<6)return H('Yeni şifre en az 6 karakter olmalı.');if(yeni!==$('ch-yeni2').value)return H('Yeni şifreler birbirini tutmuyor.');if(yeni===eski)return H('Eskisinden farklı bir şifre belirle.');
+   H('');b.disabled=true;b.textContent='Değiştiriliyor…';const u=fbAuth.currentUser,uid=chUid,no=chNo(),red=chBekleyen();
+   chMesgul=true;
+   try{await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,eski));await u.updatePassword(yeni)}
+   catch(err){chMesgul=false;const c=(err&&err.code)||'';b.disabled=false;b.textContent='Şifreyi Değiştir';return H(['auth/wrong-password','auth/invalid-credential','auth/invalid-login-credentials'].includes(c)?'Şu anki şifren hatalı. Hatırlamıyorsan ya da başkası değiştirdiyse amirinden geçici şifre iste.':authHata(err))}
+   let kapandi=false;
+   for(let i=0;i<4&&!kapandi;i++){
+    if(i)await new Promise(r=>setTimeout(r,1500*i));
+    try{const c=await chIsle(c=>{const y={...c};red.forEach(([k])=>{if(y[k])y[k]={...y[k],d:'red'}});y[no]={...(y[no]||{ad:chAd(),t:Date.now(),n:0}),d:'tamam',s:chEnS(c)+1};return y});
+     try{localStorage.setItem(chSayac(uid),String(chEnS(c)))}catch(e){}chC=c;kapandi=true}catch(e){}
+   }
+   for(const [k,x] of red){try{fdb.collection(chYol('cihazUyari')).add({uid,ad:nobetci||'',cihaz:x.ad||'',g:Number(x.t)||0,t:Date.now()}).catch(()=>{})}catch(e){}}
+   chMesgul=false;hareket(yonetici?'Yönetici şifresi değiştirildi':'Kendi şifresini değiştirdi');
+   ac('<div class="yy" id="ch-bitti"><span class="yy-i" aria-hidden="true">✅</span><h3>Şifren Değişti</h3><p class="vd-mesaj" style="font-weight:500">'+(kapandi?'Diğer telefonlardaki oturumların kapatıldı.':'Diğer telefonlardaki oturumların en geç 1 saat içinde kapanır.')+' Hesabına artık yalnızca yeni şifrenle girilebilir. Amirlere de haber verildi.</p></div><div class="dugmeler"><button class="btn ana" type="button" id="ch-tamam">Tamam</button></div>');
+   $('ch-tamam').addEventListener('click',kapat);
+  });
+ };
+ setInterval(chSor,5e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(chSor,800)});
+ // Yönetici ve amirlere haber: bir hafta görünür, "Tamam" diyen kişide kapanır
+ let cuDinle=null,cuListe=[];const CU_SURE=7*864e5,cuGor=()=>{try{const l=JSON.parse(localStorage.getItem('gn-cihazGor')||'[]');return Array.isArray(l)?l:[]}catch(e){return []}};
+ const cuBekleyen=()=>{const g=cuGor(),u=fbAuth&&fbAuth.currentUser;return cuListe.filter(x=>!g.includes(x.id)&&Date.now()-Number(x.t)<CU_SURE&&!(u&&x.uid===u.uid)).sort((a,b)=>Number(b.t)-Number(a.t))};
+ const cuCiz=()=>{const l=yetkiHazir&&vYetki()?cuBekleyen():[];$('cihazUyari').hidden=!l.length;if(l.length)$('cihazUyariMetin').textContent='🔐 '+(l.length===1?l[0].ad+' hesabına tanımadığı bir telefondan girildiğini bildirdi.':l.length+' personel hesabına tanımadığı bir telefondan girildiğini bildirdi.')};
+ const cuBirak=()=>{if(cuDinle){cuDinle();cuDinle=null}cuListe=[];cuCiz()};
+ const cuAbone=()=>{if(cuDinle||!fdb)return;cuDinle=canliDinle((a,b)=>fdb.collection(chYol('cihazUyari')).onSnapshot(a,b),q=>{const l=[];q.forEach(d=>l.push({...d.data(),id:d.id}));cuListe=l;cuCiz();
+  if(!(q.metadata&&q.metadata.fromCache))l.filter(x=>Date.now()-Number(x.t)>CU_SURE).forEach(x=>{try{fdb.doc(chYol('cihazUyari/'+x.id)).delete().catch(()=>{})}catch(e){}})},()=>{cuDinle=null},{sinirli:true})};
+ $('cihazUyariBtn').addEventListener('click',()=>{const l=cuBekleyen();if(!l.length)return cuCiz();
+  ac('<h3>Tanınmayan Telefondan Giriş</h3><p class="not" style="margin:-6px 0 10px">Aşağıdaki kişi bu girişin kendisine ait olmadığını bildirdi ve şifresini değiştirdi. O telefonun oturumu kapatıldı.</p>'+l.map(x=>chKutu({ad:x.cihaz,t:x.g},[['Personel',x.ad]])).join('')+'<div class="dugmeler"><button class="btn ana" type="button" id="cu-tamam">Tamam</button></div>');
+  $('cu-tamam').addEventListener('click',()=>{try{localStorage.setItem('gn-cihazGor',JSON.stringify([...cuGor(),...l.map(x=>x.id)].slice(-100)))}catch(e){}kapat();cuCiz()})});
  let islemKayT=0;
  const islemOldu=()=>{
   if(!hesapGirdiMi())return;
@@ -2668,7 +2774,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  setInterval(()=>{bosKontrol();vdUygula();planUyari()},30e3);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){bosKontrol();vdUygula();planUyari()}});
  addEventListener('pageshow',()=>{bosKontrol()});
- const yetkiUygula=()=>{if(yetkiHazir&&kuYetki())talepAbone();else talepBirak();$('sifreAna').hidden=!(kisisel&&!vardiyaYetkili);$('sifreDegis').hidden=!(yonetici||kisisel);$('kullanicilarBtn').hidden=!(yonetici||sifreYetkili);$('ku-yeni').hidden=!yonetici;$('nobetciDegis').hidden=yonetici||kisisel;$('a-plakaListe').hidden=!yonetici;$('op-sahipBtn').hidden=!yonetici;$('g-ekleAlan').hidden=!yonetici;document.body.classList.toggle('yonetici',yonetici);vdUygula();setTimeout(()=>{bosKontrol();planUyari();if(yetkiHazir)kartGoc()},600)};
+ const yetkiUygula=()=>{if(yetkiHazir&&kuYetki())talepAbone();else talepBirak();if(yetkiHazir&&vYetki())cuAbone();else cuBirak();$('sifreAna').hidden=!(kisisel&&!vardiyaYetkili);$('sifreDegis').hidden=!(yonetici||kisisel);$('kullanicilarBtn').hidden=!(yonetici||sifreYetkili);$('ku-yeni').hidden=!yonetici;$('nobetciDegis').hidden=yonetici||kisisel;$('a-plakaListe').hidden=!yonetici;$('op-sahipBtn').hidden=!yonetici;$('g-ekleAlan').hidden=!yonetici;document.body.classList.toggle('yonetici',yonetici);vdUygula();setTimeout(()=>{bosKontrol();planUyari();if(yetkiHazir)kartGoc()},600)};
  const siraliG=()=>(veri.gorevliler||[]).slice().sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr'));
  // vardiya durumu: bugünkü son giriş/çıkış hareketine göre
  let vardiya={};
@@ -5116,7 +5222,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-27g';
+ const SURUM='2026-12-28a';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
