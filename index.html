@@ -167,6 +167,7 @@ a.bolum{text-decoration:none}
 .tk-g button.al,.tk-a .al{background:#0f8a5f;border-color:#0f8a5f;color:#fff}.tk-g button.yok,.tk-a .yok{background:#b45309;border-color:#b45309;color:#fff}
 .tk-a{display:grid;gap:6px;margin:12px 0 0;color:var(--muted);font-size:13px;font-weight:600}.tk-a span{display:flex;align-items:center;gap:8px}.tk-a i{flex:none;width:14px;height:14px;border-radius:5px}
 .tk-o{list-style:none;margin:12px 0 0;padding:2px 12px;border:1px solid var(--line);border-radius:14px}.tk-o:empty{display:none}.tk-o li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;font-size:14px}.tk-o li+li{border-top:1px solid var(--line)}.tk-o b{font-size:15px}.tk-o span{overflow-wrap:anywhere}.tk-o small{display:block;color:var(--muted);font-size:12px}.tk-o em{font-style:normal;font-size:12px;font-weight:800;color:light-dark(#0f6b4a,#2fbf86)}.tk-o em.y{color:light-dark(#b45309,#f0a04b)}
+.btn.mg-wa{background:#25d366;border-color:#25d366;color:#06351a}
 .btn.dk{width:100%;margin:0 0 4px;border-color:var(--acc);color:light-dark(var(--acc),#ff7aa5)}
 .dk-l{list-style:none;margin:0;padding:0}.dk-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;margin-top:8px;border:1px solid var(--line);border-radius:14px}.dk-l b{display:block;font-size:16px;overflow-wrap:anywhere}.dk-l small{display:block;color:var(--muted);font-size:13px;line-height:1.35;overflow-wrap:anywhere}.dk-l .btn{min-height:44px;margin:0;padding:0 16px}
 .kno-not{font-size:13px;color:var(--warn);margin:10px 0 0;line-height:1.45}.kno-not:empty{display:none}
@@ -420,7 +421,7 @@ header:not(.alt) .cikis{margin-left:0}
 .mk{margin:12px 0 0;padding:14px;border-radius:14px;border:1.5px solid var(--warn);background:light-dark(#fff1d6,#3a2a0c)}
 .mk p{margin:0 0 4px;font-weight:800;font-size:15px;line-height:1.35}.mk small{display:block;font-size:13px;line-height:1.35;margin-bottom:12px}
 .mk .btn{width:100%;margin-top:8px}.mk~.dugmeler{display:none}
-body:has(#kt-tamam) #kayitGosterge{display:none}
+body:has(#kt-tamam) #kayitGosterge,body:has(#mg-b-evet) #kayitGosterge{display:none}
 #kayitGosterge.bekl{background:#f59e0b;color:#1a1300}#kayitGosterge.cevrim{background:#b91c1c;color:#fff}#kayitGosterge.tamam{background:#15803d;color:#fff}
 label.op-onay{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:12px;font-weight:700;cursor:pointer}
 .op-onay input{width:24px!important;height:24px!important;min-height:0!important;flex:none;margin:0;padding:0!important;accent-color:var(--c1)}
@@ -3995,6 +3996,33 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   $('mg-liste').innerHTML=(li.length?'<li class="tg-bas">İçeride ('+li.length+')</li>'+li.map(r=>mgSatir(r,bug)).join(''):'')+(lc.length?'<li class="tg-bas">Çıkış Yapanlar ('+lc.length+')</li>'+lc.map(r=>mgSatir(r,bug)).join(''):'')||
    '<li class="tg-bos">'+(l.length?'Bu aramaya uyan kayıt yok.':(bug?'Bugün henüz '+T.ad.toLocaleLowerCase('tr-TR')+' kaydı yok. "Yeni Araç" ile başla.':'Bu tarihte kayıt yok.'))+'</li>';
  };
+ // ---- Malzeme kaydından WhatsApp bildirimi: kayıttan sonra sorar, Araç Bildirimi ekranını dolu açar.
+ // Mesaja plaka, saat, irsaliye ve malzeme cinsi girmez. Firma iki türde de kayıttan gelir; amaç hep boş gelir, gerekirse elle yazılır.
+ // İlk bildirimde yazılan firma ve bilgi veren, araç çıkarken hazır gelsin diye kaydın "bl" alanında durur.
+ let blMal=null; // {id,gun,don}: Araç Bildirimi hangi malzeme kaydından açıldı
+ const mgBildirSor=(id,gun,cikis,geri)=>{const don=location.hash;setTimeout(()=>{
+  const r=mgD(gun).kayit.find(x=>x.id===id);if(!r||vsCikiyor||bosCikiyor||!gEl.hidden||perde.classList.contains('acik')){if(geri&&!vsCikiyor&&!bosCikiyor)geri();return}
+  const b=r.bl||{},sat=(a,v)=>v?'<div class="tg-kb-s"><span>'+a+'</span><b>'+esc(v)+'</b></div>':'';
+  ac('<h3>✓ '+(cikis?'Çıkış':'Giriş')+' Kaydedildi</h3><p class="not" style="margin:-6px 0 12px">'+(b.firma?'Girişteki bilgiler hazır. '+(cikis?'Çıkışı':'Aracı')+' da bildirmek ister misin?':'Aracı WhatsApp grubuna da bildirmek ister misin?')+'</p><div class="tg-kb">'+
+   sat('Araç',mgPlakaYaz(r))+sat(b.firma||r.tur==='giris'?'Firma':MG_TUR[r.tur].firma,b.firma||r.firma)+sat('Bilgisi dahilinde',b.isim?b.isim+' '+(b.unvan||''):'')+sat('Kapı',r.kapi==='a'?'A Kapı':'B Kapı')+sat(cikis?'Çıkış':'Giriş',cikis?r.cikis:r.giris)+
+   '</div><div class="kd-dug"><button class="btn mg-wa" type="button" id="mg-b-evet">WhatsApp\'ta Bildir</button><button class="btn" type="button" id="mg-b-hayir">Şimdi Değil</button></div>');
+  $('mg-b-hayir').addEventListener('click',()=>{kapat();if(geri)geri()});
+  $('mg-b-evet').addEventListener('click',()=>{kapat();const x=mgD(gun).kayit.find(y=>y.id===id)||r,bl=x.bl||{};
+   blFotolar.forEach(f=>{try{URL.revokeObjectURL(f.u)}catch(e){}});blFotolar=[]; // yarım kalmış başka bildirimin fotoğrafı karışmasın
+   blSeg('bl-kapi',x.kapi==='a'?'A Kapı':'B Kapı');blSeg('bl-durum',cikis?'Çıkış Yaptı':'Giriş Yaptı');
+   $('bl-firma').value=bl.firma||x.firma||'';$('bl-isim').value=bl.isim||'';blSeg('bl-unvan',bl.unvan||'Bey');
+   $('bl-amac').value='';$('bl-hata').textContent='';
+   blMal={id,gun,don};location.hash='bildirim'});
+ },120)};
+ const BL_NOT='Paylaşım menüsünden WhatsApp\'ı ve grubu seç. Mesaj ayrıca kopyalanır; WhatsApp yazıyı almazsa açıklamaya uzun basıp Yapıştır de. ';
+ const blNotYaz=()=>{$('bl-not').textContent=BL_NOT+(blMal?'Fotoğraf ve mesaj uygulamada tutulmaz; firma ve bilgi veren, araç çıkarken hazır gelsin diye malzeme kaydında durur.':'Uygulamada kayıt tutulmaz.')};
+ const blAlanSil=()=>['bl-firma','bl-isim','bl-amac'].forEach(i=>{$(i).value=''});
+ // Bildirim gönderilince firma ve bilgi veren malzeme kaydına işlenir (başka telefondan çıkış yapılınca da hazır gelsin)
+ const blMalSakla=()=>{if(!blMal)return;const st=mgD(blMal.gun),i=st.kayit.findIndex(x=>x.id===blMal.id);if(i<0)return;
+  const n={firma:buyut($('bl-firma').value),isim:buyut($('bl-isim').value).replace(/\s+(Bey|Hanım)$/i,''),unvan:blDeger('bl-unvan')||'Bey'};
+  if(!esit(st.kayit[i].bl,n)){st.kayit[i]={...st.kayit[i],bl:n};mgKaydet(st)}};
+ // Gönderilmeden ekrandan çıkılırsa malzemeden gelen bilgiler sonraki bildirime karışmasın
+ window.addEventListener('hashchange',()=>{if(blMal&&location.hash!=='#bildirim'){blMal=null;blFotolar.forEach(f=>{try{URL.revokeObjectURL(f.u)}catch(e){}});blFotolar=[];blAlanSil()}});
  const mgForm=r=>{
   r=r?kopya(r):r;
   const yeni=!r,T=MG_TUR[yeni?mgTur:r.tur],st=mgD(yeni?mgBugun():mgGun),k=yeni?mgKapi:r.kapi,H0=mgHafiza();
@@ -4034,7 +4062,8 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    const S=yeni&&st.gun<mgBugun()&&(giris||cikis)<=simdiSaat()?mgD(mgBugun()):st;
    if(yeni)S.kayit.push(o);else{const i=st.kayit.findIndex(x=>x.id===r.id);if(i<0){kapat();tost(TG_SILINMIS);return}st.kayit[i]=alanBirlestir(r,o,st.kayit[i]);gmHareket(st.gun,T.ad+': '+mgPlakaYaz(o)+(o.firma?' ('+o.firma+')':''))}
    mgHatirla(o);mgKaydet(S);kapat();
-   if(yeni)geriBarGoster(plaka+(cikis?' kaydedildi':' girişi kaydedildi'),()=>{S.kayit=S.kayit.filter(x=>x.id!==o.id);mgKaydet(S)});
+   if(yeni)mgBildirSor(o.id,S.gun,!!cikis,()=>geriBarGoster(plaka+(cikis?' kaydedildi':' girişi kaydedildi'),()=>{S.kayit=S.kayit.filter(x=>x.id!==o.id);mgKaydet(S)}));
+   else if(cikis&&!r.cikis&&st.gun===mgBugun())mgBildirSor(o.id,st.gun,true);
   });
  };
  const mgCikis=r=>{
@@ -4053,7 +4082,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    if(cikisErken(once.giris,c,st.gun<mgBugun())){$('mg-c-hata').textContent=CIKIS_ERKEN+' (giriş '+once.giris+').';return}
    st.kayit[i]={...st.kayit[i],cikis:c,...(kis?{}:{irsaliye:String($('mg-c-irs').value||'').trim().replace(/\s+/g,' ').toLocaleUpperCase('tr-TR')})};mgKaydet(st);kapat();
    if(st.gun<mgBugun())hareket(T.ad+': '+mgPlakaYaz(r)+' çıkışı yazıldı ('+c+') · '+gunYaz(st.gun)+' günü');
-   geriBarGoster(mgPlakaYaz(r)+' çıkış yaptı',()=>{const j=st.kayit.findIndex(x=>x.id===r.id);if(j>=0)st.kayit[j]=once;mgKaydet(st)});
+   mgBildirSor(r.id,st.gun,true,()=>geriBarGoster(mgPlakaYaz(r)+' çıkış yaptı',()=>{const j=st.kayit.findIndex(x=>x.id===r.id);if(j>=0)st.kayit[j]=once;mgKaydet(st)}));
   });
  };
  // Excel (şirket formundaki sütunlar; Kontrol Eden imza için boş)
@@ -4471,7 +4500,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  $('bl-isim').addEventListener('input',()=>{const u=blUnvanBul($('bl-isim').value);if(u&&u!==blDeger('bl-unvan')){blSeg('bl-unvan',u);blCiz()}});
  $('bl-isim').addEventListener('change',()=>{const m=$('bl-isim').value.match(/^(.*?)\s+(Bey|Hanım)$/i);if(m){$('bl-isim').value=m[1];blSeg('bl-unvan',/hanım/i.test(m[2])?'Hanım':'Bey');blCiz()}});
  const blHatirla=()=>{const ekle=(k,v)=>{if(!v)return;const l=(blHaf(k)||[]).filter(x=>x!==v);l.unshift(v);blHaf(k,l.slice(0,30))};ekle('firmalar',buyut($('bl-firma').value));ekle('isimler',buyut($('bl-isim').value));if(blAnahtar($('bl-isim').value))blUnvanHatirla($('bl-isim').value,blDeger('bl-unvan'));ekle('amaclar',buyut($('bl-amac').value))};
- $('bl-kopya').addEventListener('click',async()=>{const m=blMesaj();if(!m){$('bl-hata').textContent='Önce firma adını yaz.';return}const ok=await panoyaKopyala(esc(m.metin),m.metin);$('bl-not').textContent=ok?'Mesaj kopyalandı. WhatsApp\'ta açıklamaya uzun basıp Yapıştır de.':'Kopyalanamadı.'});
+ $('bl-kopya').addEventListener('click',async()=>{const m=blMesaj();if(!m){$('bl-hata').textContent='Önce firma adını yaz.';return}blMalSakla();const ok=await panoyaKopyala(esc(m.metin),m.metin);$('bl-not').textContent=ok?'Mesaj kopyalandı. WhatsApp\'ta açıklamaya uzun basıp Yapıştır de.':'Kopyalanamadı.'});
  $('bl-gonder').addEventListener('click',()=>{
   const m=blMesaj(),h=t=>{$('bl-hata').textContent=t;$('bl-hata').scrollIntoView({block:'center',behavior:'smooth'})};
   if(!m)return h('Firma adını yaz.');
@@ -4479,9 +4508,9 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   const files=blFotolar.map(x=>x.file);
   panoyaKopyala(esc(m.metin),m.metin);
   if(navigator.share&&navigator.canShare&&navigator.canShare({files})){
-   navigator.share({files,text:m.metin}).then(()=>{blHatirla();blFotolar.forEach(x=>{try{URL.revokeObjectURL(x.u)}catch(e){}});blFotolar=[];['bl-firma','bl-isim','bl-amac'].forEach(id=>$(id).value='');blCiz();$('bl-not').textContent='Gönderildi. Yeni bildirim için fotoğraf çekebilirsin.'})
+   navigator.share({files,text:m.metin}).then(()=>{blHatirla();blMalSakla();const mal=blMal;blMal=null;blFotolar.forEach(x=>{try{URL.revokeObjectURL(x.u)}catch(e){}});blFotolar=[];['bl-firma','bl-isim','bl-amac'].forEach(id=>$(id).value='');blCiz();if(mal){location.hash=mal.don;tost('WhatsApp bildirimi gönderildi.');return}$('bl-not').textContent='Gönderildi. Yeni bildirim için fotoğraf çekebilirsin.'})
     .catch(e=>{$('bl-not').textContent=e&&e.name==='AbortError'?'Gönderme iptal edildi; bilgiler duruyor.':'Paylaşım açılamadı, tekrar dene.'});
-  }else{blHatirla();$('bl-not').textContent='Bu cihaz fotoğraflı paylaşımı desteklemiyor. Mesaj kopyalandı; fotoğrafları WhatsApp\'ta kendin ekleyip açıklamaya yapıştır.'}
+  }else{blHatirla();blMalSakla();$('bl-not').textContent='Bu cihaz fotoğraflı paylaşımı desteklemiyor. Mesaj kopyalandı; fotoğrafları WhatsApp\'ta kendin ekleyip açıklamaya yapıştır.'}
  });
 
  // ---------- Plaka listesi (yönetici) ----------
@@ -5004,7 +5033,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    ekran('v-otopark','Vem İlaç Güvenlik','Kapalı Otopark','Park Yeri Takibi');opBoyut();opCiz();
   }else if(h==='bildirim'){
    aktif=null;geriHedef='';
-   ekran('v-bildirim','Vem İlaç Güvenlik','Araç Bildirimi','Fotoğraf Çek, WhatsApp Grubuna Gönder');blHazirla();
+   ekran('v-bildirim','Vem İlaç Güvenlik','Araç Bildirimi','Fotoğraf Çek, WhatsApp Grubuna Gönder');blHazirla();blNotYaz();
   }else if(h==='anahtar'&&!ANAHTAR_ACIK){
    location.replace('#');
   }else if(h==='anahtar'){
@@ -5087,7 +5116,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-27e';
+ const SURUM='2026-12-27g';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
