@@ -3997,7 +3997,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    '<li class="tg-bos">'+(l.length?'Bu aramaya uyan kayıt yok.':(bug?'Bugün henüz '+T.ad.toLocaleLowerCase('tr-TR')+' kaydı yok. "Yeni Araç" ile başla.':'Bu tarihte kayıt yok.'))+'</li>';
  };
  // ---- Malzeme kaydından WhatsApp bildirimi: kayıttan sonra sorar, Araç Bildirimi ekranını dolu açar.
- // Mesaja plaka, saat, irsaliye ve malzeme cinsi girmez. Malzeme Çıkış'taki firma malzemenin gönderildiği yerdir; aracın firması orada boş gelir.
+ // Mesaja plaka, saat, irsaliye ve malzeme cinsi girmez. Firma iki türde de kayıttan gelir; amaç hep boş gelir, gerekirse elle yazılır.
  // İlk bildirimde yazılan firma ve bilgi veren, araç çıkarken hazır gelsin diye kaydın "bl" alanında durur.
  let blMal=null; // {id,gun,don}: Araç Bildirimi hangi malzeme kaydından açıldı
  const mgBildirSor=(id,gun,cikis,geri)=>{const don=location.hash;setTimeout(()=>{
@@ -4010,16 +4010,16 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   $('mg-b-evet').addEventListener('click',()=>{kapat();const x=mgD(gun).kayit.find(y=>y.id===id)||r,bl=x.bl||{};
    blFotolar.forEach(f=>{try{URL.revokeObjectURL(f.u)}catch(e){}});blFotolar=[]; // yarım kalmış başka bildirimin fotoğrafı karışmasın
    blSeg('bl-kapi',x.kapi==='a'?'A Kapı':'B Kapı');blSeg('bl-durum',cikis?'Çıkış Yaptı':'Giriş Yaptı');
-   $('bl-firma').value=bl.firma||(x.tur==='giris'?x.firma||'':'');$('bl-isim').value=bl.isim||'';blSeg('bl-unvan',bl.unvan||'Bey');
-   $('bl-amac').value=bl.amac!==undefined?bl.amac:x.tur==='giris'?'Malzeme Teslimi İçin':'Malzeme Almak İçin';$('bl-hata').textContent='';
+   $('bl-firma').value=bl.firma||x.firma||'';$('bl-isim').value=bl.isim||'';blSeg('bl-unvan',bl.unvan||'Bey');
+   $('bl-amac').value='';$('bl-hata').textContent='';
    blMal={id,gun,don};location.hash='bildirim'});
  },120)};
  const BL_NOT='Paylaşım menüsünden WhatsApp\'ı ve grubu seç. Mesaj ayrıca kopyalanır; WhatsApp yazıyı almazsa açıklamaya uzun basıp Yapıştır de. ';
  const blNotYaz=()=>{$('bl-not').textContent=BL_NOT+(blMal?'Fotoğraf ve mesaj uygulamada tutulmaz; firma ve bilgi veren, araç çıkarken hazır gelsin diye malzeme kaydında durur.':'Uygulamada kayıt tutulmaz.')};
  const blAlanSil=()=>['bl-firma','bl-isim','bl-amac'].forEach(i=>{$(i).value=''});
- // Bildirim gönderilince firma, bilgi veren ve amaç malzeme kaydına işlenir (başka telefondan çıkış yapılınca da hazır gelsin)
+ // Bildirim gönderilince firma ve bilgi veren malzeme kaydına işlenir (başka telefondan çıkış yapılınca da hazır gelsin)
  const blMalSakla=()=>{if(!blMal)return;const st=mgD(blMal.gun),i=st.kayit.findIndex(x=>x.id===blMal.id);if(i<0)return;
-  const n={firma:buyut($('bl-firma').value),isim:buyut($('bl-isim').value).replace(/\s+(Bey|Hanım)$/i,''),unvan:blDeger('bl-unvan')||'Bey',amac:buyut($('bl-amac').value)};
+  const n={firma:buyut($('bl-firma').value),isim:buyut($('bl-isim').value).replace(/\s+(Bey|Hanım)$/i,''),unvan:blDeger('bl-unvan')||'Bey'};
   if(!esit(st.kayit[i].bl,n)){st.kayit[i]={...st.kayit[i],bl:n};mgKaydet(st)}};
  // Gönderilmeden ekrandan çıkılırsa malzemeden gelen bilgiler sonraki bildirime karışmasın
  window.addEventListener('hashchange',()=>{if(blMal&&location.hash!=='#bildirim'){blMal=null;blFotolar.forEach(f=>{try{URL.revokeObjectURL(f.u)}catch(e){}});blFotolar=[];blAlanSil()}});
@@ -5116,7 +5116,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-27f';
+ const SURUM='2026-12-27g';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
