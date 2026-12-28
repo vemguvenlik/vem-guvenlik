@@ -3410,8 +3410,8 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   $('tg-eski').hidden=bug;$('tg-eski').textContent='Geçmiş bir günü görüyorsun. '+(gmYasak(tgGun)?'Kayıtları yalnızca vardiya amirleri değiştirebilir.':'Yeni giriş sadece bugüne yapılır.');
   $('tg-excel').textContent=tgGrup==='taseron'?'Çıktı Al · Hazır Form / Excel':'Excel\'e Aktar';$('tg-ku-cikti').hidden=tgKapi!=='a'||tgGrup!=='ziyaretci';if(tgCiktiYenile)tgCiktiYenile();
   const q=trKucuk(tgAra.trim()),ar=r=>!q||trKucuk([r.kart,r.ad,r.firma,r.ziyaret,r.plaka,r.bolum,r.onay,r.tur==='personel'?'kartını unutan personel':''].join('|')).includes(q);
-  const sir=(a,b2)=>(a.giris||'').localeCompare(b2.giris||'')||Number(a.kart)-Number(b2.kart);
-  const li=ic.filter(ar).sort(sir),lc=l.filter(r=>!(r.giris&&!r.cikis)).filter(ar).sort((a,b2)=>(b2.cikis||'').localeCompare(a.cikis||''));
+  // Kayıt sırası: ilk yazılan üstte, son yazılan en altta (saat ve kart numarasına göre dizilmez)
+  const li=ic.filter(ar),lc=l.filter(r=>!(r.giris&&!r.cikis)).filter(ar);
   $('tg-liste').innerHTML=(li.length?'<li class="tg-bas">İçeride ('+li.length+')</li>'+li.map(r=>tgSatir(r,bug)).join(''):'')+(lc.length?'<li class="tg-bas">Çıkış Yapanlar ('+lc.length+')</li>'+lc.map(r=>tgSatir(r,bug)).join(''):'')||
    '<li class="tg-bos">'+(l.length?'Bu aramaya uyan kayıt yok.':(bug?'Bugün henüz '+(tgGrup==='ziyaretci'?'ziyaretçi':'taşeron')+' girişi yok. "Yeni Giriş" ile başla.':'Bu tarihte kayıt yok.'))+'</li>';
  };
@@ -3814,7 +3814,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---- Excel
  const tgExcelVeri=()=>{
   const st=tgD(tgGun),z=tgGrup==='ziyaretci',b=tgBugun();
-  const l=st.kayit.filter(r=>r.kapi===tgKapi&&r.grup===tgGrup&&r.tur!=='personel').slice().sort((a,c)=>(a.giris||'').localeCompare(c.giris||'')||Number(a.kart)-Number(c.kart));
+  const l=st.kayit.filter(r=>r.kapi===tgKapi&&r.grup===tgGrup&&r.tur!=='personel'); // kayıt sırası
   const bas=['Sayı','Kart No','Adı Soyadı',z?'Firma / Kurum':'Çalıştığı Firma Adı',z?'Ziyaret Edilen Kişi':'İlgili Bölüm','Plaka','Giriş Saati','Çıkış Saati','Kontrol Eden'];
   const sat=l.map((r,i)=>[i+1,r.kart||'',r.ad||'',r.firma||'',(z?r.ziyaret:r.bolum)||'',r.plaka||'',(r.giris||'')+(r.devir?' ('+gunYaz(r.devir).slice(0,5)+')':''),r.cikis?(r.cikis+(r.kartYok?' (kart verilmedi)':'')):(st.gun<b?'Ertesi güne devretti':''),r.kontrol&&r.cikis&&r.cikisKontrol&&r.cikisKontrol!==r.kontrol?r.kontrol+' / '+r.cikisKontrol:(r.kontrol||r.cikisKontrol||'')]);
   const ad=(z?'Ziyaretci':'Taseron')+'_Giris_Cikis_'+tgKapi.toUpperCase()+'_Kapi_'+gunYaz(st.gun).replace(/\//g,'-')+'.xlsx';
@@ -3859,8 +3859,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   const kisa=g=>{const [,m,d]=String(g).split('-');return d+'.'+m};
   // Kayıtları forma yazılacak satırlara çevirir (sadece taşeron, verilen kapı)
   const satirlar=(kayitlar,gun,bugun,kapi)=>{
-   const l=(Array.isArray(kayitlar)?kayitlar:[]).filter(r=>r&&r.kapi===kapi&&r.grup==='taseron')
-    .slice().sort((a,c)=>(a.giris||'').localeCompare(c.giris||'')||Number(a.kart)-Number(c.kart));
+   const l=(Array.isArray(kayitlar)?kayitlar:[]).filter(r=>r&&r.kapi===kapi&&r.grup==='taseron'); // kayıt sırası: son yazılan en altta
    return l.map(r=>{
     const cik=r.cikis?(r.cikis+(r.kartYok?'\nKart verilmedi':'')):(gun<bugun?'Devretti':'');
     return [tarih(gun),String(r.kart||''),r.ad||'',r.firma||'',r.bolum||'',r.plaka||'',(r.giris||'')+(r.devir?'\n('+kisa(r.devir)+')':''),cik,''];  // Kontrol Eden elle imzalanır, boş kalır
@@ -3868,14 +3867,12 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   };
   // Malzeme Giriş (01495) / Çıkış (01494): Tarih, Plaka/Dorse, Giriş, Çıkış, Firma, Malzeme, İrsaliye, Kontrol Eden (boş)
   const malzemeSatirlar=(kayitlar,gun,bugun,kapi,tur)=>{
-   const l=(Array.isArray(kayitlar)?kayitlar:[]).filter(r=>r&&r.kapi===kapi&&r.tur===tur)
-    .slice().sort((a,c)=>(a.giris||a.cikis||'').localeCompare(c.giris||c.cikis||''));
+   const l=(Array.isArray(kayitlar)?kayitlar:[]).filter(r=>r&&r.kapi===kapi&&r.tur===tur); // kayıt sırası: son yazılan en altta
    return l.map(r=>[tarih(gun),[r.plaka,r.dorse].filter(Boolean).join(' / '),r.giris||'',r.cikis||'',r.firma||'',r.malzeme||'',r.irsaliye||'','']);
   };
   // Kartını Unutan Personel (01510, sadece A Kapı): Tarih, Geçici Kart No, Adı Soyadı, Bölüm, Onay Veren Yönetici, Giriş, Çıkış, Kontrol Eden (boş)
   const kuSatirlar=(kayitlar,gun,bugun)=>{
-   const l=(Array.isArray(kayitlar)?kayitlar:[]).filter(r=>r&&r.kapi==='a'&&r.grup==='ziyaretci'&&r.tur==='personel')
-    .slice().sort((a,c)=>(a.giris||'').localeCompare(c.giris||'')||Number(a.kart)-Number(c.kart));
+   const l=(Array.isArray(kayitlar)?kayitlar:[]).filter(r=>r&&r.kapi==='a'&&r.grup==='ziyaretci'&&r.tur==='personel'); // kayıt sırası: son yazılan en altta
    return l.map(r=>{
     const cik=r.cikis?(r.cikis+(r.kartYok?'\nKart verilmedi':'')):(gun<bugun?'Devretti':'');
     return [tarih(gun),String(r.kart||''),r.ad||'',r.bolum||'',r.onay||'',(r.giris||'')+(r.devir?'\n('+kisa(r.devir)+')':''),cik,''];  // Kontrol Eden elle imzalanır, boş kalır
@@ -4098,7 +4095,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   $('mg-ozet').innerHTML='<div class="ic"><small>İçeride</small><b>'+ic.length+'</b></div><div><small>Gelen Araç</small><b>'+l.length+'</b></div><div><small>Çıkan Araç</small><b>'+cik.length+'</b></div>';
   $('mg-yeni').hidden=!bug;$('mg-yeni').textContent='+ Yeni Araç · '+T.ad;$('mg-eski').hidden=bug;$('mg-eski').textContent='Geçmiş bir günü görüyorsun. '+(gmYasak(mgGun)?(mgDunMu(mgGun)?'Dünden içeride kalan aracın çıkış saatini yazabilirsin; diğer değişiklikleri vardiya amirleri yapar.':'Kayıtları yalnızca vardiya amirleri değiştirebilir.'):'Kayıtlara dokunarak düzeltebilirsin; yeni kayıt sadece bugüne eklenir.');if(mgCiktiYenile)mgCiktiYenile();
   const q=trKucuk(mgAra.trim()),ar=r=>!q||trKucuk([r.plaka,r.dorse,r.firma,r.malzeme,r.irsaliye].join('|')).includes(q);
-  const li=ic.filter(ar).sort((a,c)=>(a.giris||'').localeCompare(c.giris||'')),lc=cik.filter(ar).sort((a,c)=>(c.cikis||'').localeCompare(a.cikis||''));
+  const li=ic.filter(ar),lc=cik.filter(ar); // kayıt sırası: son yazılan en altta
   $('mg-liste').innerHTML=(li.length?'<li class="tg-bas">İçeride ('+li.length+')</li>'+li.map(r=>mgSatir(r,bug)).join(''):'')+(lc.length?'<li class="tg-bas">Çıkış Yapanlar ('+lc.length+')</li>'+lc.map(r=>mgSatir(r,bug)).join(''):'')||
    '<li class="tg-bos">'+(l.length?'Bu aramaya uyan kayıt yok.':(bug?'Bugün henüz '+T.ad.toLocaleLowerCase('tr-TR')+' kaydı yok. "Yeni Araç" ile başla.':'Bu tarihte kayıt yok.'))+'</li>';
  };
@@ -4194,7 +4191,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // Excel (şirket formundaki sütunlar; Kontrol Eden imza için boş)
  const mgExcelVeri=()=>{
   const st=mgD(mgGun),T=MG_TUR[mgTur],kp=mgKapi==='a'?'A Kapı':'B Kapı';
-  const l=st.kayit.filter(r=>r.kapi===mgKapi&&r.tur===mgTur).slice().sort((a,c)=>(a.giris||a.cikis||'').localeCompare(c.giris||c.cikis||''));
+  const l=st.kayit.filter(r=>r.kapi===mgKapi&&r.tur===mgTur); // kayıt sırası
   const bas=['Sayı','Tarih','Araç Plaka / Dorse Plaka','Giriş Saati','Çıkış Saati',T.firma,T.malzeme,'İrsaliye No.','Kontrol Eden'];
   const sat=l.map((r,i)=>[i+1,gunYaz(st.gun).replace(/\//g,'.'),mgPlakaYaz(r),r.giris||'',r.cikis||'',r.firma||'',r.malzeme||'',r.irsaliye||'','']);
   return {l,bas,sat,ad:T.dosya+'_'+mgKapi.toUpperCase()+'_Kapi_'+gunYaz(st.gun).replace(/\//g,'-')+'.xlsx',baslik:T.form,alt:'Tarih: '+gunYaz(st.gun)+'  ·  '+kp,ic:l.filter(r=>r.giris&&!r.cikis).length,cik:l.filter(r=>r.cikis).length};
@@ -5222,7 +5219,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-28a';
+ const SURUM='2026-12-28b';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
