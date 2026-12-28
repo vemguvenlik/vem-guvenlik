@@ -169,7 +169,7 @@ a.bolum{text-decoration:none}
 .tk-o{list-style:none;margin:12px 0 0;padding:2px 12px;border:1px solid var(--line);border-radius:14px}.tk-o:empty{display:none}.tk-o li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;font-size:14px}.tk-o li+li{border-top:1px solid var(--line)}.tk-o b{font-size:15px}.tk-o span{overflow-wrap:anywhere}.tk-o small{display:block;color:var(--muted);font-size:12px}.tk-o em{font-style:normal;font-size:12px;font-weight:800;color:light-dark(#0f6b4a,#2fbf86)}.tk-o em.y{color:light-dark(#b45309,#f0a04b)}
 .btn.mg-wa{background:#25d366;border-color:#25d366;color:#06351a}
 .btn.dk{width:100%;margin:0 0 4px;border-color:var(--acc);color:light-dark(var(--acc),#ff7aa5)}
-.dk-l{list-style:none;margin:0;padding:0}.dk-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;margin-top:8px;border:1px solid var(--line);border-radius:14px}.dk-l b{display:block;font-size:16px;overflow-wrap:anywhere}.dk-l small{display:block;color:var(--muted);font-size:13px;line-height:1.35;overflow-wrap:anywhere}.dk-l .btn{min-height:44px;margin:0;padding:0 16px}
+.dk-not{margin:4px 0 2px;text-align:center}.dk-l{list-style:none;margin:0;padding:0}.dk-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;margin-top:8px;border:1px solid var(--line);border-radius:14px}.dk-l b{display:block;font-size:16px;overflow-wrap:anywhere}.dk-l small{display:block;color:var(--muted);font-size:13px;line-height:1.35;overflow-wrap:anywhere}.dk-l .btn{min-height:44px;margin:0;padding:0 16px}
 .kno-not{font-size:13px;color:var(--warn);margin:10px 0 0;line-height:1.45}.kno-not:empty{display:none}
 .kno-liste{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.kno-liste:empty{display:none}
 .kno-liste li{font-size:14px;line-height:1.45}.kno-liste li b{display:block;font-size:13px;margin-bottom:2px}.kno-liste .k b{color:var(--c3)}.kno-liste .i b{color:light-dark(#b45309,#f5a524)}
@@ -3684,7 +3684,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
    geriBarGoster(l.length+' kişi çıkış yaptı'+(yok.length?', '+yok.length+' kart verilmedi':''),()=>{tgGeriYukle(ids,an);if(yok.length&&K)K.iadeKaldirCoklu(g,yok.map(x=>String(x.once.kart)))});
   });
  };
- // ---- Dünkü ekibi getir: bu kapıya en son taşeron gelen günün firmaları (en çok 7 gün geriye bakar)
+ // ---- Son gelen firmayı seç: bu kapıya en son taşeron gelen günün firmaları (en çok 7 gün geriye bakar)
  const dkBellek={};
  const dkBul=async(k,g)=>{
   const b=tgBugun(),an=b+k+g;if(dkBellek[an])return dkBellek[an];
@@ -3701,16 +3701,16 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  };
  const dkEnCok=l=>{const m=new Map();l.forEach(x=>m.set(x,(m.get(x)||0)+1));return [...m].sort((a,b)=>b[1]-a[1])[0]?.[0]||''};
  const dkAc=async(k,g,eski)=>{
-  ac('<h3>Dünkü Ekibi Getir</h3><p class="not" id="dk-alt" style="margin:-6px 0 6px">Yükleniyor…</p><ul class="dk-l" id="dk-l"></ul><div class="dugmeler"><button class="btn" type="button" id="dk-vaz">Vazgeç</button></div>');
+  ac('<h3>Son Gelen Firmayı Seç</h3><p class="not" id="dk-alt" style="margin:-6px 0 6px">Yükleniyor…</p><ul class="dk-l" id="dk-l"></ul><div class="dugmeler"><button class="btn" type="button" id="dk-vaz">Vazgeç</button></div>');
   const liste=$('dk-l');$('dk-vaz').addEventListener('click',()=>tgToplu(eski));
   const v=await dkBul(k,g);if(!liste.isConnected)return;
   if(!v.firmalar){$('dk-alt').textContent=v.hata?'Önceki günler alınamadı. İnternetini kontrol edip tekrar dene.':'Son 7 günde '+(kapilar[k]?kapilar[k].ad:'')+' için taşeron girişi yok.';return}
   const [y,a,gn]=v.gun.split('-').map(Number),dn=new Date();dn.setDate(dn.getDate()-1);
   $('dk-alt').textContent=(kapilar[k]?kapilar[k].ad:'')+' · '+(v.gun===gunAnahtar(dn)?'Dün, ':'En son gelinen gün, ')+new Date(y,a-1,gn).toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
-  liste.innerHTML=v.firmalar.map((f,i)=>'<li><div><b>'+esc(f.firma||'Firma yazılmamış')+'</b><small>'+f.l.length+' kişi · '+esc(f.l.map(x=>x.ad).join(', '))+'</small></div><button class="btn ana" type="button" data-dk="'+i+'">Getir</button></li>').join('');
+  liste.innerHTML=v.firmalar.map((f,i)=>'<li><div><b>'+esc(f.firma||'Firma yazılmamış')+'</b><small>'+f.l.length+' kişi · '+esc(f.l.map(x=>x.ad).join(', '))+'</small></div><button class="btn ana" type="button" data-dk="'+i+'">Seç</button></li>').join('');
   liste.addEventListener('click',e=>{const b=e.target.closest('[data-dk]');if(!b)return;const f=v.firmalar[Number(b.dataset.dk)],st=tgD(tgBugun()),var0=(eski&&(!eski.firma||adAyni(eski.firma,f.firma))?eski.l:[]).filter(x=>x.ad);
    const icer=[],ekle=[];f.l.forEach(r=>{if(tgAyniKisi(st,g,r.ad,f.firma))icer.push(r.ad);else if(!var0.some(x=>adAyni(x.ad,r.ad)))ekle.push({ad:r.ad,kart:''})});
-   if(!ekle.length){tost((f.firma||'Bu ekip')+': dünkü ekibin tamamı zaten '+(var0.length?'listede ya da ':'')+'içeride.');return}
+   if(!ekle.length){tost((f.firma||'Bu ekip')+': ekibin tamamı zaten '+(var0.length?'listede ya da ':'')+'içeride.');return}
    const pl=[...new Set(f.l.map(r=>r.plaka||'Yaya'))];
    tgToplu({firma:f.firma,bolum:dkEnCok(f.l.map(r=>r.bolum||'Fabrika')),plaka:pl.length===1?pl[0]:'Yaya',giris:simdiSaat(),l:[...var0,...ekle],hazir:true,
     not:ekle.length+' kişi getirildi. Gelmeyeni ✕ ile çıkar, kart numaralarını kontrol et.'+(pl.length>1?' Plakalar farklı olduğu için "Yaya" yazıldı.':'')+(icer.length?' Zaten içeride, eklenmedi: '+icer.join(', ')+'.':'')});
@@ -3722,7 +3722,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
   const son=(()=>{try{return JSON.parse(localStorage.getItem('gn-giris-son')||'{}')}catch(e){return {}}})();
   const sat=i=>'<div class="tg-tsat"><select data-tk aria-label="'+(i+1)+'. kişinin kartı"><option value="">Kart</option>'+bos.map(n=>'<option>'+n+'</option>').join('')+'</select><input data-ta list="tg-t-adlar" autocomplete="off" placeholder="'+(i+1)+'. kişi adı soyadı"><button type="button" class="tg-tx" data-tx aria-label="Bu kişiyi çıkar">✕</button></div>';
   ac('<h3>Toplu Taşeron Girişi</h3><p class="not" style="margin:-6px 0 10px">'+esc(tgYer(k,g))+' · Aynı firmadan birden fazla kişi geldiğinde</p><form id="tg-tform" data-oto="Toplu Taşeron Girişi" novalidate>'+
-   '<button type="button" class="btn dk" id="tg-t-dun">↺ Dünkü Ekibi Getir</button>'+
+   '<button type="button" class="btn dk" id="tg-t-dun">↺ Son Gelen Firmayı Seç</button><p class="not dk-not">Firmayı seç, kişiler ve bilgileri hazır gelsin.</p>'+
    '<label for="tg-t-firma">Çalıştığı Firma</label><input id="tg-t-firma" list="tg-t-firmalar" autocomplete="off"><datalist id="tg-t-firmalar">'+tgOpt(L.firmalar)+'</datalist>'+
    (k==='a'?tgBolumAlan('tg-t-bolum',k,son.bolum||'Fabrika',false)+'<label for="tg-t-plaka">Plaka</label><input id="tg-t-plaka" autocomplete="off" value="Yaya">'
     :'<div class="f-iki"><div><label for="tg-t-bolum">İlgili Bölüm</label><input id="tg-t-bolum" autocomplete="off" value="'+esc(son.bolum||'Fabrika')+'"></div><div><label for="tg-t-plaka">Plaka</label><input id="tg-t-plaka" autocomplete="off" value="Yaya"></div></div>')+
@@ -5219,7 +5219,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-28b';
+ const SURUM='2026-12-28c';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
