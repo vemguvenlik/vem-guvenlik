@@ -463,6 +463,11 @@ header:not(.alt) .cikis{margin-left:0}
 .btn.mg-irek{width:100%;margin-top:8px;border-style:dashed;color:light-dark(#24408f,#a9c2f5)}
 .mg-ci{list-style:none;margin:0;padding:0 0 0 0;display:grid;gap:8px}.mg-ci li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;align-items:center}.mg-ci span{font-weight:700;font-size:15px;overflow-wrap:anywhere;line-height:1.25}.mg-ci span small{display:block;color:var(--muted);font-weight:600;font-size:12.5px}.mg-ci input{margin:0;min-width:0}
 .mg-got{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mg-got button{min-height:52px;padding:6px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px/1.2 "Red Hat Text",system-ui,sans-serif;cursor:pointer}.mg-got button[aria-pressed=true]{background:light-dark(#0b1f4b,#2f5bd0);border-color:light-dark(#0b1f4b,#2f5bd0);color:#fff}.mg-goN{margin:10px 0 0!important;color:var(--ok)!important;font-weight:700}
+.kt[hidden]{display:none}.kt{margin-top:18px;border:1.5px solid var(--line);border-radius:16px;padding:4px 14px}.kt.ac{padding-bottom:14px}
+.kt-bas{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0;border:0;background:none;color:var(--ink);font:800 16px "Red Hat Text",system-ui,sans-serif;text-align:left;cursor:pointer}
+.kt-bas i{flex:none;position:relative;width:54px;height:32px;border-radius:99px;background:light-dark(#8f9bb5,#56637f);transition:background .15s}.kt-bas i::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}.kt-bas[aria-checked=true] i{background:#0f8a5f}.kt-bas[aria-checked=true] i::after{transform:translateX(22px)}
+.kt-l{list-style:none;margin:0 0 4px;padding:0}.kt-l li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.kt-l b{flex:none;min-width:46px;padding:6px 4px;border-radius:9px;background:light-dark(#fde8ef,#3a1020);color:light-dark(#b30c4b,#ff9dbd);text-align:center;font-weight:800}.kt-l span{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}.kt-l button{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--acc);font:800 15px "Red Hat Text",system-ui,sans-serif;cursor:pointer}
+.kt-haz{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.4}.kt .btn{width:100%;margin-top:10px}.kt .btn.ek{border-style:dashed;color:light-dark(#24408f,#a9c2f5)}.kt-ok{margin:0;padding:12px 0 4px;font-weight:800;color:var(--ok)}
 .mk{margin:12px 0 0;padding:14px;border-radius:14px;border:1.5px solid var(--warn);background:light-dark(#fff1d6,#3a2a0c)}
 .mk p{margin:0 0 4px;font-weight:800;font-size:15px;line-height:1.35}.mk small{display:block;font-size:13px;line-height:1.35;margin-bottom:12px}
 .mk .btn{width:100%;margin-top:8px}.mk~.dugmeler{display:none}
@@ -977,6 +982,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
    <div class="bl-isim"><input id="bl-isim" list="bl-isimler" autocomplete="off" placeholder="Ör. Nilay"><datalist id="bl-isimler"></datalist><span id="bl-ara1" hidden></span><div class="bl-seg kucuk" id="bl-unvan" role="group" aria-label="Unvan"><button type="button" data-v="Bey">Bey</button><button type="button" data-v="Hanım">Hanım</button></div></div><div class="bl-kim" id="bl-kim"></div><ul class="bl-kimler" id="bl-kimler" hidden></ul>
    <label for="bl-amac" class="an-bas bl-lbl">Amaç <small>(isteğe bağlı)</small></label>
    <input id="bl-amac" list="bl-amaclar" autocomplete="off" placeholder="Ör. Kantar Tartımı İçin"><datalist id="bl-amaclar"></datalist>
+   <div class="kt" id="bl-kart" hidden><button class="kt-bas" type="button" id="kt-ac" role="switch" aria-checked="false"><span>Taşeron kartı verildi mi?</span><i aria-hidden="true"></i></button><div id="kt-ic"></div></div>
    <h2 class="an-bas">Mesaj Önizleme</h2>
    <div class="bl-onizle" id="bl-onizle"></div>
    <div class="hata" id="bl-hata" role="alert"></div>
@@ -3448,7 +3454,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  };
  const tgEsle=(v,l)=>{v=String(v||'').trim().replace(/\s+/g,' ');if(!v)return '';const b=l.find(z=>trKucuk(z)===trKucuk(v));return b||buyut(v)};
  const tgPersonelBul=ad=>{const q=trKucuk(String(ad||'').trim().replace(/\s+/g,' ').replace(/\s+(bey|hanım)$/i,''));if(q.length<2)return null;const l=veri.personel.filter(k=>k.tel&&telNorm(k.tel));return l.find(k=>trKucuk(k.ad)===q)||(l.filter(k=>trKucuk(k.ad).startsWith(q+' ')).length===1?l.find(k=>trKucuk(k.ad).startsWith(q+' ')):null)};
- const tgSonra=st=>{
+ const tgSonra=st=>{if(window.__ktKart)window.__ktKart();
   if(st.gun===tgBugun()){Object.values(kapilar).forEach(K=>K.yenile&&K.yenile());tgUyariKontrol()}
   if(!$('v-giris').hidden&&st.gun===tgGun)tgCiz();
   if(window.__ozet)window.__ozet();
@@ -4235,17 +4241,17 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
    blSeg('bl-kapi',x.kapi==='a'?'A Kapı':'B Kapı');blSeg('bl-durum',cikis?'Çıkış Yaptı':'Giriş Yaptı');
    $('bl-firma').value=bl.firma||x.firma||'';$('bl-isim').value=bl.isim||'';blSeg('bl-unvan',bl.unvan||'Bey');
    $('bl-amac').value='';$('bl-hata').textContent='';
-   blMal={id,gun,don};location.hash='bildirim'});
+   ktSifirla();blMal={id,gun,don};location.hash='bildirim'});
  },120)};
  const BL_NOT='Paylaşım menüsünden WhatsApp\'ı ve grubu seç. Mesaj ayrıca kopyalanır; WhatsApp yazıyı almazsa açıklamaya uzun basıp Yapıştır de. ';
- const blNotYaz=()=>{$('bl-not').textContent=BL_NOT+(blMal?'Fotoğraf ve mesaj uygulamada tutulmaz; firma ve bilgi veren, araç çıkarken hazır gelsin diye malzeme kaydında durur.':'Uygulamada kayıt tutulmaz.')};
+ const blNotYaz=()=>{$('bl-not').textContent=BL_NOT+(blMal?'Fotoğraf ve mesaj uygulamada tutulmaz; firma ve bilgi veren, araç çıkarken hazır gelsin diye malzeme kaydında durur.':window.__ktVar&&window.__ktVar()?'Fotoğraf ve mesaj uygulamada tutulmaz; kart Taşeron Firmalar listesine yazılır.':'Uygulamada kayıt tutulmaz.')};
  const blAlanSil=()=>['bl-firma','bl-isim','bl-amac'].forEach(i=>{$(i).value=''});
  // Bildirim gönderilince firma ve bilgi veren malzeme kaydına işlenir (başka telefondan çıkış yapılınca da hazır gelsin)
  const blMalSakla=()=>{if(!blMal)return;const st=mgD(blMal.gun),i=st.kayit.findIndex(x=>x.id===blMal.id);if(i<0)return;
   const n={firma:buyut($('bl-firma').value),isim:buyut($('bl-isim').value).replace(/\s+(Bey|Hanım)$/i,''),unvan:blDeger('bl-unvan')||'Bey'};
   const b=st.kayit[i];let y=false;st.kayit.forEach((x,j)=>{if((j===i||(x.kapi===b.kapi&&x.giris===b.giris&&aPk(x.plaka)&&aPk(x.plaka)===aPk(b.plaka)))&&!esit(x.bl,n)){st.kayit[j]={...x,bl:n};y=true}});if(y)mgKaydet(st)};
  // Gönderilmeden ekrandan çıkılırsa malzemeden gelen bilgiler sonraki bildirime karışmasın
- window.addEventListener('hashchange',()=>{if(blMal&&location.hash!=='#bildirim'){blMal=null;blFotolar.forEach(f=>{try{URL.revokeObjectURL(f.u)}catch(e){}});blFotolar=[];blAlanSil()}});
+ window.addEventListener('hashchange',()=>{if(location.hash!=='#bildirim'&&(blMal||kt.kayit))setTimeout(ktSifirla,0);if(blMal&&location.hash!=='#bildirim'){blMal=null;blFotolar.forEach(f=>{try{URL.revokeObjectURL(f.u)}catch(e){}});blFotolar=[];blAlanSil()}});
  // Malzeme + irsaliye satırları: bir araçta istenen sayıda. İlk satırın kimlikleri <ön>malzeme / <ön>irs olur
  const mgIrsYaz=v=>String(v||'').trim().replace(/\s+/g,' ').toLocaleUpperCase('tr-TR');
  const mgIrHtml=(p,et)=>'<div class="mg-ir" id="'+p+'ir"><div class="mg-irb"><label for="'+p+'malzeme">'+esc(et)+'</label><label for="'+p+'irs">İrsaliye No</label></div><div id="'+p+'irl"></div><button class="btn mg-irek" type="button" id="'+p+'irek">+ İrsaliye Ekle</button></div>';
@@ -4773,8 +4779,93 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   else{a.outerHTML='<span id="bl-ara1" hidden></span>';y.innerHTML='';
    if(l.length>1){u.innerHTML=l.slice(0,4).map(k=>'<li><span><b>'+esc(k.ad)+'</b><small>'+(k.poz?esc(k.poz)+' · ':'')+esc(telFmt(k.tel))+'</small></span>'+btn(k)+'</li>').join('');u.hidden=false}else{u.hidden=true;u.innerHTML=''}}
  };
+ // ---------- Araç Bildirimi: "Taşeron kartı verildi mi?" ----------
+ // Kart, WhatsApp açılmadan önce Taşeron Firmalar listesine yazılır. WhatsApp mesajına kart ya da isim girmez.
+ // Yalnızca "Giriş Yaptı" ve taşeron kartı bulunan kapılarda (A, B) görünür.
+ const KT_KAPI={'A Kapı':'a','B Kapı':'b'},KT0=()=>({ac:false,k:'',list:[],ad:'',kart:'',bolum:'',bolumEl:false,plaka:null,ayni:'',kayit:null,mesgul:false});
+ let kt=KT0();
+ const ktKapi=()=>blDeger('bl-durum')==='Giriş Yaptı'?KT_KAPI[blDeger('bl-kapi')]||'':'';
+ const ktVar=()=>!!ktKapi()&&kt.ac;window.__ktVar=ktVar;
+ const ktMal=()=>{if(!blMal)return null;const r=mgD(blMal.gun).kayit.find(x=>x.id===blMal.id);return r&&blMal.gun===tgBugun()?r:null};
+ const ktSaat=()=>{const r=ktMal();return r&&r.giris||simdiSaat()};
+ const ktFirma=()=>buyut($('bl-firma').value).replace(/\s+firmas[ıi]$/i,'').replace(/\s+firma$/i,'');
+ const ktOku=()=>{if($('kt-ad'))kt.ad=$('kt-ad').value;if($('kt-plaka'))kt.plaka=$('kt-plaka').value;if($('kt-bolum'))kt.bolum=$('kt-bolum').value};
+ const ktHata=t=>{const e=$('kt-hata');if(e){e.textContent=t;if(t)e.scrollIntoView({block:'center',behavior:'smooth'})}};
+ const ktBos=()=>{const v=new Set(kt.list.map(x=>x.kart));return tgBos(kt.k,'taseron').map(String).filter(n=>!v.has(n))};
+ // Kart düğmeleri: başka telefonda verilen kart buradan da düşer
+ const ktKartlar=()=>{
+  const e=$('kt-kartlar');if(!e||kt.kayit||kt.mesgul)return;const l=ktBos();
+  if(kt.kart&&!l.includes(kt.kart)){const n=kt.kart;kt.kart='';ktHata(tgKartDolu(n,''))}
+  const y=l.map(n=>'<button type="button" data-kart="'+n+'" class="'+(n===kt.kart?'sec':'')+'" aria-pressed="'+(n===kt.kart)+'">'+n+'</button>').join('')||'<p class="hata" style="grid-column:1/-1;margin:4px 0 0">Boşta kart yok. Kart Takip\'te kayıp / iade edilmedi işaretlerini kontrol et.</p>';
+  if(e.innerHTML!==y){const s=e.scrollTop;e.innerHTML=y;e.scrollTop=s}
+ };
+ window.__ktKart=()=>{if(ktVar()&&!$('v-bildirim').hidden)ktKartlar()};
+ const ktSay=()=>kt.list.length+(kt.ad.trim()||kt.kart?1:0);
+ const ktHazir=()=>{
+  const e=$('kt-haz');if(e){const f=ktFirma();e.innerHTML='Hazır gelenler: <b>'+(f?esc(f):'firma yukarıdan gelecek')+'</b> · '+esc(blDeger('bl-kapi'))+' · giriş <b>'+esc(ktSaat())+'</b>'}
+  const g=$('bl-gonder');if(!kt.mesgul)g.textContent=ktVar()&&!kt.kayit?'WhatsApp\'a Gönder ve '+(ktSay()>1?'Kartları':'Kartı')+' Kaydet':'WhatsApp\'a Gönder';
+ };
+ const ktCiz=()=>{
+  const e=$('kt-ic');$('bl-kart').classList.toggle('ac',kt.ac);$('kt-ac').setAttribute('aria-checked',String(kt.ac));$('kt-ac').disabled=!!kt.kayit;
+  if(!kt.ac)e.innerHTML='';
+  else if(kt.kayit)e.innerHTML='<p class="kt-ok">✓ '+(kt.kayit.l.length>1?'Kartlar':'Kart')+' Taşeron Firmalar listesine yazıldı</p><ul class="kt-l">'+kt.kayit.l.map(x=>'<li><b>'+esc(x.kart)+'</b><span>'+esc(x.ad)+'</span></li>').join('')+'</ul><button class="btn" type="button" id="kt-geri">Kart Kaydını Geri Al</button><div class="hata" id="kt-hata" role="alert"></div>';
+  else{
+   const L=tgListeler();
+   e.innerHTML=(kt.list.length?'<ul class="kt-l">'+kt.list.map((x,i)=>'<li><b>'+esc(x.kart)+'</b><span>'+esc(x.ad)+'</span><button type="button" data-ktsil="'+i+'" aria-label="'+esc(x.ad)+' kişisini kaldır">✕</button></li>').join('')+'</ul>':'')+
+    '<label for="kt-ad">'+(kt.list.length?(kt.list.length+1)+'. Kişinin ':'')+'Adı Soyadı</label><input id="kt-ad" list="kt-adlar" autocomplete="off" value="'+esc(kt.ad)+'"><datalist id="kt-adlar">'+tgOpt(L.adlar)+'</datalist>'+
+    '<label id="kt-kl">Kart No</label><div class="tg-kartlar" id="kt-kartlar" role="group" aria-labelledby="kt-kl"></div>'+
+    tgBolumAlan('kt-bolum',kt.k,kt.bolum,false)+
+    '<label for="kt-plaka">Araç Plakası <small>(isteğe bağlı)</small></label><input id="kt-plaka" autocomplete="off" autocapitalize="characters" value="'+esc(kt.plaka||'')+'">'+
+    '<p class="kt-haz" id="kt-haz"></p><div class="hata" id="kt-hata" role="alert"></div><button class="btn ek" type="button" id="kt-ekle">+ Kişi Ekle</button>';
+   ktKartlar();
+  }
+  ktHazir();blNotYaz();
+ };
+ // Kapı, durum ya da firma değiştiğinde (yazılanlara dokunmadan)
+ const ktGuncel=()=>{
+  const k=ktKapi();$('bl-kart').hidden=!k&&!kt.kayit;
+  if(k&&!kt.kayit&&k!==kt.k){ktOku();const vardi=kt.kart||kt.list.length;kt.k=k;if(!kt.ad.trim()&&kt.list.length)kt.ad=kt.list[0].ad;kt.list=[];kt.kart='';kt.bolum=ktBolum0();kt.bolumEl=false;if(kt.ac){ktCiz();if(vardi)tost('Kapı değişti. Kartı yeniden seç.')}}
+  ktHazir();
+ };
+ const ktBolum0=()=>{try{return JSON.parse(localStorage.getItem('gn-giris-son')||'{}').bolum||'Fabrika'}catch(e){return 'Fabrika'}};
+ const ktSifirla=()=>{kt=KT0();kt.k=ktKapi();kt.bolum=ktBolum0();ktCiz();ktGuncel()};
+ // Açık satırı denetler; tamamsa true
+ const ktSatir=()=>{ktOku();if(!kt.ad.trim()){ktHata('Kart verilen kişinin adını soyadını yaz.');return false}if(!kt.kart){ktHata('Kart numarasını seç.');return false}
+  if(kt.list.some(x=>adAyni(x.ad,kt.ad))){ktHata(buyut(kt.ad)+' zaten yukarıdaki listede.');return false}return true};
+ $('kt-ac').addEventListener('click',()=>{if(kt.kayit||kt.mesgul)return;ktOku();kt.ac=!kt.ac;if(kt.ac&&kt.plaka===null){const r=ktMal();kt.plaka=r?r.plaka||'':''}ktCiz();if(kt.ac)$('kt-ad').focus()});
+ $('kt-ic').addEventListener('input',e=>{if(e.target.id==='kt-ad'){kt.ad=e.target.value;kt.ayni=''}ktHata('');ktHazir()});
+ $('kt-ic').addEventListener('change',e=>{if(e.target.id!=='kt-ad'||kt.bolumEl||kt.list.length)return;const x=tgKisiBul(e.target.value);if(!x||!x.bolum)return;const b=[...$('kt-ic').querySelectorAll('[data-bolum] [data-v]')].find(y=>trKucuk(y.dataset.v)===trKucuk(x.bolum));if(b){b.click();kt.bolumEl=false}else if(kt.k!=='a')$('kt-bolum').value=x.bolum});
+ $('kt-ic').addEventListener('click',e=>{
+  if(kt.mesgul)return;const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.kart){ktOku();kt.kart=b.dataset.kart;ktHata('');ktKartlar();ktHazir();return}
+  if(b.dataset.v){b.parentElement.querySelectorAll('button').forEach(x=>{x.classList.toggle('sec',x===b);x.setAttribute('aria-pressed',String(x===b))});$('kt-bolum').value=b.dataset.v;kt.bolumEl=true;return}
+  if(b.dataset.ktsil!==undefined){ktOku();kt.list.splice(Number(b.dataset.ktsil),1);ktCiz();return}
+  if(b.id==='kt-ekle'){if(!ktSatir())return;kt.list.push({ad:buyut(kt.ad),kart:kt.kart});kt.ad='';kt.kart='';kt.ayni='';ktCiz();$('kt-ad').focus();return}
+  if(b.id==='kt-geri'){const K=kt.kayit,ids=K.l.map(x=>x.id);
+   if(tgD(tgBugun()).kayit.some(x=>ids.includes(x.id)&&x.cikis))return ktHata('Bu kartla çıkış yapılmış, geri alınamaz.');
+   tgGeriYukle(ids,K.an);const l=K.l.map(x=>({ad:x.ad,kart:x.kart})),s=l.pop();kt.kayit=null;kt.list=l;kt.ad=s.ad;kt.kart=s.kart;ktCiz();ktGuncel();tost('Kart kaydı geri alındı.')}
+ });
+ // Dönen: true = kayıt yazıldı (ya da yazılacak kart yok)
+ const ktKaydet=async()=>{
+  if(!ktVar()||kt.kayit)return true;if(kt.mesgul)return false;
+  ktOku();if(!(kt.list.length&&!kt.ad.trim()&&!kt.kart)&&!ktSatir())return false;
+  const k=kt.k,st=tgD(tgBugun()),L=tgListeler(),hepsi=[...kt.list,...(kt.ad.trim()?[{ad:buyut(kt.ad),kart:kt.kart}]:[])],firma=tgEsle(ktFirma(),L.firmalar),pl=String(kt.plaka||'').trim(),giris=ktSaat();
+  const l=hepsi.map(x=>({id:tgId(),kapi:k,grup:'taseron',kontrol:nobetci||'',kart:String(x.kart),ad:tgEsle(x.ad,L.adlar),firma,plaka:!pl?'':/^yaya$/i.test(pl)?'Yaya':plakaDuzen(pl),giris,cikis:'',kartYok:false,cikisKontrol:'',bolum:buyut(kt.bolum)||'Fabrika'}));
+  // Bir kişinin kartı uygun değilse onu düzeltmeye aç, diğerleri listede dursun
+  const duzelt=(kart,t)=>{const i=hepsi.findIndex(x=>String(x.kart)===String(kart)),s=hepsi[i];if(s){kt.list=hepsi.filter((x,j)=>j!==i);kt.ad=s.ad;kt.kart='';ktCiz()}ktHata(t)};
+  for(const r of l){const en=tgKartEngel(k,'taseron',r.kart,st);if(en){duzelt(r.kart,en);return false}}
+  const v=l.map(r=>tgAyniKisi(st,'taseron',r.ad,'')).find(Boolean),im=l.map(r=>r.ad).join('|');
+  if(v&&kt.ayni!==im){kt.ayni=im;ktHata(tgKisiBas(v)+'. Aynı isimde başka biriyse tekrar "Gönder"e bas; aynı kişiyse kart düğmesini kapat.');return false}
+  const an=tgAnlik(st,l.map(r=>r.id)),g=$('bl-gonder');kt.mesgul=true;g.disabled=true;g.textContent='Kart Kaydediliyor…';
+  let c={};try{c=await tgKartKilit([],tgBugunHal(st,l))}catch(e){}finally{kt.mesgul=false;g.disabled=false}
+  if(c.dolu){duzelt(c.dolu,tgKartDolu(c.dolu,c.ad));ktHazir();return false}
+  tgYeniYaz(st,l);l.forEach(tgHatirla);try{localStorage.setItem('gn-giris-son',JSON.stringify({bolum:l[0].bolum}))}catch(e){}
+  kt.kayit={l,an};ktCiz();return true;
+ };
+ setInterval(()=>{if(!$('v-bildirim').hidden&&ktVar())ktHazir()},15e3);
  const blCiz=()=>{
   blKimCiz();
+  ktGuncel();
   const m=blMesaj();
   $('bl-onizle').innerHTML=m?'<b>'+esc(m.bas)+'</b> '+esc(m.son):'<span class="bos">Firma adını yazınca mesaj burada görünecek.</span>';
   $('bl-foto').innerHTML=blFotolar.map((f,i)=>'<figure><img src="'+f.u+'" alt="Fotoğraf '+(i+1)+'"><button type="button" data-blsil="'+i+'" aria-label="Fotoğrafı kaldır">✕</button></figure>').join('');
@@ -4803,16 +4894,18 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  $('bl-isim').addEventListener('input',()=>{const u=blUnvanBul($('bl-isim').value);if(u&&u!==blDeger('bl-unvan')){blSeg('bl-unvan',u);blCiz()}});
  $('bl-isim').addEventListener('change',()=>{const m=$('bl-isim').value.match(/^(.*?)\s+(Bey|Hanım)$/i);if(m){$('bl-isim').value=m[1];blSeg('bl-unvan',/hanım/i.test(m[2])?'Hanım':'Bey');blCiz()}});
  const blHatirla=()=>{const ekle=(k,v)=>{if(!v)return;const l=(blHaf(k)||[]).filter(x=>x!==v);l.unshift(v);blHaf(k,l.slice(0,30))};ekle('firmalar',buyut($('bl-firma').value));ekle('isimler',buyut($('bl-isim').value));if(blAnahtar($('bl-isim').value))blUnvanHatirla($('bl-isim').value,blDeger('bl-unvan'));ekle('amaclar',buyut($('bl-amac').value))};
- $('bl-kopya').addEventListener('click',async()=>{const m=blMesaj();if(!m){$('bl-hata').textContent='Önce firma adını yaz.';return}blMalSakla();const ok=await panoyaKopyala(esc(m.metin),m.metin);$('bl-not').textContent=ok?'Mesaj kopyalandı. WhatsApp\'ta açıklamaya uzun basıp Yapıştır de.':'Kopyalanamadı.'});
- $('bl-gonder').addEventListener('click',()=>{
+ $('bl-kopya').addEventListener('click',async()=>{const m=blMesaj();if(!m){$('bl-hata').textContent='Önce firma adını yaz.';return}blMalSakla();const ok=await panoyaKopyala(esc(m.metin),m.metin);$('bl-not').textContent=(ok?'Mesaj kopyalandı. WhatsApp\'ta açıklamaya uzun basıp Yapıştır de.':'Kopyalanamadı.')+(ktVar()&&!kt.kayit?' Kart henüz kaydedilmedi; kaydetmek için yeşil düğmeye bas.':'')});
+ $('bl-gonder').addEventListener('click',async()=>{
+  if(kt.mesgul)return;
   const m=blMesaj(),h=t=>{$('bl-hata').textContent=t;$('bl-hata').scrollIntoView({block:'center',behavior:'smooth'})};
   if(!m)return h('Firma adını yaz.');
   if(!blFotolar.length)return h('En az bir fotoğraf ekle.');
   const files=blFotolar.map(x=>x.file);
   panoyaKopyala(esc(m.metin),m.metin);
+  const kartVar=ktVar()&&!kt.kayit;if(kartVar&&!await ktKaydet())return;
   if(navigator.share&&navigator.canShare&&navigator.canShare({files})){
-   navigator.share({files,text:m.metin}).then(()=>{blHatirla();blMalSakla();const mal=blMal;blMal=null;blFotolar.forEach(x=>{try{URL.revokeObjectURL(x.u)}catch(e){}});blFotolar=[];['bl-firma','bl-isim','bl-amac'].forEach(id=>$(id).value='');blCiz();if(mal){location.hash=mal.don;tost('WhatsApp bildirimi gönderildi.');return}$('bl-not').textContent='Gönderildi. Yeni bildirim için fotoğraf çekebilirsin.'})
-    .catch(e=>{$('bl-not').textContent=e&&e.name==='AbortError'?'Gönderme iptal edildi; bilgiler duruyor.':'Paylaşım açılamadı, tekrar dene.'});
+   navigator.share({files,text:m.metin}).then(()=>{blHatirla();blMalSakla();const mal=blMal;blMal=null;blFotolar.forEach(x=>{try{URL.revokeObjectURL(x.u)}catch(e){}});blFotolar=[];['bl-firma','bl-isim','bl-amac'].forEach(id=>$(id).value='');ktSifirla();blCiz();if(mal){location.hash=mal.don;tost('WhatsApp bildirimi gönderildi.');return}$('bl-not').textContent='Gönderildi. Yeni bildirim için fotoğraf çekebilirsin.'})
+    .catch(e=>{const kk=kt.kayit?' Kart kaydı da duruyor.':'';if(e&&e.name==='NotAllowedError'&&kartVar){$('bl-not').textContent='Kart kaydedildi. WhatsApp\'ı açmak için yeşil düğmeye bir kez daha bas.';tost('Kart kaydedildi. Şimdi bir kez daha WhatsApp\'a Gönder\'e bas.');return}$('bl-not').textContent=(e&&e.name==='AbortError'?'Gönderme iptal edildi; bilgiler duruyor.':'Paylaşım açılamadı, tekrar dene.')+kk});
   }else{blHatirla();blMalSakla();$('bl-not').textContent='Bu cihaz fotoğraflı paylaşımı desteklemiyor. Mesaj kopyalandı; fotoğrafları WhatsApp\'ta kendin ekleyip açıklamaya yapıştır.'}
  });
 
@@ -5650,7 +5743,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-29f';
+ const SURUM='2026-12-29g';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
