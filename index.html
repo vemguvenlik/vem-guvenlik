@@ -2572,18 +2572,31 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  };
  // ---------- Kişisel hesap: hesap kaydını dinle, ilk girişte kendi şifresini belirlet ----------
  const ilkAd=ad=>String(ad||'').trim().split(/\s+/)[0]||'';
- const hesapKapali=async m=>{if(hesapDinle){hesapDinle();hesapDinle=null}hesapGirdi=false;nobetci='';try{localStorage.removeItem(NOB);sessionStorage.removeItem(NOB)}catch(e){}bekleyenMesaj=m;try{await fbAuth.signOut()}catch(e){}};
+ const hesapKapali=async m=>{hesapBekBitti();if(hesapDinle){hesapDinle();hesapDinle=null}hesapGirdi=false;nobetci='';try{localStorage.removeItem(NOB);sessionStorage.removeItem(NOB)}catch(e){}bekleyenMesaj=m;try{await fbAuth.signOut()}catch(e){}};
  const kisiselGir=h=>{
   if(hesapGirdi)return;hesapGirdi=true;
   let n='';try{n=localStorage.getItem(NOB)||sessionStorage.getItem(NOB)||''}catch(e){}
   if(n===h.ad){nobetciAyarla(h.ad);ac2()}else isimGir(h.ad);
   yetkiDenet();chBasla(fbAuth.currentUser);
  };
+ // Girişten hemen sonra sunucudan cevap geç gelirse (yavaş ya da şirket ağı) bağlantı kendini yeniden dener; o sırada kişi dışarı atılmaz
+ let hesapBekZ=null;const HESAP_BEK=30e3;
+ const AG_MESAJ='Şifren doğru ama kayıt sunucusuna ulaşılamadı. Tekrar dene; yine olmazsa bu cihazın internet ağı ya da antivirüsü bağlantıyı engelliyor olabilir. Başka bir internetle dene ve amirine haber ver.';
+ const hesapBekle=()=>{
+  if(hesapBekZ)return;
+  if(gMod==='giris')$('g-btn').disabled=true;
+  $('g-alt').textContent='Sunucuya bağlanılıyor, lütfen bekle…';
+  hesapBekZ=setTimeout(()=>{hesapBekZ=null;if(hesapGirdi||!fbAuth.currentUser)return;$('g-btn').disabled=false;hesapKapali(AG_MESAJ)},HESAP_BEK);
+ };
+ const hesapBekBitti=()=>{if(hesapBekZ){clearTimeout(hesapBekZ);hesapBekZ=null;$('g-btn').disabled=false}};
  const kisiselBasla=u=>{
-  if(hesapDinle){hesapDinle();hesapDinle=null}hesapGirdi=false;
+  if(hesapDinle){hesapDinle();hesapDinle=null}hesapGirdi=false;hesapBekBitti();
   const hRef=fdb.doc('kullanicilar/'+u.uid);
-  hesapDinle=canliDinle((a,b)=>hRef.onSnapshot(a,b),s=>{
+  hesapDinle=canliDinle((a,b)=>hRef.onSnapshot({includeMetadataChanges:true},a,b),s=>{
    const h=s.exists?s.data():null;
+   // Cihazdaki kopya boş ya da eski olabilir (hesap sonradan açılmış, yeniden etkinleştirilmiş): kapatmadan önce sunucuya sor
+   if((!h||h.aktif!==true)&&s.metadata&&s.metadata.fromCache){if(!hesapGirdi)hesapBekle();return}
+   hesapBekBitti();
    if(!h)return hesapKapali('Bu kullanıcı adına ait hesap bulunamadı. Yöneticiyle görüş.');
    if(h.aktif!==true)return hesapKapali('Hesabın yönetici tarafından kapatıldı. Yöneticiyle görüş.');
    vardiyaYetkili=h.vardiyaYetki===true;sifreYetkili=h.sifreYetki===true;yetkiHazir=true;yetkiUygula();
@@ -2597,7 +2610,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
    kisiselGir(h);
   },err=>{hesapKapali('Hesap bilgisi okunamadı'+((err&&err.code)==='permission-denied'?' (yetki yok)':'')+'. Uygulama başka bir pencerede de açıksa onu kapat, internetini kontrol edip tekrar gir. Sorun sürerse yöneticiyle görüş.')},{sinirli:true,denerken:()=>{if(!hesapGirdi&&gMod==='giris')$('g-alt').textContent='Giriş yapılıyor, lütfen bekle…'}});
  };
- const authHata=err=>{const c=(err&&err.code)||'';return c.includes('network')?'İnternet bağlantısı yok, tekrar dene.':c==='auth/user-disabled'?'Bu hesap kapatıldı. Kendi kullanıcı adın ve şifrenle giriş yap.':c==='auth/too-many-requests'?'Çok fazla hatalı deneme yapıldı, biraz bekleyip tekrar dene.':c==='auth/weak-password'?'Şifre en az 6 karakter olmalı.':'Kullanıcı adı veya şifre hatalı.'};
+ const authHata=err=>{const c=(err&&err.code)||'';return c.includes('network')?'İnternet bağlantısı yok, tekrar dene.':c==='auth/user-disabled'?'Bu hesap kapatıldı. Kendi kullanıcı adın ve şifrenle giriş yap.':c==='auth/too-many-requests'?'Çok fazla hatalı deneme yapıldı, biraz bekleyip tekrar dene.':c==='auth/weak-password'?'Şifre en az 6 karakter olmalı.':!c||/wrong-password|invalid-credential|invalid-login-credentials|user-not-found|invalid-email/.test(c)?'Kullanıcı adı veya şifre hatalı.':'Giriş yapılamadı. Sorun şifrende olmayabilir; bu ekranın fotoğrafını amirine gönder. ('+c.replace('auth/','').slice(0,60)+')'};
  $('g-goster').addEventListener('click',()=>{const f=$('g-sifre');f.type=f.type==='password'?'text':'password'});
  $('g-iptal').addEventListener('click',()=>{if(gMod==='ilk'){hesapKapali('');return}ac2();gAyar('giris','Devam etmek için giriş yap.')});
  // Şifremi unuttum: giriş yapmadan amirlere talep bırakır (anonim oturum ayrı bir uygulama örneğinde açılır, bu cihazdaki oturumu etkilemez)
@@ -5555,7 +5568,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-29c';
+ const SURUM='2026-12-29d';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
