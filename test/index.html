@@ -638,7 +638,7 @@ button,.btn,[data-git],label.btn{cursor:pointer}
  .ana-kareler>.bolum{flex-direction:row;justify-content:flex-start;text-align:left;gap:16px;padding:16px 20px}
  .ana-kareler>.bolum>img.ic3{width:96px!important;max-width:96px!important}
  .ana-kareler>.bolum>div{min-height:0}.ana-kareler>.bolum b{font-size:22px}}
-.ana-alt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.ana-alt>.bolum{margin-top:0}.ana-alt em{flex:none;width:44px;font:normal 30px/1 system-ui;text-align:center}.ana-alt .mzb{display:none}
+.ana-alt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.ana-alt>.bolum{margin-top:0}.ana-alt em{flex:none;width:44px;font:normal 30px/1 system-ui;text-align:center}.ana-alt .mzb{display:none}.ana-alt.acsiz>.bolum{grid-column:1/-1}.ana-alt.acsiz>.acil{display:none!important}
 .ana-alt .acil:not(.bosk){border-color:light-dark(#e3a0ac,#7d2a3c);background:linear-gradient(100deg,light-dark(#ffe9ed,#3a1226) 0%,var(--cell) 62%)}
 @media (min-width:1000px){.ana-alt>#vardiyaBtn{grid-column:1/-1}.ana-alt>.acil,.ana-alt>.mzb{display:flex;padding:12px 14px;gap:10px}.ana-alt>.acil b,.ana-alt>.mzb b{font-size:16px}.ana-alt>.acil i,.ana-alt>.mzb i{display:none}}
 /* Telefon: ana ekranın tamamı kaydırmadan sığar. Kare boyunu (--kare, --kikon) anaSigdir() telefonun boyuna göre hesaplar */
@@ -4830,6 +4830,9 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  // Liste bugünkü taşeron/ziyaretçi kayıtlarından, içerideki malzeme araçlarından ve vardiya planından canlı çıkar; fabrika personeli uygulamada olmadığı için yoktur.
  // Ortak belge: vardiya/acil = {t,kim,tur:'acil'|'tatbikat',bitis,bitiren,sonuc:{n,g},ok:{<anahtar>:{v,t,k}}}. İsim yazılmaz: anahtar kapı+kart+isimden üretilen
  // kısa koddur, gece yarısı kayıtlar yeni güne taşınınca da değişmez. İşaretler tek tek birleştirilerek yazılır; iki telefon aynı anda işaretleyebilir.
+ // Şimdilik yalnızca deneme sürümünde açık (canlı için ayrıca onay bekliyor): canlıda düğme, ekran ve dinleyici yoktur.
+ const ACIL_ACIK=DENEME;
+ if(!ACIL_ACIK)document.querySelector('.ana-alt').classList.add('acsiz');
  let acD=null,acF='hepsi',acAra='',acSon={};
  const acKod=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return 'k'+(4294967296*(2097151&b)+(a>>>0)).toString(36)};
  const acAcik=()=>!!(acD&&acD.t&&!acD.bitis);
@@ -5384,7 +5387,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
    if(gMod==='isim')gIsimCiz();if(nobetci)nobetciAyarla(nobetci);ozetCiz();
   });
   let vdAnahtar='';
-  dinle('vardiya/acil',acSunucu);
+  if(ACIL_ACIK)dinle('vardiya/acil',acSunucu);
   dinle('vardiya/durum',sn=>{vardiya=sn.exists?kopya(sn.data())||{}:{};
    // Sadece "son işlem" (s) değiştiyse ekranları yeniden çizme (dokunuşlar boşa gitmesin)
    const an=JSON.stringify(Object.keys(vardiya).sort().filter(a=>{const v=vardiya[a]||{};return v.on!==undefined||v.t!==undefined}).map(a=>{const v=vardiya[a]||{};return [a,v.on,v.t,v.zorla,v.neden]}));const sadeceS=an===vdAnahtar;vdAnahtar=an;
@@ -5451,6 +5454,8 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   }else if(h==='malzeme'){
    aktif=null;geriHedef='';
    ekran('v-mg','Vem İlaç Güvenlik',MG_TUR[mgTur].ad,'Gelen · Giden Araçlar');mgGoster();
+  }else if(h==='acil'&&!ACIL_ACIK){
+   location.replace('#');
   }else if(h==='acil'){
    aktif=null;geriHedef='';
    ekran('v-acil','Vem İlaç Güvenlik','Acil Durum Listesi','Toplanma Yoklaması');acCiz();
@@ -5550,7 +5555,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-29b';
+ const SURUM='2026-12-29c';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
