@@ -2994,7 +2994,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  $('sifreAna').addEventListener('click',()=>$('sifreDegis').click());
  $('devriyeBtn').addEventListener('click',()=>{location.hash='devriye'});
  // ---------- Devriye planı (sadece bu telefonda saklanır, sunucuya yazmaz) ----------
- const DV={'16':{ad:'16:00 / 00:00 Vardiyası',kisa:'16:00 – 00:00 Vardiyası',sl:[['21:00',2],['23:00',1]]},'00':{ad:'00:00 / 08:00 Vardiyası',kisa:'00:00 – 08:00 Vardiyası',sl:[['01:00',2],['03:00',1],['05:00',2],['07:00',1]]}};
+ const DV={'16':{ad:'16:00 / 00:00 Vardiyası',kisa:'16:00 – 00:00 Vardiyası',mesaj:'16:00 – 24:00 Vardiyası',sl:[['21:00',2],['23:00',1]]},'00':{ad:'00:00 / 08:00 Vardiyası',kisa:'00:00 – 08:00 Vardiyası',mesaj:'00:00 – 08:00 Vardiyası',sl:[['01:00',2],['03:00',1],['05:00',2],['07:00',1]]}};
  const DV_ALAN={2:[['Fabrika Alanı','#3b6fe0'],['Şantiye Alanı','#f0a92e']],1:[['Fabrika + Şantiye','#11895f']]};
  let dvKod='16';
  const dvGrup=poz=>{const p=trKucuk(poz).replace(/\s+/g,' ');if(/müdür|şef/.test(p))return 0;if(p.includes('vardiya amir'))return 2;if(p.includes('güvenlik')&&p.includes('görevli')&&!p.includes('amir'))return 1;return 0};
@@ -3037,7 +3037,8 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   return new Blob([a],{type:'image/png'});
  };
  $('dv-gonder').addEventListener('click',async()=>{const t=DV[dvKod];
-  try{const yz='Devriye Planı · '+dvTarihYaz(dvTarih(dvKod),true)+' · '+t.kisa;const r=await dosyaPaylas(dvResim(),resimAdi(yz),'image/png',yz);
+  try{const tr=dvTarih(dvKod),yz='*'+dvTarihYaz(tr)+'* '+t.mesaj+' Devriye Planı'; // yıldızlar WhatsApp'ta tarihi kalın yapar
+   const r=await dosyaPaylas(dvResim(),resimAdi('Devriye Planı · '+dvTarihYaz(tr,true)+' · '+t.kisa),'image/png',yz);
    hareket('Devriye planı resim olarak paylaşıldı ('+t.kisa+')');if(r==='indirildi')$('dv-not').textContent='Resim indirildi; WhatsApp\'tan dosya olarak gönderebilirsin.'}
   catch(e){if(!(e&&e.name==='AbortError'))$('dv-not').textContent='Resim hazırlanamadı, tekrar dene.'}
  });
@@ -5743,7 +5744,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-29g';
+ const SURUM='2026-12-29h';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
