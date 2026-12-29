@@ -2600,6 +2600,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
    if(!h)return hesapKapali('Bu kullanıcı adına ait hesap bulunamadı. Yöneticiyle görüş.');
    if(h.aktif!==true)return hesapKapali('Hesabın yönetici tarafından kapatıldı. Yöneticiyle görüş.');
    vardiyaYetkili=h.vardiyaYetki===true;sifreYetkili=h.sifreYetki===true;yetkiHazir=true;yetkiUygula();
+   chKapali=chUyariKapali(h);if(chKapali&&$('ch-uyari'))kapat();
    // Önbellekten gelen ilk okuma eski olabilir (çevrimdışı mod): sunucudan "şifresini değiştirmeli" gelirse, uygulama içindeyken de şifre belirleme ekranına geç
    if(hesapGirdi&&h.sifreDegismeli&&!(s.metadata&&s.metadata.fromCache)){hesapGirdi=false}
    if(hesapGirdi){yetkiDenet();return}
@@ -2790,8 +2791,10 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  const chNo=()=>{try{let k=localStorage.getItem('gn-cihazNo')||'';if(!/^[a-z0-9]{8,}$/.test(k)){k='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('gn-cihazNo',k);if(localStorage.getItem('gn-cihazNo')!==k)return ''}return k}catch(e){return ''}};
  const chAd=()=>{const a=navigator.userAgent||'';return /iPhone|iPod/.test(a)?'iPhone':/iPad/.test(a)||(/Macintosh/.test(a)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(a)?(/Mobile/.test(a)?'Android telefon':'Android tablet'):/Windows/.test(a)?'Windows bilgisayar':/Macintosh/.test(a)?'Mac bilgisayar':/Linux|CrOS/.test(a)?'Linux bilgisayar':'Bilinmeyen cihaz'};
  const chNesne=c=>c&&typeof c==='object'&&!Array.isArray(c)?c:{},chEnS=c=>Object.values(chNesne(c)).reduce((m,x)=>Math.max(m,Number(x&&x.s)||0),0),chEnN=c=>Object.values(chNesne(c)).reduce((m,x)=>Math.max(m,Number(x&&x.n)||0),0);
+ // Hem bilgisayardan hem telefondan giren amirler için yönetici uyarıyı kapatabilir (kullanicilar/{uid}.cihazUyariKapali). Vardiya yetkisi alınırsa uyarı geri gelir.
+ const chUyariKapali=h=>!!h&&h.vardiyaYetki===true&&h.cihazUyariKapali===true;let chKapali=false;
  let chUid='',chBirakF=null,chC={},chZ=null,chErte=0,chMesgul=false;
- const chBirak=()=>{chUid='';chC={};chErte=0;chMesgul=false;clearTimeout(chZ);if(chBirakF){chBirakF();chBirakF=null}};
+ const chBirak=()=>{chUid='';chKapali=false;chC={};chErte=0;chMesgul=false;clearTimeout(chZ);if(chBirakF){chBirakF();chBirakF=null}};
  const chKov=()=>{if(chMesgul)return;chBirak();hesapKapali('Hesabının şifresi başka bir telefondan değiştirildi. Yeni şifrenle tekrar gir.')};
  const chIsle=f=>fdb.runTransaction(async tx=>{const ref=fdb.doc(chYol('cihaz/'+chUid)),sn=await tx.get(ref),c=chNesne(sn.exists&&(sn.data()||{}).c),y=f(c);if(y)tx.set(ref,{c:y,t:Date.now()});return y||c});
  const chBasla=async(u,deneme=0)=>{
@@ -2805,7 +2808,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
     kov=false;const ben=c[no],s=chEnS(c);
     if(!taze&&(ben?ben.d==='red'||(sayac!==null&&sayac<s):s>0)){kov=true;return null}
     if(ben&&ben.d!=='red')return null;
-    return {...c,[no]:{ad:chAd(),t:Date.now(),n:chEnN(c)+1,d:taze&&Object.keys(c).length?'yeni':'tamam'}};
+    return {...c,[no]:{ad:chAd(),t:Date.now(),n:chEnN(c)+1,d:taze&&!chKapali&&Object.keys(c).length?'yeni':'tamam'}};
    });
    if(chUid!==u.uid)return;
    if(kov)return chKov();
@@ -2825,7 +2828,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  const chKutu=(x,ek)=>{const t=new Date(Number(x.t)||0);return '<div class="ch-kutu">'+[...(ek||[]),['Cihaz',x.ad||'Bilinmeyen cihaz'],['Tarih',t.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})],['Saat',iki(t.getHours())+':'+iki(t.getMinutes())]].map(([a,b])=>'<div><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>').join('')+'</div>'};
  const chMusait=()=>hesapGirdiMi()&&!vsCikiyor&&!bosCikiyor&&document.visibilityState!=='hidden'&&!perde.classList.contains('acik');
  const chSor=()=>{
-  if(!chUid||chMesgul||Date.now()<chErte||!chMusait())return;
+  if(!chUid||chKapali||chMesgul||Date.now()<chErte||!chMusait())return;
   const l=chBekleyen();if(!l.length)return;const [k,x]=l[0];chErte=Date.now()+2*60e3;
   ac('<div class="yy" id="ch-uyari"><span class="yy-i" aria-hidden="true">🔐</span><h3>Hesabına Yeni Bir Telefondan Girildi</h3><p class="vd-mesaj" style="font-weight:500">Bu giriş sana ait değilse şifreni hemen değiştir.</p></div>'+chKutu(x)+'<div class="hata" id="ch-hata" role="alert"></div><div class="dugmeler"><button class="btn" type="button" id="ch-ben">Bendim</button><button class="btn ana" type="button" id="ch-degil">Ben Değilim</button></div>');
   $('ch-ben').addEventListener('click',async()=>{
@@ -5234,8 +5237,8 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   if(location.hash==='#kullanicilar')$('alt').textContent=l.length?ak+' aktif'+(ilk?' · '+ilk+' ilk giriş bekliyor':''):'Henüz hesap açılmadı';
   $('ku-liste').innerHTML=(!yonetici?'<p class="not" style="margin:4px 0 0">Şifresini unutan personele buradan geçici şifre verebilirsin. Personel girince kendi şifresini belirler.'+(DENEME?' <b>Deneme sürümünde de gerçek hesabın şifresi değişir.</b>':'')+'</p>':'')+(l.length?l.map(h=>{const d=kuDurum(h),x=kuSi[h.id],gs=kuSifreHedef(h)?(kuSiBekliyor(x)?'<button class="btn" type="button" disabled>Şifre Tanımlanıyor…</button>':'<button class="btn" type="button" data-ku-gecici="'+esc(h.id)+'" style="color:#24408f">Geçici Şifre Ver</button>'):'';
    if(!yonetici)return '<div class="kutu ku-k"><div class="ku-ust"><span class="ku-av">'+esc(basHarf(h.ad))+'</span><div style="flex:1;min-width:0"><b>'+esc(h.ad)+'</b><small>'+esc(h.kad)+(h.poz?' · '+esc(h.poz):'')+'</small></div><span class="ku-dur '+d+'">'+KU_DUR[d]+'</span></div>'+kuSiSatir(h)+(gs?'<div class="ku-dug">'+gs+'</div>':h.id===benUid()?'<p class="not" style="margin:8px 0 0 51px">Kendi şifreni Vardiya İşlemleri › Şifre Değiştir\'den değiştirebilirsin.</p>':'<p class="not" style="margin:8px 0 0 51px">Bu hesabın şifresini sadece yönetici değiştirebilir.</p>')+'</div>';
-   return '<div class="kutu ku-k'+(d==='kap'?' kapali':'')+'"><div class="ku-ust"><span class="ku-av">'+esc(basHarf(h.ad))+'</span><div style="flex:1;min-width:0"><b>'+esc(h.ad)+'</b><small>'+esc(h.kad)+(h.poz?' · '+esc(h.poz):'')+'</small></div><span class="ku-dur '+d+'">'+KU_DUR[d]+'</span></div>'+(h.vardiyaYetki===true?'<p class="ku-yetki">🔑 Vardiya İşlemleri yetkisi var</p>':'')+(h.sifreYetki===true?'<p class="ku-yetki">🔐 Geçici şifre verme yetkisi var</p>':'')+(d!=='kap'&&(vardiyaDurum(h.ad)||{}).on?'<p class="ku-vard"><i></i>Şu an vardiyada</p>':'')+kuSiSatir(h)+'<div class="ku-dug iki">'+
-   (d!=='kap'&&(vardiyaDurum(h.ad)||{}).on?'<button class="btn" type="button" data-ku-bitir="'+esc(h.ad)+'" style="color:#b45309">Vardiyayı Bitir</button>':'')+gs+(h.kad!=='rapor'?'<button class="btn" type="button" data-ku-yetki="'+esc(h.id)+'">'+(h.vardiyaYetki===true?'Vardiya Yetkisini Al':'Vardiya Yetkisi Ver')+'</button><button class="btn" type="button" data-ku-sy="'+esc(h.id)+'">'+(h.sifreYetki===true?'Şifre Yetkisini Al':'Şifre Yetkisi Ver')+'</button>':'')+(d==='kap'?'<button class="btn" type="button" data-ku-ac="'+esc(h.id)+'" style="color:#11895f">Yeniden Aç</button>':'<button class="btn" type="button" data-ku-kapat="'+esc(h.id)+'" style="color:#e0115f">Kapat</button>')+'</div></div>'}).join('')
+   return '<div class="kutu ku-k'+(d==='kap'?' kapali':'')+'"><div class="ku-ust"><span class="ku-av">'+esc(basHarf(h.ad))+'</span><div style="flex:1;min-width:0"><b>'+esc(h.ad)+'</b><small>'+esc(h.kad)+(h.poz?' · '+esc(h.poz):'')+'</small></div><span class="ku-dur '+d+'">'+KU_DUR[d]+'</span></div>'+(h.vardiyaYetki===true?'<p class="ku-yetki">🔑 Vardiya İşlemleri yetkisi var</p>':'')+(h.sifreYetki===true?'<p class="ku-yetki">🔐 Geçici şifre verme yetkisi var</p>':'')+(chUyariKapali(h)?'<p class="ku-yetki" style="color:var(--muted)">🔕 Yeni cihaz uyarısı kapalı</p>':'')+(d!=='kap'&&(vardiyaDurum(h.ad)||{}).on?'<p class="ku-vard"><i></i>Şu an vardiyada</p>':'')+kuSiSatir(h)+'<div class="ku-dug iki">'+
+   (d!=='kap'&&(vardiyaDurum(h.ad)||{}).on?'<button class="btn" type="button" data-ku-bitir="'+esc(h.ad)+'" style="color:#b45309">Vardiyayı Bitir</button>':'')+gs+(h.kad!=='rapor'?'<button class="btn" type="button" data-ku-yetki="'+esc(h.id)+'">'+(h.vardiyaYetki===true?'Vardiya Yetkisini Al':'Vardiya Yetkisi Ver')+'</button><button class="btn" type="button" data-ku-sy="'+esc(h.id)+'">'+(h.sifreYetki===true?'Şifre Yetkisini Al':'Şifre Yetkisi Ver')+'</button>'+(h.vardiyaYetki===true?'<button class="btn" type="button" data-ku-cu="'+esc(h.id)+'">'+(chUyariKapali(h)?'Cihaz Uyarısını Aç':'Cihaz Uyarısını Kapat')+'</button>':''):'')+(d==='kap'?'<button class="btn" type="button" data-ku-ac="'+esc(h.id)+'" style="color:#11895f">Yeniden Aç</button>':'<button class="btn" type="button" data-ku-kapat="'+esc(h.id)+'" style="color:#e0115f">Kapat</button>')+'</div></div>'}).join('')
    :'<p class="not" style="margin-top:12px">'+(yonetici?'Henüz kişisel hesap açılmadı. "+ Yeni Kullanıcı" ile başla.':'Listede hesap yok.')+'</p>');
  };
  const kuYukle=async()=>{
@@ -5273,6 +5276,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   if(b.dataset.kuTsil){const h=kuBul(b.dataset.kuTsil);if(h){talepSil(h);kuCiz();tost(h.ad+' için talep silindi.')}return}
   if(!yonetici)return;
   if(b.dataset.kuSy){const h=kuBul(b.dataset.kuSy);if(!h)return;if(h.sifreYetki!==true)kuGuncelle(h.id,{sifreYetki:true},h.ad+' artık geçici şifre verebilir.','Geçici şifre verme yetkisi verildi: '+h.ad);else ikiAdim(b,()=>kuGuncelle(h.id,{sifreYetki:false},h.ad+' için şifre yetkisi kaldırıldı.','Geçici şifre verme yetkisi kaldırıldı: '+h.ad),'Emin Misin?');return}
+  if(b.dataset.kuCu){const h=kuBul(b.dataset.kuCu);if(!h||h.vardiyaYetki!==true)return;if(chUyariKapali(h))kuGuncelle(h.id,{cihazUyariKapali:false},h.ad+' için yeni cihaz uyarısı açıldı.','Yeni cihaz uyarısı açıldı: '+h.ad);else ikiAdim(b,()=>kuGuncelle(h.id,{cihazUyariKapali:true},h.ad+' için yeni cihaz uyarısı kapatıldı.','Yeni cihaz uyarısı kapatıldı: '+h.ad),'Emin Misin?');return}
   if(b.dataset.kuBitir){const ad=b.dataset.kuBitir;ikiAdim(b,()=>{vardiyaYaz(ad,false,true);hareket('Vardiya sonlandırıldı: '+ad+' (yönetici tarafından)');tost(ad+' vardiyadan çıkarıldı.');kuCiz()},'Emin Misin?');return}
   if(b.dataset.kuYetki){const h=kuBul(b.dataset.kuYetki);if(!h)return;const v=h.vardiyaYetki!==true;if(v)kuGuncelle(h.id,{vardiyaYetki:true},h.ad+' artık Vardiya İşlemleri\'ne girebilir.','Vardiya İşlemleri yetkisi verildi: '+h.ad);else ikiAdim(b,()=>kuGuncelle(h.id,{vardiyaYetki:false},h.ad+' için Vardiya İşlemleri yetkisi kaldırıldı.','Vardiya İşlemleri yetkisi kaldırıldı: '+h.ad),'Emin Misin?');return}
   if(b.dataset.kuKapat){const h=kuBul(b.dataset.kuKapat);if(h)ikiAdim(b,()=>kuGuncelle(h.id,{aktif:false},h.ad+' hesabı kapatıldı.','Kullanıcı hesabı kapatıldı: '+h.ad),'Emin Misin?')}
@@ -5568,7 +5572,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-29d';
+ const SURUM='2026-12-29e';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
