@@ -1,5 +1,5 @@
 // 21:00 maili güvencesi: 5 dakikalık çalışmada (vardiya-mail.yml) bakar. Türkiye saatiyle 21:00'i geçtiyse ve bugünün
-// maili gönderilmediyse (raporMail/<gün> yoksa) 'gunluk=1' yazar; iş akışı taseron-mail.yml'i çalıştırır.
+// maili gönderilmediyse (raporMail/<gün> yoksa ya da 21:00'den önce yazılmışsa) 'gunluk=1' yazar; iş akışı taseron-mail.yml'i çalıştırır.
 // GitHub'ın kendi 21:00 zamanlayıcısı gecikirse mail böylece en geç birkaç dakika içinde gider. Kayda isim yazılmaz.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,4 +30,7 @@ if(!r.ok||!j.idToken){log('Rapor hesabıyla girilemedi');cikti('0');process.exit
 const b=await fetch('https://firestore.googleapis.com/v1/projects/'+PROJE+'/databases/(default)/documents/raporMail/'+gun,{headers:{...BAS,Authorization:'Bearer '+j.idToken}});
 if(b.status===404){log(gun+' maili henüz gönderilmemiş');cikti('1');process.exit(0)}
 if(!b.ok){log('Kontrol okunamadı ('+b.status+')');cikti('0');process.exit(1)}
+// Saat 21:00'den önce atılmış mail (geciken zamanlayıcı, gündüz elle deneme) günün maili sayılmaz
+const im=await b.json().catch(()=>({})),t=Number(((im.fields||{}).t||{}).integerValue||0);
+if(t<Date.UTC(tr.getUTCFullYear(),tr.getUTCMonth(),tr.getUTCDate(),SAAT-3)){log(gun+' için yalnızca 21:00 öncesi mail var, günün maili gönderilecek');cikti('1');process.exit(0)}
 log(gun+' maili gönderilmiş');cikti('0');

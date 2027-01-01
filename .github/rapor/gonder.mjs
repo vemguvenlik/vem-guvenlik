@@ -14,8 +14,14 @@ const PRE=DENEME?'deneme/veri/':'';
 const KURU=E.KURU==='1'; // yerel deneme: Firebase'e bağlanma, mail atma, PDF'leri klasöre yaz
 const iki=n=>String(n).padStart(2,'0');
 const bugunAnahtar=()=>{const d=new Date();return d.getFullYear()+'-'+iki(d.getMonth()+1)+'-'+iki(d.getDate())};
-const GUN=/^\d{4}-\d{2}-\d{2}$/.test(E.GUN||'')?E.GUN:bugunAnahtar();
 const BUGUN=bugunAnahtar();
+// GitHub zamanlayıcısı saatlerce gecikebiliyor (30 ve 31.12.2026'da 02:00'de çalışıp yeni günün boş mailini attı).
+// Zamanlayıcı 21:00'den önce çalıştıysa bu, bir önceki akşamın mailidir.
+const SAAT=21;
+const dunAnahtar=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-1);return d.getFullYear()+'-'+iki(d.getMonth()+1)+'-'+iki(d.getDate())};
+const GUN=/^\d{4}-\d{2}-\d{2}$/.test(E.GUN||'')?E.GUN:E.GITHUB_EVENT_NAME==='schedule'&&new Date().getHours()<SAAT?dunAnahtar():BUGUN;
+// O gün saat 21:00'den (18:00 UTC) önce atılan mail günün maili sayılmaz: gün bitmeden gönderilmiştir
+const gonderildiMi=(im,gun)=>{const [y,m,d]=gun.split('-').map(Number);return !!(im&&Number(im.t)>=Date.UTC(y,m-1,d,SAAT-3))};
 const ZORLA=E.ZORLA==='true';
 const ORNEK=E.ORNEK==='true'; // elle deneme: malzeme kısmına uydurma örnek kayıtlar koyar (sadece görünüm için)
 const ornekMalzeme=()=>{
@@ -125,7 +131,7 @@ const main=async()=>{
  if(KURU){kay=JSON.parse(fs.readFileSync(E.KAYIT_DOSYA,'utf8'));if(E.MALZEME_DOSYA)mal=JSON.parse(fs.readFileSync(E.MALZEME_DOSYA,'utf8'))}
  else{
   tok=await girisYap(src.apiKey);
-  if(!ZORLA){const im=await belgeOku(tok,PRE+'raporMail/'+GUN);if(im&&im.t){log('Bu günün maili zaten gönderilmiş, çıkılıyor.');return}}
+  if(!ZORLA){const im=await belgeOku(tok,PRE+'raporMail/'+GUN);if(gonderildiMi(im,GUN)){log('Bu günün maili zaten gönderilmiş, çıkılıyor.');return}}
   const d=await belgeOku(tok,PRE+'giris/'+GUN);
   kay=d&&Array.isArray(d.kayitlar)?d.kayitlar:[];
   const dm=await belgeOku(tok,PRE+'malzeme/'+GUN);
