@@ -459,7 +459,7 @@ header:not(.alt) .cikis{margin-left:0}
 #kayitGosterge[hidden]{display:none}#kayitGosterge{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:2147481000;padding:8px 14px;border-radius:999px;font:700 13px "Red Hat Text",system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap;pointer-events:none}
 .mg-irb,.mg-irs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 40px;gap:8px;align-items:center}.mg-irb{align-items:end}.mg-irb label{margin-bottom:4px}.mg-irs+.mg-irs{margin-top:8px}.mg-irs input,.mg-ci input{padding-left:10px;padding-right:8px}.mg-irs input{margin:0;min-width:0}
 .mg-irs button{height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--acc);font:800 15px "Red Hat Text",system-ui,sans-serif;cursor:pointer}.mg-ir.tek .mg-irb,.mg-ir.tek .mg-irs{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.mg-ir.tek .mg-irs button{display:none}
-@media(max-width:360px){.mg-ir .mg-irb,.mg-ir.tek .mg-irb{grid-template-columns:minmax(0,1fr)}.mg-irb label+label{display:none}.mg-ir .mg-irs{grid-template-columns:minmax(0,1fr) 40px}.mg-ir .mg-irs input:first-child{grid-column:1/-1}.mg-ir.tek .mg-irs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.plk-b{padding:0 9px;font-size:12px}.plk-b svg{width:20px;height:20px}.plk-var .mg-ird{grid-template-columns:minmax(0,1fr)}.mg-ir .mg-irb,.mg-ir.tek .mg-irb{grid-template-columns:minmax(0,1fr)}.mg-irb label+label{display:none}.mg-ir .mg-irs{grid-template-columns:minmax(0,1fr) 40px}.mg-ir .mg-irs input:first-child{grid-column:1/-1}.mg-ir.tek .mg-irs{grid-template-columns:minmax(0,1fr)}}
 .btn.mg-irek{width:100%;margin-top:8px;border-style:dashed;color:light-dark(#24408f,#a9c2f5)}
 .mg-ci{list-style:none;margin:0;padding:0 0 0 0;display:grid;gap:8px}.mg-ci li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;align-items:center}.mg-ci span{font-weight:700;font-size:15px;overflow-wrap:anywhere;line-height:1.25}.mg-ci span small{display:block;color:var(--muted);font-weight:600;font-size:12.5px}.mg-ci input{margin:0;min-width:0}
 .mg-got{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mg-got button{min-height:52px;padding:6px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px/1.2 "Red Hat Text",system-ui,sans-serif;cursor:pointer}.mg-got button[aria-pressed=true]{background:light-dark(#0b1f4b,#2f5bd0);border-color:light-dark(#0b1f4b,#2f5bd0);color:#fff}.mg-goN{margin:10px 0 0!important;color:var(--ok)!important;font-weight:700}
@@ -532,6 +532,30 @@ mark{background:light-dark(#ffe58a,#6b5410);color:inherit;border-radius:3px;padd
 .ekle:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .bos{padding:24px 18px;color:var(--muted);text-align:center}
 .not{font-size:13px;color:var(--muted);margin:14px 4px 0}
+/* ---- Plaka / karekod okuyucu ---- */
+.hz-sat{display:flex;gap:8px;align-items:stretch}.hz-sat .hz-kutu{flex:1;min-width:0}
+.plk-b{flex:none;display:none;align-items:center;justify-content:center;gap:7px;margin-top:10px;padding:0 13px;border:0;border-radius:16px;background:var(--c3);color:#fff;font:800 13px/1.1 "Red Hat Text",system-ui,sans-serif;text-align:left;cursor:pointer}.plk-b svg{flex:none;width:23px;height:23px}
+.plk-var .plk-b{display:flex}.plk-var .hz-kutu input{text-overflow:ellipsis}@media(min-width:361px){.plk-var .mg-irb,.plk-var .mg-irs{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) 40px}}
+.btn.plk-f{display:none;width:100%;align-items:center;justify-content:center;gap:9px;margin:0 0 2px;border-color:var(--c3);color:light-dark(#24408f,#a9c2f5)}.btn.plk-f svg{flex:none;width:22px;height:22px}.plk-var .btn.plk-f{display:flex}
+.plk-var .mg-ird{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.plk-var .mg-ird .btn{margin:0;padding:0 8px;font-size:15px}.plk-var .mg-ird .btn.plk-f{font-size:15px}
+.plk{position:fixed;inset:0;z-index:25;background:#0a0f1e;color:#fff;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain;touch-action:none}.plk[hidden]{display:none}
+.plk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plk-u{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top) + 14px) 16px 26px;background:linear-gradient(rgba(6,13,34,.82),rgba(6,13,34,0))}
+.plk-u b{font:800 19px/1.2 "Red Hat Display",system-ui,sans-serif}.plk-u span{display:flex;gap:8px;flex:none}
+.plk-u button{min-width:48px;height:48px;padding:0 12px;border:0;border-radius:24px;background:rgba(6,13,34,.72);color:#fff;font:800 15px "Red Hat Text",system-ui,sans-serif;cursor:pointer}.plk-u button[hidden]{display:none}.plk-u button[aria-pressed=true]{background:#fff;color:#0b1f4b}
+.plk-o{flex:1;min-height:0}
+.plk-c{position:absolute;left:50%;top:37%;transform:translate(-50%,-50%);width:min(86vw,520px);aspect-ratio:3.1;border:4px solid #fff;border-radius:18px;box-shadow:0 0 0 200vmax rgba(6,13,34,.38);transition:border-color .15s}.plk.kod .plk-c{width:min(68vw,38vh,340px);aspect-ratio:1}.plk.var .plk-c{border-color:#37e08a}.plk.sessiz .plk-c{visibility:hidden}
+.plk-a{position:relative;z-index:1;margin:0 auto;width:min(560px,100%);padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:var(--cell);color:var(--ink);border-radius:22px 22px 0 0;max-height:70dvh;overflow:auto;touch-action:pan-y}
+.plk-a p{margin:0;font-size:15px;line-height:1.4}.plk-a p+p{margin-top:4px}.plk-a p.u{color:var(--muted);font-size:13.5px}.plk-a p.uy{color:light-dark(#9a4607,#ffb066);font-weight:700;margin-top:8px}
+.plk-i{height:8px;margin:10px 0 4px;border-radius:5px;background:var(--bg);overflow:hidden}.plk-i i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+.plk-g{display:block;width:min(300px,100%);margin:0 auto 10px;border-radius:10px;border:1px solid var(--line);background:#222}
+.plk-n{text-align:center;font:800 clamp(30px,10.5vw,42px)/1.1 "Red Hat Display",system-ui,sans-serif;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.plk-a .plk-s{text-align:center;color:var(--muted);font-size:14px;margin-bottom:12px}
+.plk-d{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.plk-d .btn{min-height:54px;min-width:88px;padding:0 8px}.plk-d .btn.ana{flex:1.7}
+.plk-a input{width:100%;text-align:center;font:800 26px "Red Hat Display",system-ui,sans-serif;text-transform:uppercase}
+.plk-l{list-style:none;margin:10px 0 0;padding:0;max-height:26dvh;overflow:auto}.plk-l li{display:flex;gap:10px;align-items:center;padding:9px 2px;border-top:1px solid var(--line);font:800 17px "Red Hat Display",system-ui,sans-serif;overflow-wrap:anywhere}.plk-l li::before{content:"✓";color:var(--ok)}
+.plk-r{text-align:center;font:800 34px/1.1 "Red Hat Display",system-ui,sans-serif;margin:-4px 0 12px}.plk-k{border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.4}.plk-k small{display:block;color:var(--muted);font-size:13.5px}
+.plk-sl{border:1px solid var(--line);border-radius:16px;padding:0 14px}.plk-sl li{padding:13px 0}.plk-y{display:grid;gap:8px;margin-top:14px}.plk-y .btn{width:100%;min-height:54px}
 /* alt sayfa (form) */
 .perde{position:fixed;inset:0;background:rgba(6,13,34,.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
 .perde.acik{display:flex}
@@ -661,7 +685,7 @@ body.anada .ust .zil,body.anada .ust .cikis{height:40px;min-height:40px}
 body.anada .nobetci{margin-top:4px}body.anada .nobetci>span{font-size:12.5px;padding-top:3px;padding-bottom:3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 #v-ana .yedekUyari{margin-bottom:10px;padding:8px 12px;font-size:13px}#v-ana .yedekUyari button{min-height:36px}
-.hz{margin-bottom:10px;padding:10px 12px 12px;border-radius:20px}.hz-bas{margin-bottom:6px}.hz-bas h2{font-size:16px}.hz-say{gap:7px}.hz-say button{min-height:62px;padding:6px 2px;border-radius:12px}.hz-say b{font-size:24px}.hz-say span{font-size:11.5px;line-height:1.15;margin-top:1px}.hz-ek{margin-top:6px;font-size:12.5px}.hz-kutu{margin-top:8px}.hz-kutu input{min-height:48px;border-radius:14px}.hz-kutu button{width:42px;height:42px}
+.hz{margin-bottom:10px;padding:10px 12px 12px;border-radius:20px}.hz-bas{margin-bottom:6px}.hz-bas h2{font-size:16px}.hz-say{gap:7px}.hz-say button{min-height:62px;padding:6px 2px;border-radius:12px}.hz-say b{font-size:24px}.hz-say span{font-size:11.5px;line-height:1.15;margin-top:1px}.hz-ek{margin-top:6px;font-size:12.5px}.hz-kutu{margin-top:8px}.hz-kutu input{min-height:48px;border-radius:14px}.hz-kutu button{width:42px;height:42px}.plk-b{margin-top:8px;border-radius:14px;padding:0 11px}
 .ana-kareler{gap:10px;grid-auto-rows:var(--kare,158px)}.ana-kareler>.bolum{padding:7px 6px 8px;gap:4px;border-radius:20px;justify-content:center;min-height:0;overflow:hidden}.ana-kareler>.bolum>img.ic3{width:var(--kikon,84px);max-width:none;height:var(--kikon,84px)}.ana-kareler>.bolum>div{flex:none;min-height:0}.ana-kareler>.bolum b{font-size:17px;line-height:1.12}.ana-kareler>.bolum span{font-size:12px;margin-top:2px;line-height:1.2}
 .ana-kareler.sade>.bolum span{display:none}.ana-kareler.uc{grid-template-columns:repeat(3,minmax(0,1fr))}.ana-kareler.uc>.bolum span{display:none}.ana-kareler.uc>.bolum b{font-size:clamp(12.5px,3.7vw,15px)}
 .ana-alt{gap:10px;margin-top:10px}.ana-alt>.bolum.genis{min-height:58px;padding:6px 10px;gap:9px;border-radius:18px}.ana-alt>.bolum.genis b{font-size:clamp(13.5px,3.8vw,16px);line-height:1.15}.ana-alt>.bolum.genis span,.ana-alt>.bolum.genis i{display:none}.ana-alt>.bolum.genis img.ic3{width:42px;max-width:42px}.ana-alt em{width:32px;font-size:25px}
@@ -730,7 +754,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
    <div class="hz-bas"><h2>Şu An İçeride</h2><span class="hz-can" id="hz-can"><i aria-hidden="true"></i><span></span></span></div>
    <div class="hz-say" id="hz-say"><button type="button" class="t" data-hzgit="t"><b>–</b><span>Taşeron</span></button><button type="button" class="z" data-hzgit="z"><b>–</b><span>Ziyaretçi</span></button><button type="button" class="p" data-hzgit="p"><b>–</b><span>Personel Aracı</span></button><button type="button" class="m" data-hzgit="m"><b>–</b><span>Malzeme Aracı</span></button></div>
    <p class="hz-ek" id="hz-ek" hidden></p>
-   <div class="hz-kutu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="hz-ara" type="search" placeholder="Kart no, plaka ya da isim yaz" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Kart numarası, plaka ya da isim ara"><button type="button" id="hz-sil" aria-label="Aramayı temizle" hidden>✕</button></div>
+   <div class="hz-sat"><div class="hz-kutu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="hz-ara" type="search" placeholder="Kart no, plaka ya da isim yaz" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Kart numarası, plaka ya da isim ara"><button type="button" id="hz-sil" aria-label="Aramayı temizle" hidden>✕</button></div><button type="button" class="plk-b" id="plk-ana" aria-label="Plakayı kamerayla oku"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13.2" r="3.4"/></svg><span>Plaka<br>Oku</span></button></div>
    <ul class="hz-l" id="hz-l" aria-live="polite"></ul>
   </section>
   <div class="bolumler ana-kareler">
@@ -1045,6 +1069,13 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 </div>
 <div class="tost" id="tost" role="alert" hidden></div>
 <div class="geriBar" id="geriBar" role="status" hidden><span id="geriBarMetin"></span><button type="button" id="geriBarBtn">Geri Al</button></div>
+<div class="plk" id="plk" role="dialog" aria-modal="true" aria-labelledby="plk-b" hidden>
+ <video id="plk-v" playsinline muted autoplay></video>
+ <div class="plk-u"><b id="plk-b"></b><span><button type="button" id="plk-isik" aria-pressed="false" hidden>Işık</button><button type="button" id="plk-x" aria-label="Kapat">✕</button></span></div>
+ <div class="plk-o"><div class="plk-c" id="plk-c"></div></div>
+ <div class="plk-a" id="plk-a" aria-live="polite"></div>
+ <input type="file" id="plk-dosya" accept="image/*" capture="environment" hidden>
+</div>
 <div class="perde" id="perde"><div class="sayfa" role="dialog" aria-modal="true" id="sayfa"></div></div>
 
 <script>
@@ -4255,7 +4286,8 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  window.addEventListener('hashchange',()=>{if(location.hash!=='#bildirim'&&(blMal||kt.kayit))setTimeout(ktSifirla,0);if(blMal&&location.hash!=='#bildirim'){blMal=null;blFotolar.forEach(f=>{try{URL.revokeObjectURL(f.u)}catch(e){}});blFotolar=[];blAlanSil()}});
  // Malzeme + irsaliye satırları: bir araçta istenen sayıda. İlk satırın kimlikleri <ön>malzeme / <ön>irs olur
  const mgIrsYaz=v=>String(v||'').trim().replace(/\s+/g,' ').toLocaleUpperCase('tr-TR');
- const mgIrHtml=(p,et)=>'<div class="mg-ir" id="'+p+'ir"><div class="mg-irb"><label for="'+p+'malzeme">'+esc(et)+'</label><label for="'+p+'irs">İrsaliye No</label></div><div id="'+p+'irl"></div><button class="btn mg-irek" type="button" id="'+p+'irek">+ İrsaliye Ekle</button></div>';
+ const PLK_IK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13.2" r="3.4"/></svg>',PLK_KO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5h6v6h-6zM14.5 3.5h6v6h-6zM3.5 14.5h6v6h-6z"/><path d="M14.5 14.5h2.5v2.5M20.5 14.5v2.5M14.5 20.5h2.5M20.5 20.5h-1" stroke-linecap="round"/></svg>';
+ const mgIrHtml=(p,et)=>'<div class="mg-ir" id="'+p+'ir"><div class="mg-irb"><label for="'+p+'malzeme">'+esc(et)+'</label><label for="'+p+'irs">İrsaliye No</label></div><div id="'+p+'irl"></div><div class="mg-ird"><button class="btn plk-f" type="button" id="'+p+'kod">'+PLK_KO+'Karekodu Oku</button><button class="btn mg-irek" type="button" id="'+p+'irek">+ İrsaliye Ekle</button></div></div>';
  const mgIrKur=(p,et,liste,l,degisti)=>{
   const kap=$(p+'irl');
   const duzen=()=>{const s=[...kap.children];s.forEach(x=>x.querySelectorAll('input').forEach(i=>i.removeAttribute('id')));
@@ -4265,6 +4297,10 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
    const [a,b]=s.querySelectorAll('input');a.value=m||'';b.value=irs||'';
    s.querySelector('button').addEventListener('click',()=>{s.remove();duzen();$(p+'irek').dispatchEvent(new Event('input',{bubbles:true}))});kap.appendChild(s);duzen();if(odak)a.focus()};
   $(p+'irek').addEventListener('click',()=>ekle('','',true));
+  // Karekoddan gelen numaralar: önce numarası boş satırlara, sonra yeni satırlara; zaten yazılı olan atlanır
+  const karekod=nos=>{let n=0;nos.forEach(v=>{const g=[...kap.children].map(x=>x.querySelectorAll('input')[1]);if(g.some(i=>mgIrsYaz(i.value)===mgIrsYaz(v)))return;const b=g.find(i=>!i.value.trim());if(b)b.value=v;else ekle('',v);n++});
+   if(n)$(p+'irek').dispatchEvent(new Event('input',{bubbles:true}));const ilk=[...kap.querySelectorAll('.mg-irs')].map(x=>x.querySelector('input')).find(m=>!m.value.trim());if(ilk)ilk.focus();return n};
+  $(p+'kod').addEventListener('click',()=>plkAc('kod',nos=>{if(kap.isConnected)karekod(nos)}));
   (l.length?l:[{}]).forEach(x=>ekle(x.m,x.i));
   // Dönen: {l:[{m,i}],hata}. Tamamen boş fazla satırlar atlanır
   return {ekle,oku:()=>{const t=[...kap.children].map((x,n)=>{const [m,i]=x.querySelectorAll('input');return {n:n+1,m:buyut(String(m.value||'').trim().replace(/\s+/g,' ')),i:mgIrsYaz(i.value)}}),d=t.filter(x=>x.m||x.i),e=d.find(x=>!x.m);
@@ -4280,7 +4316,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   const firmaL=[...new Set([...(H0.firma||[]),...veri.firmalar.map(f=>f.ad)])];
   const opt=(id,l)=>'<datalist id="'+id+'">'+(l||[]).map(a=>'<option value="'+esc(a)+'"></option>').join('')+'</datalist>';
   ac('<h3>'+(yeni?'Yeni Araç · '+T.ad:'Kaydı Düzenle')+'</h3><p class="not" style="margin:-6px 0 10px">'+esc(T.ad)+' · '+(k==='a'?'A Kapı':'B Kapı')+' · '+esc(gunYaz(st.gun))+'</p><form id="mg-form" data-oto="Malzeme Giriş - Çıkış" novalidate>'+
-   '<div class="f-iki"><div><label for="mg-f-plaka">Araç Plaka</label><input id="mg-f-plaka" list="mg-f-plakalar" autocomplete="off" autocapitalize="characters" value="'+esc(r?.plaka||'')+'">'+opt('mg-f-plakalar',H0.plaka)+'</div>'+
+   (yeni?'<button class="btn plk-f" type="button" id="mg-f-oku">'+PLK_IK+'Plakayı Kamerayla Oku</button>':'')+'<div class="f-iki"><div><label for="mg-f-plaka">Araç Plaka</label><input id="mg-f-plaka" list="mg-f-plakalar" autocomplete="off" autocapitalize="characters" value="'+esc(r?.plaka||'')+'">'+opt('mg-f-plakalar',H0.plaka)+'</div>'+
    '<div><label for="mg-f-dorse">Dorse Plaka <small>(varsa)</small></label><input id="mg-f-dorse" list="mg-f-dorseler" autocomplete="off" autocapitalize="characters" value="'+esc(r?.dorse||'')+'">'+opt('mg-f-dorseler',H0.dorse)+'</div></div>'+
    '<label for="mg-f-firma">'+esc(T.firma)+'</label><input id="mg-f-firma" list="mg-f-firmalar" autocomplete="off" value="'+esc(r?.firma||'')+'">'+opt('mg-f-firmalar',firmaL)+
    mgIrHtml('mg-f-',T.malzeme)+opt('mg-f-malzemeler',H0.malzeme)+'<p class="not" style="margin:6px 0 0">İrsaliye no sonra da yazılabilir.</p>'+
@@ -4292,7 +4328,8 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   $('mg-f-iptal').addEventListener('click',kapat);
   const dug=sayfa.querySelector('#mg-form button[type=submit]'),dugY=dug.textContent,IR=mgIrKur('mg-f-',T.malzeme,'mg-f-malzemeler',[...(r?[{m:r.malzeme,i:r.irsaliye}]:[]),...(ekSatir||[])],n=>{dug.textContent=n>1?n+' İrsaliyeyi Kaydet':dugY});
   if($('mg-f-sil'))silButonu($('mg-f-sil'),()=>{st.kayit=st.kayit.filter(x=>x.id!==r.id);mgKaydet(st);kapat();hareket(T.ad+': '+mgPlakaYaz(r)+(r.firma?' ('+r.firma+')':'')+' kaydı silindi · '+(r.kapi==='a'?'A Kapı':'B Kapı')+' · '+gunYaz(st.gun))});
-  if(yeni)setTimeout(()=>$('mg-f-plaka').focus(),60);
+  if(yeni){const pg=$('mg-f-plaka');setTimeout(()=>{if(pg.isConnected&&!pg.value)pg.focus()},60);
+   $('mg-f-oku').addEventListener('click',()=>plkAc('plaka',v=>{if(pg.isConnected){pg.value=v;pg.dispatchEvent(new Event('input',{bubbles:true}))}}))}
   $('mg-form').addEventListener('submit',e=>{
    e.preventDefault();const H=t=>{$('mg-f-hata').textContent=t};
    const plaka=plakaDuzen($('mg-f-plaka').value),dorse=$('mg-f-dorse').value.trim()?plakaDuzen($('mg-f-dorse').value):'';
@@ -4967,9 +5004,11 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  // s: 't' taşeron, 'z' ziyaretçi kartı. İki türde de aynı numara olabildiği için renk ve yazıyla ayrılır
  const hzSat=(no,ad,alt,durum,dug,tek,s,tur)=>'<li><div class="hz-r"><span class="hz-no'+(s?' '+s:'')+'">'+no+'</span><div class="hz-y"><b>'+esc(ad)+'</b>'+(tur?'<em class="'+(s||'')+'">'+esc(tur)+'</em>':'')+(alt?'<small>'+esc(alt)+'</small>':'')+(durum?'<small class="d">'+esc(durum)+'</small>':'')+'</div></div>'+(dug?'<div class="hz-d'+(tek?' tek':'')+'">'+dug+'</div>':'')+'</li>';
  const hzB=(is,id,yazi,c)=>'<button type="button" class="'+(c||'')+'" data-hz="'+is+'" data-id="'+esc(id)+'">'+yazi+'</button>';
- const hzBul=ham=>{
-  const q=trKucuk(ham.trim().replace(/\s+/g,' ')),pl=aPk(ham),say=/^\d{1,3}$/.test(q);if(!q||(!say&&q.length<2))return null;
-  const st=tgD(tgBugun()),var1=(...a)=>a.some(x=>x&&trKucuk(x).includes(q)),plv=x=>pl.length>=2&&aPk(x).includes(pl),R=[],ek=(p,s)=>R.push([p,s]);
+ // tam: kamerayla okunan plaka; yalnızca plakası birebir aynı olan kayıtlar gelir
+ const hzPl=x=>aPk(x).replace(/İ/g,'I');
+ const hzBul=(ham,tam)=>{
+  const q=trKucuk(ham.trim().replace(/\s+/g,' ')),pl=aPk(ham),say=!tam&&/^\d{1,3}$/.test(q);if(!q||(!say&&q.length<2))return null;
+  const st=tgD(tgBugun()),var1=(...a)=>!tam&&a.some(x=>x&&trKucuk(x).includes(q)),plv=x=>tam?hzPl(x)===hzPl(ham):pl.length>=2&&aPk(x).includes(pl),R=[],ek=(p,s)=>R.push([p,s]);
   const tur=r=>r.tur==='personel'?'Kartını unutan personel':r.grup==='ziyaretci'?'Ziyaretçi':'Taşeron';
   const sn=g=>g==='ziyaretci'?'z':'t',tgAlt=r=>[r.firma,r.grup==='ziyaretci'&&r.ziyaret?'Ziyaret: '+r.ziyaret:r.bolum,r.kapi==='a'?'A Kapı':'B Kapı'].filter(Boolean).join(' · ');
   const uy=r=>say?String(r.kart)===q||(q.length>1&&String(r.kart).startsWith(q))||(q.length>2&&plv(r.plaka)):var1(r.ad,r.firma,r.ziyaret)||plv(r.plaka);
@@ -4984,8 +5023,10 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   else T.filter(r=>r.cikis&&!acik.some(x=>adAyni(x.ad,r.ad))).slice(-3).forEach(r=>ek(6,hzSat(esc(r.kart),r.ad,tgAlt(r),'Bugün çıktı · '+(r.giris||'')+' → '+r.cikis,'',false,sn(r.grup),tur(r))));
   if(!say||q.length>1)hzArac().filter(r=>plv(r.plaka)||(!say&&var1(r.ad,r.marka))).forEach(r=>{const ic=r.giris&&!r.cikis;
    ek(ic?3:r.giris?5:4,hzSat('🚗',r.plaka,['Personel aracı',r.ad,r.marka].filter(Boolean).join(' · '),ic?hzSure(r):r.giris?'Bugün çıktı · '+r.giris+' → '+r.cikis:'Bugün girişi yok',ic?hzB('acik',r.id,'Çıkış Yap','c'):r.giris?'':hzB('agir',r.id,'Giriş Yap'),true))});
-  if(!say||q.length>2)hzMal().filter(r=>plv(r.plaka)||plv(r.dorse)||(q.length>2&&trKucuk(r.irsaliye).includes(q))||(!say&&var1(r.firma,r.malzeme))).forEach(r=>{const ic=r.giris&&!r.cikis;
-   ek(ic?3:6,hzSat('🚚',mgPlakaYaz(r)||'—',[MG_TUR[r.tur].ad,r.firma,r.malzeme,r.irsaliye?'İrsaliye '+r.irsaliye:'',r.kapi==='a'?'A Kapı':'B Kapı'].filter(Boolean).join(' · '),ic?hzSure(r):[r.giris,r.cikis].filter(Boolean).join(' → '),ic?hzB('mcik',r.id,'Çıkış Yap','c'):'',true))});
+  // Plaka okunduğunda aracın aynı gelişteki irsaliyeleri tek satırda görünür
+  const ml=!say||q.length>2?hzMal().filter(r=>plv(r.plaka)||plv(r.dorse)||(!tam&&q.length>2&&trKucuk(r.irsaliye).includes(q))||(!say&&var1(r.firma,r.malzeme))):[],mk=r=>[r.kapi,r.tur,r.giris,r.cikis||'',r.devir||'',aPk(r.plaka)].join('|');
+  ml.forEach(r=>{const ic=r.giris&&!r.cikis,gr=tam?ml.filter(x=>mk(x)===mk(r)):[r];if(gr[0]!==r)return;const irs=gr.map(x=>x.irsaliye).filter(Boolean),mlz=[...new Set(gr.map(x=>x.malzeme).filter(Boolean))].join(', ');
+   ek(ic?3:6,hzSat('🚚',mgPlakaYaz(r)||'—',[MG_TUR[r.tur].ad,r.firma,mlz,irs.length?'İrsaliye '+irs.join(', '):'',r.kapi==='a'?'A Kapı':'B Kapı'].filter(Boolean).join(' · '),ic?hzSure(r):[r.giris,r.cikis].filter(Boolean).join(' → '),ic?hzB('mcik',r.id,'Çıkış Yap','c'):'',true))});
   if(!say)veri.personel.filter(k=>var1(k.ad)).slice(0,5).forEach(k=>ek(5,hzSat('☎️',k.ad,['Personel Telefonları',k.gorev||k.poz||''].filter(Boolean).join(' · '),k.tel||'',k.tel?'<a href="'+esc(telLink(k.tel))+'">Ara</a>':'',true)));
   return R.map((x,i)=>[...x,i]).sort((a,b)=>a[0]-b[0]||a[2]-b[2]).map(x=>x[1]);
  };
@@ -5001,19 +5042,191 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  $('hz-sil').addEventListener('click',()=>{hzTemizle();$('hz-ara').focus()});
  window.addEventListener('hashchange',()=>{if(location.hash.slice(1)&&$('hz-ara').value)hzTemizle()});
  let hzT=0;
- $('hz-l').addEventListener('click',e=>{
-  const b=e.target.closest('[data-hz]');if(!b||Date.now()-hzT<700)return;hzT=Date.now(); // çift dokunuş ikinci bir kayda işlemesin
-  const is=b.dataset.hz,id=b.dataset.id,bul=l=>l.find(x=>x.id===id),yok=()=>{tost('Bu kayıt bu arada değişmiş, liste yenilendi.');hzSon='';hzListe()};
+ $('hz-l').addEventListener('click',e=>{const b=e.target.closest('[data-hz]');if(b)hzIs(b.dataset.hz,b.dataset.id)});
+ const hzIs=(is,id)=>{
+  if(Date.now()-hzT<700)return;hzT=Date.now(); // çift dokunuş ikinci bir kayda işlemesin
+  const bul=l=>l.find(x=>x.id===id),yok=()=>{tost('Bu kayıt bu arada değişmiş, liste yenilendi.');hzSon='';hzListe()};
   if(is==='tal'||is==='tyok'){const st=tgD(tgBugun()),r=bul(st.kayit);if(!r)return yok();if(tgCikisYap(r,st,simdiSaat(),is==='tyok',tgBugun(),tost))hzTemizle();return}
   if(is==='tyeni'){const [k,g,n]=id.split('|');tgKapi=k;tgGrup=g;tgTakip=true;tgGun=tgBugun();tgSecKaydet(); // form, ekran geçişi bittikten sonra açılır (geçiş açık formu kapatır)
    window.addEventListener('hashchange',()=>setTimeout(()=>{if(location.hash!=='#giris'||perde.classList.contains('acik'))return;tgForm();const x=sayfa.querySelector('#tg-f-kartlar [data-kart="'+n+'"]');if(x)x.click()},30),{once:true});location.hash='giris';return}
   if(is==='acik'||is==='agir'){const g=gunAnahtar(new Date());if(aGun!==g)aGunDegis(g);const r=bul(aKayit);if(!r)return yok();if((is==='acik'?aCikisYap:aGirisYap)(r))hzTemizle();return}
   if(is==='mcik'){const b=mgBugun(),g=[b,mgDun()].find(x=>bul(mgD(x).kayit)),r=g&&bul(mgD(g).kayit);if(!r||r.cikis)return yok();mgGun=g;mgCikis(r);mgGun=b;mgTakip=true}
- });
+ };
  $('hz-say').addEventListener('click',e=>{const b=e.target.closest('[data-hzgit]');if(!b)return;const g=b.dataset.hzgit;
   if(g==='t'||g==='z'){const A=tgAcik(tgD(tgBugun()),'a','taseron').length,B=tgAcik(tgD(tgBugun()),'b','taseron').length;tgGrup=g==='z'?'ziyaretci':'taseron';tgKapi=g==='t'&&B>A?'b':'a';tgTakip=true;tgGun=tgBugun();tgSecKaydet();location.hash='giris'}
   else if(g==='p'){aGunKontrol();const x=document.querySelector('.a-filtre [data-af="icerde"]');if(x)x.click();location.hash='arac'}
   else{const a=mgD(mgBugun()).kayit.find(x=>x.giris&&!x.cikis),y=a?null:mgD(mgDun()).kayit.find(x=>x.giris&&!x.cikis),r=a||y;if(r){mgKapi=r.kapi;mgTur=r.tur;mgSecKaydet()}mgTakip=!y;mgGun=y?mgDun():mgBugun();location.hash='malzeme'}});
+ // ---------- Plaka ve irsaliye karekodu okuma (kamera) ----------
+ // Görüntü yalnızca bu telefonda, plaka/isci.js içinde okunur; sunucuya gitmez, saklanmaz. Okuyucu dosyaları ilk kullanımda bir kez iner.
+ const PLK_ACIK=DENEME; // canlıda onaydan sonra açılacak
+ const PLK={ac:false,tur:'',cb:null,isci:null,hazir:{},no:0,bek:null,akis:null,nesil:0,son:[],kod:[],durak:false,disari:false,cop:0,diger:''};
+ const plkTelefon=()=>PLK_ACIK&&typeof Worker==='function'&&typeof WebAssembly==='object'&&window.matchMedia('(any-pointer:coarse)').matches;
+ if(plkTelefon()){document.body.classList.add('plk-var');$('hz-ara').placeholder=window.innerWidth<375?'Ara':'Kart, plaka, isim'}
+ if(DENEME)document.querySelector('.plk-u').style.marginTop='30px'; // üstteki DENEME şeridi başlığı kapatmasın
+ const plkA=h=>{$('plk-a').innerHTML=h};
+ const plkIsciKapat=()=>{if(PLK.isci){PLK.isci.terminate();PLK.isci=null}PLK.hazir={};if(PLK.bek){const b=PLK.bek;PLK.bek=null;b.hata(new Error('kapandı'))}};
+ const plkIsci=()=>{
+  if(PLK.isci)return PLK.isci;
+  const w=PLK.isci=new Worker('plaka/isci.js?s='+SURUM);
+  w.onmessage=e=>{const m=e.data;if(w!==PLK.isci)return;
+   if(m.is==='yuzde'){const i=$('plk-yz');if(i){i.style.width=m.y+'%';$('plk-yy').textContent='%'+m.y}return}
+   if(m.is==='hazir'){const k=PLK.hazir[m.tur];if(k)k.ok();return}
+   if(m.is==='hata'&&m.kur){Object.values(PLK.hazir).forEach(k=>k.hata(new Error(m.e)));return}
+   if(PLK.bek&&PLK.bek.no===m.no){const b=PLK.bek;PLK.bek=null;if(m.is==='hata')b.hata(new Error(m.e));else b.ok(m.r)}};
+  w.onerror=e=>{if(w!==PLK.isci)return;Object.values(PLK.hazir).forEach(k=>k.hata(new Error(e.message||'okuyucu açılmadı')));plkIsciKapat()};
+  return w;
+ };
+ const plkKur=tur=>{
+  const w=plkIsci();if(PLK.hazir[tur])return PLK.hazir[tur].p;
+  const k={};k.p=new Promise((ok,hata)=>{k.ok=ok;k.hata=hata});k.p.catch(()=>{});PLK.hazir[tur]=k;w.postMessage({is:'kur',tur});return k.p;
+ };
+ // c: okunacak görüntünün çizili olduğu tuval
+ const plkOku=c=>new Promise((ok,hata)=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data.buffer,no=++PLK.no;PLK.bek={no,ok,hata};plkIsci().postMessage({is:PLK.tur,no,w:c.width,h:c.height,d},[d])});
+ const plkKameraKapat=()=>{PLK.nesil++;if(PLK.akis){PLK.akis.getTracks().forEach(t=>t.stop());PLK.akis=null}$('plk-v').srcObject=null;$('plk-isik').hidden=true;$('plk-isik').setAttribute('aria-pressed','false')};
+ const plkKapat=()=>{
+  if(!PLK.ac)return;PLK.ac=false;PLK.durak=true;PLK.cb=null;plkKameraKapat();$('plk').hidden=true;plkA('');
+  clearTimeout(PLK.cop);PLK.cop=setTimeout(()=>{if(!PLK.ac)plkIsciKapat()},60e3); // okuyucu telefonun belleğinde boşuna durmasın
+ };
+ const plkBitir=v=>{const f=PLK.cb;plkKapat();if(f)f(v)};
+ const plkKamera=async()=>{
+  const n=++PLK.nesil;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('kamera yok');
+  const a=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+  if(!PLK.ac||n!==PLK.nesil){a.getTracks().forEach(t=>t.stop());return false}
+  PLK.akis=a;const v=$('plk-v');v.srcObject=a;try{await v.play()}catch(e){}
+  try{const t=a.getVideoTracks()[0],c=t.getCapabilities?t.getCapabilities():{};$('plk-isik').hidden=!c.torch}catch(e){}
+  return true;
+ };
+ const PLK_KOD_NO=/"(?:no|belgeno|irsaliyeno)"\s*:\s*"([A-Z0-9]{3}\d{13})"/i;
+ // e-İrsaliye karekodu: JSON içinde "no" alanı. Senaryosu irsaliye olmayan belge (ör. fatura) ayrıca sorulur
+ const plkKodCoz=t=>{const m=PLK_KOD_NO.exec(t);if(!m)return null;const s=(/"senaryo"\s*:\s*"([^"]*)"/i.exec(t)||[])[1]||'';return {no:m[1].toUpperCase(),irs:/irsaliye/i.test(s)}};
+ // Kameranın gördüğünü tuvale alır: plakada çerçeveyi (biraz payla), karekodda görüntünün tamamını (karekod çabuk bulunur, tam hizalamak gerekmez)
+ const plkTuval=(k,x,y,w,h,en)=>{const o=Math.min(1,en/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*o);c.height=Math.round(h*o);c.getContext('2d',{willReadFrequently:true}).drawImage(k,x,y,w,h,0,0,c.width,c.height);return c};
+ const plkKare=()=>{
+  const v=$('plk-v'),W=v.videoWidth,H=v.videoHeight;if(!W||!H||v.readyState<2)return null;
+  if(PLK.tur==='kod')return plkTuval(v,0,0,W,H,1920);
+  const pay=1.16;
+  const b=v.getBoundingClientRect(),r=$('plk-c').getBoundingClientRect(),s=Math.max(b.width/W,b.height/H),ox=(b.width-W*s)/2,oy=(b.height-H*s)/2;
+  const cx=(r.left+r.width/2-b.left-ox)/s,cy=(r.top+r.height/2-b.top-oy)/s,g=r.width*pay/s,y=Math.max(r.height*pay,r.width*pay*.75)/s;
+  const x0=Math.max(0,cx-g/2),y0=Math.max(0,cy-y/2),x1=Math.min(W,cx+g/2),y1=Math.min(H,cy+y/2);if(x1-x0<60||y1-y0<40)return null;
+  return plkTuval(v,x0,y0,x1-x0,y1-y0,1100);
+ };
+ // Bu telefonda bilinen plakalarda İ / I farkı varsa kayıttaki yazılış kullanılır (aynı araç ikiye bölünmesin)
+ const plkYazilis=y=>{const k=hzPl(y),l=[...hzArac().map(r=>r.plaka),...hzMal().flatMap(r=>[r.plaka,r.dorse]),...(mgHafiza().plaka||[])],e=l.find(x=>x&&hzPl(x)===k);return e||y};
+ const PLK_MIN=130; // bundan dar görünen plakada yanlış okuma artıyor: yaklaşması istenir
+ // Kabul: net ve iki ayrı kesimde aynı okunan plaka art arda iki karede; biraz zayıfsa üç karede aynı çıkmalı
+ const plkOy=r=>{
+  PLK.son.push(r&&r.t&&r.ayni&&r.kutu.w>=PLK_MIN?r:null);if(PLK.son.length>6)PLK.son.shift();
+  const s=PLK.son[PLK.son.length-1];if(!s)return null;const a=PLK.son.filter(x=>x&&x.t===s.t);
+  return (a.filter(x=>x.g>=.85).length>=2&&a.length>=2)||a.filter(x=>x.g>=.6).length>=3?s:null;
+ };
+ const plkDur=t=>{const e=$('plk-d');if(e&&e.textContent!==t)e.textContent=t};
+ const plkAlt=()=>{
+  const fo='<button class="btn" type="button" data-plk="foto">Fotoğraf Çek</button>';
+  if(PLK.tur==='plaka')plkA('<p id="plk-d" role="status">Kamerayı plakaya tut, kendiliğinden okur.</p><div class="plk-d">'+fo+'<button class="btn" type="button" data-plk="elle">Elle Yaz</button></div>');
+  else{const l=PLK.kod;plkA('<p id="plk-d" role="status">'+(l.length?'Başka irsaliye varsa karekodunu göster.':'Kamerayı irsaliyenin karekoduna tut.')+'</p>'+(l.length?'<ul class="plk-l">'+l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+
+   (PLK.diger?'<p class="uy">'+esc(PLK.diger)+' numaralı karekod irsaliye karekodu değil (fatura olabilir).</p><div class="plk-d"><button class="btn" type="button" data-plk="yine">Yine de Ekle</button></div>':'')+
+   '<div class="plk-d">'+fo+(l.length?'<button class="btn ana" type="button" data-plk="bitti">Bitti ('+l.length+')</button>':'')+'</div>')}
+ };
+ const plkHataG=(t,tekrar,don)=>{ // tekrar: bağlantı/okuyucu sorunu; don: fotoğraftan canlı kameraya dönülebilir
+  $('plk').classList.add('sessiz');plkA('<p><b>'+esc(t)+'</b></p><div class="plk-d">'+(tekrar?'<button class="btn ana" type="button" data-plk="tekrar">Tekrar Dene</button>':'<button class="btn ana" type="button" data-plk="foto">Fotoğraf Çek</button>'+(don?'<button class="btn" type="button" data-plk="tekrar">Kameraya Dön</button>':''))+(PLK.tur==='plaka'?'<button class="btn" type="button" data-plk="elle">Elle Yaz</button>':'<button class="btn" type="button" data-plk="kapat">Kapat</button>')+'</div>')};
+ const plkOkundu=(r,c,emin)=>{
+  PLK.durak=true;$('plk').classList.add('var');const y=plkYazilis(r.yaz);PLK.plaka=y;
+  try{if(navigator.vibrate)navigator.vibrate(60)}catch(e){}
+  plkA('<canvas class="plk-g" id="plk-g" width="600" height="180" role="img" aria-label="Plakanın kameradaki görüntüsü"></canvas><div class="plk-n" id="plk-n">'+esc(y)+'</div><p class="plk-s">'+(emin?(r.yabanci?'Yabancı plaka olabilir. ':'')+'Görüntüyle aynı mı?':'<b>Tam emin değilim.</b> Görüntüyle karşılaştır.')+'</p><div class="plk-d"><button class="btn ana" type="button" data-plk="dogru">Doğru</button><button class="btn" type="button" data-plk="elle">Düzelt</button><button class="btn" type="button" data-plk="tekrar">Yeniden</button></div>');
+  const k=r.kutu,g=$('plk-g'),pw=k.w*.08,ph=k.h*.14,w=k.w+2*pw,h=k.h+2*ph;g.height=Math.max(80,Math.min(300,Math.round(600*h/w)));g.getContext('2d').drawImage(c,k.x-pw,k.y-ph,w,h,0,0,600,g.height);
+ };
+ // Dönen sayı: eklenen numara
+ const plkKodlar=l=>{let n=0;PLK.diger='';l.map(plkKodCoz).forEach(x=>{if(!x||PLK.kod.includes(x.no))return;if(x.irs){PLK.kod.push(x.no);n++}else PLK.diger=x.no});
+  if(n){try{if(navigator.vibrate)navigator.vibrate(60)}catch(e){}$('plk').classList.add('var');setTimeout(()=>$('plk').classList.remove('var'),700)}return n};
+ const plkDongu=async()=>{
+  const n=PLK.nesil,canli=()=>PLK.ac&&!PLK.durak&&n===PLK.nesil;PLK.son=[];let bos=0,bilinmeyen='';
+  while(canli()){
+   const t0=Date.now(),c=plkKare();
+   if(c){
+    let r;try{r=await plkOku(c)}catch(e){if(canli())plkHataG('Okuyucu durdu.',true);return}
+    if(!canli())return;
+    if(PLK.tur==='plaka'){
+     const s=plkOy(r);if(s)return plkOkundu(r,c,true);
+     if(r&&r.kutu.w<PLK_MIN){bos=0;plkDur('Biraz daha yaklaş.')}else if(r){bos=0;plkDur('Okunuyor, telefonu sabit tut…')}else if(++bos>6)plkDur('Plakayı çerçevenin içine getir.');
+    }else if(r.length){
+     const ds=PLK.diger,x=plkKodlar(r);
+     if(x||PLK.diger!==ds)plkAlt();else if(!PLK.diger&&!r.some(plkKodCoz)){if(bilinmeyen===r[0])plkDur('Bu karekodda irsaliye numarası yok.');bilinmeyen=r[0]}
+    }
+   }
+   await new Promise(z=>setTimeout(z,Math.max(40,(c?120:200)-(Date.now()-t0))));
+  }
+ };
+ const plkBasla=async()=>{
+  const K=$('plk'),tur=PLK.tur;PLK.durak=false;PLK.disari=false;K.classList.remove('var','sessiz');
+  const kur=plkKur(tur);let hazir=false;kur.then(()=>{hazir=true},()=>{});
+  const kam=plkKamera();kam.catch(()=>{});await Promise.resolve();
+  setTimeout(()=>{if(!hazir&&PLK.ac&&PLK.tur===tur&&!PLK.durak&&!$('plk-yz')&&!K.classList.contains('sessiz'))plkYukleniyor()},150);
+  let k;try{k=await kam}catch(e){
+   if(!PLK.ac)return;PLK.durak=true;
+   plkHataG(e&&(e.name==='NotAllowedError'||e.name==='SecurityError')?'Kamera izni verilmedi. İzin verebilir ya da fotoğraf çekebilirsin.':'Kamera açılamadı. Fotoğraf çekerek de okutabilirsin.');return}
+  if(!k)return;const n=PLK.nesil;
+  try{await kur}catch(e){plkIsciKapat();if(PLK.ac&&n===PLK.nesil)plkHataG(navigator.onLine===false?'Okuyucu ilk kullanımda internetten iner. Bağlantını kontrol et.':'Okuyucu yüklenemedi.',true);return}
+  if(!PLK.ac||n!==PLK.nesil||PLK.durak)return;plkAlt();plkDongu();
+ };
+ const plkYukleniyor=()=>plkA('<p role="status">Okuyucu hazırlanıyor… <b id="plk-yy"></b></p><div class="plk-i"><i id="plk-yz"></i></div><p class="u">'+(PLK.tur==='plaka'?'İlk kullanımda yaklaşık 22 MB iner, sonra internet harcamaz.':'İlk kullanımda 1 MB iner.')+'</p>');
+ const plkAc=(tur,cb)=>{
+  if(!plkTelefon()||PLK.ac)return;if(vdKisitli())return vdKapali();
+  clearTimeout(PLK.cop);if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  Object.assign(PLK,{ac:true,tur,cb,son:[],kod:[],diger:'',plaka:''});$('plk-b').textContent=tur==='plaka'?'Plakayı çerçeveye getir':'Karekodu çerçeveye getir';
+  const K=$('plk');K.hidden=false;K.classList.toggle('kod',tur==='kod');plkA('<p role="status">Kamera açılıyor…</p>');plkBasla();
+ };
+ // Fotoğraftan okuma: önce tamamına, bulamazsa ortasına bakar
+ const plkFoto=async f=>{
+  const u=URL.createObjectURL(f);PLK.durak=true;$('plk').classList.add('sessiz');plkYukleniyor();
+  try{
+   await plkKur(PLK.tur);const im=new Image();im.src=u;await im.decode();if(!PLK.ac)return;plkA('<p role="status">Fotoğraf okunuyor…</p>');
+   const W=im.naturalWidth,H=im.naturalHeight,kes=(o,en)=>plkTuval(im,W*(1-o)/2,H*(1-o)/2,W*o,H*o,en);
+   if(PLK.tur==='plaka'){let iyi=null,ic=null;for(const o of [1,.6,.36]){const c=kes(o,1600),r=await plkOku(c);if(!PLK.ac)return;if(r&&r.t&&r.g>=.35&&(!iyi||r.g>iyi.g)){iyi=r;ic=c}if(iyi&&iyi.ayni&&iyi.g>=.85&&iyi.kutu.w>=PLK_MIN)break}
+    if(iyi)return plkOkundu(iyi,ic,iyi.ayni&&iyi.g>=.85&&iyi.kutu.w>=PLK_MIN);return plkHataG('Fotoğrafta plaka okunamadı. Plakaya biraz daha yaklaşıp tekrar çek.',false,true)}
+   for(const [o,en] of [[1,2400],[.6,2000],[1,1200]]){const l=await plkOku(kes(o,en));if(!PLK.ac)return;if(l.length){plkKodlar(l);if(!l.some(plkKodCoz))return plkHataG('Bu karekodda irsaliye numarası yok. İrsaliye numarasını elle yaz.',false,true);return plkBasla()}}
+   plkHataG('Fotoğrafta karekod okunamadı. Karekoda yaklaşıp tekrar çek.',false,true);
+  }catch(e){if(PLK.ac)plkHataG('Fotoğraf okunamadı.',false,true)}finally{URL.revokeObjectURL(u)}
+ };
+ const plkElle=()=>{PLK.durak=true;$('plk').classList.add('sessiz');plkA('<form id="plk-f" novalidate><label for="plk-e" style="margin-top:0">Plaka</label><input id="plk-e" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="14" value="'+esc(PLK.plaka||'')+'"><div class="hata" id="plk-eh" role="alert"></div><div class="plk-d"><button class="btn ana" type="submit">Tamam</button><button class="btn" type="button" data-plk="tekrar">Yeniden Oku</button></div></form>');
+  $('plk-e').focus();$('plk-f').addEventListener('submit',e=>{e.preventDefault();const v=plakaDuzen($('plk-e').value);if(aPk(v).length<4){$('plk-eh').textContent='Plakayı yaz.';return}plkBitir(plkYazilis(v))})};
+ $('plk-a').addEventListener('click',e=>{const b=e.target.closest('[data-plk]');if(!b)return;const is=b.dataset.plk;
+  if(is==='dogru')plkBitir(PLK.plaka);else if(is==='elle')plkElle();else if(is==='kapat')plkKapat();
+  else if(is==='bitti')plkBitir([...PLK.kod]);else if(is==='yine'){if(PLK.diger&&!PLK.kod.includes(PLK.diger))PLK.kod.push(PLK.diger);PLK.diger='';plkAlt()}
+  else if(is==='foto'){PLK.durak=true;PLK.disari=true;plkKameraKapat();$('plk').classList.add('sessiz');plkHataG('Fotoğraf bekleniyor.',false,true);$('plk-dosya').value='';$('plk-dosya').click()}
+  else if(is==='tekrar'){PLK.plaka='';plkKameraKapat();plkA('<p role="status">Kamera açılıyor…</p>');plkBasla()}});
+ $('plk-dosya').addEventListener('change',()=>{const f=$('plk-dosya').files[0];if(f&&PLK.ac)plkFoto(f)});
+ // Karekod ekranı kapatılırken okunmuş numaralar boşa gitmesin
+ $('plk-x').addEventListener('click',()=>{if(PLK.tur==='kod'&&PLK.kod.length)plkBitir([...PLK.kod]);else plkKapat()});
+ $('plk-isik').addEventListener('click',async()=>{const t=PLK.akis&&PLK.akis.getVideoTracks()[0],b=$('plk-isik'),on=b.getAttribute('aria-pressed')!=='true';if(!t)return;try{await t.applyConstraints({advanced:[{torch:on}]});b.setAttribute('aria-pressed',String(on))}catch(e){b.hidden=true}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PLK.ac){e.stopImmediatePropagation();plkKapat()}},true);
+ window.addEventListener('hashchange',plkKapat);
+ document.addEventListener('visibilitychange',()=>{if(!PLK.ac)return;
+  if(document.hidden){if(PLK.akis)plkKameraKapat()}
+  else if(!PLK.akis&&!PLK.durak&&!PLK.disari){plkA('<p role="status">Kamera açılıyor…</p>');plkBasla()}});
+ setInterval(()=>{if(PLK.ac&&(!gEl.hidden||vsCikiyor||bosCikiyor))plkKapat()},1000); // oturum kapandıysa kamera açık kalmasın
+ // ---- Ana ekrandan okunan plaka: içerideyse çıkış, personel aracıysa giriş, bugün kaydı yoksa yeni kayıt
+ // Yalnızca bu telefonda duran günlere bakar; sunucudan ek okuma yapmaz
+ const plkGecmis=y=>{const k=hzPl(y),b=mgBugun();let e=null;try{for(let i=0;i<localStorage.length;i++){const m=/^gn-malzeme-(\d{4}-\d{2}-\d{2})$/.exec(localStorage.key(i)||'');if(!m||m[1]>=b||(e&&m[1]<=e.g))continue;const r=mgD0(m[1]).filter(x=>hzPl(x.plaka)===k).pop();if(r)e={g:m[1],r}}}catch(x){}return e};
+ const mgD0=g=>{try{const o=JSON.parse(localStorage.getItem(mgKey(g))||'null');return o&&Array.isArray(o.kayitlar)?o.kayitlar:[]}catch(e){return []}};
+ const plkSonuc=y=>{
+  if(!gEl.hidden||perde.classList.contains('acik'))return;
+  const l=hzBul(y,true)||[],ic=l.some(x=>x.includes('data-hz=')),g=l.length?null:plkGecmis(y);
+  ac('<h3>Plaka Okundu</h3><div class="plk-r" id="plk-r">'+esc(y)+'</div>'+
+   (l.length?'<ul class="hz-l plk-sl" id="plk-sl">'+l.join('')+'</ul>':'<div class="plk-k"><b>Bugün kaydı yok</b><small>'+(g?'Son gelişi '+esc(gunYaz(g.g))+' · '+esc([g.r.firma,MG_TUR[g.r.tur]?MG_TUR[g.r.tur].ad:''].filter(Boolean).join(' · ')):'Şu an içerideki araçlar arasında da değil.')+'</small></div>')+
+   (ic?'':'<label id="plk-kl">Kapı</label><div class="bl-seg" id="plk-kapi" role="group" aria-labelledby="plk-kl"><button type="button" data-v="b">B Kapı</button><button type="button" data-v="a">A Kapı</button></div><div class="plk-y"><button class="btn ana" type="button" data-plkac="giris">Malzeme Giriş Aç</button><button class="btn" type="button" data-plkac="cikis">Malzeme Çıkış Aç</button><button class="btn" type="button" data-plkac="bildirim">Araç Bildirimi Aç</button></div>')+
+   '<div class="dugmeler"><button class="btn" type="button" id="plk-kap">Kapat</button></div>');
+  $('plk-kap').addEventListener('click',kapat);
+  if($('plk-sl'))$('plk-sl').addEventListener('click',e=>{const b=e.target.closest('[data-hz]');if(!b)return;const is=b.dataset.hz,id=b.dataset.id;kapat();hzIs(is,id)});
+  if(ic)return;
+  let kp=mgKapi;blSeg('plk-kapi',kp);$('plk-kapi').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){kp=b.dataset.v;blSeg('plk-kapi',kp)}});
+  sayfa.querySelectorAll('[data-plkac]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.plkac;kapat();
+   const sonra=(h,f)=>{window.addEventListener('hashchange',()=>setTimeout(()=>{if(location.hash==='#'+h&&!perde.classList.contains('acik'))f()},30),{once:true});location.hash=h};
+   if(t==='bildirim'){blMal=null;sonra('bildirim',()=>{blSeg('bl-kapi',kp==='a'?'A Kapı':'B Kapı');blSeg('bl-durum','Giriş Yaptı');ktSifirla();kt.plaka=y;blCiz()});return}
+   mgKapi=kp;mgTur=t;mgTakip=true;mgGun=mgBugun();mgSecKaydet();
+   sonra('malzeme',()=>{mgForm();const p=$('mg-f-plaka');p.value=y;p.dispatchEvent(new Event('input',{bubbles:true}));$('mg-f-firma').focus()})}));
+ };
+ $('plk-ana').addEventListener('click',()=>plkAc('plaka',plkSonuc));
+
  // ---------- Acil Durum Listesi (toplanma yoklaması) ----------
  // Liste bugünkü taşeron/ziyaretçi kayıtlarından, içerideki malzeme araçlarından ve vardiya planından canlı çıkar; fabrika personeli uygulamada olmadığı için yoktur.
  // Ortak belge: vardiya/acil = {t,kim,tur:'acil'|'tatbikat',bitis,bitiren,sonuc:{n,g},ok:{<anahtar>:{v,t,k}}}. İsim yazılmaz: anahtar kapı+kart+isimden üretilen
@@ -5744,7 +5957,7 @@ body.anada main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
  // ---------- Sürüm kontrolü ----------
  // Telefon uygulamayı tamamen kapatıp açmadıkça eski kodla çalışıyordu. Yeni sürüm yüklenince:
  // uygulama arka plandan öne gelirken (açık pencere yoksa) kendiliğinden yenilenir; açıkken üstte "Yenile" çıkar.
- const SURUM='2026-12-29h';
+ const SURUM='2027-01-02a';
  let yeniSurum=false,surumBakiliyor=false;
  const surumBant=()=>{
   if($('surumBant'))return;
